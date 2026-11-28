@@ -1,7 +1,7 @@
 {
   "id": "pr-99",
   "title": "Alarms ring over other audio; add alarm priority levels",
-  "status": "review",
+  "status": "done",
   "tag": "pr",
   "prs": [
     99
