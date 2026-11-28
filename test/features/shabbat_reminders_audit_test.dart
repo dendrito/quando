@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quando/app/providers.dart';
 import 'package:quando/core/scheduler/scheduler.dart';
 import 'package:quando/features/rules/domain/alarm_priority.dart';
-import 'package:quando/features/settings/domain/alarm_options.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../shabbat_on.dart';
