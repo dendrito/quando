@@ -1167,5 +1167,8 @@
   "alarmPriorityLoud": "Fort",
   "alarmPriorityLoudHint": "Alarme plein écran, même en Ne pas déranger",
   "alarmPriorityCritical": "Critique",
-  "alarmPriorityCriticalHint": "Sonne jusqu'à ce que vous l'arrêtiez"
+  "alarmPriorityCriticalHint": "Sonne jusqu'à ce que vous l'arrêtiez",
+  "testShabbatReminders": "Tester les rappels de Shabbat",
+  "testShabbatSet": "Rappels de test créés. Le premier sonne dans 1 minute ; vous pouvez verrouiller le téléphone.",
+  "testShabbatNone": "Aucun rappel de Shabbat n'est encore prévu."
 }

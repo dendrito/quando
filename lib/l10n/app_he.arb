@@ -1167,5 +1167,8 @@
   "alarmPriorityLoud": "חזק",
   "alarmPriorityLoudHint": "התראה במסך מלא, גם במצב נא לא להפריע",
   "alarmPriorityCritical": "קריטי",
-  "alarmPriorityCriticalHint": "מצלצל עד שתעצור אותו"
+  "alarmPriorityCriticalHint": "מצלצל עד שתעצור אותו",
+  "testShabbatReminders": "בדיקת תזכורות שבת",
+  "testShabbatSet": "תזכורות הבדיקה נקבעו. הראשונה תצלצל בעוד דקה; אפשר לנעול את הטלפון.",
+  "testShabbatNone": "עדיין אין תזכורות שבת מתוכננות."
 }

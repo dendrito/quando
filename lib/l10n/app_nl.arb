@@ -1167,5 +1167,8 @@
   "alarmPriorityLoud": "Luid",
   "alarmPriorityLoudHint": "Alarm op volledig scherm, ook bij Niet storen",
   "alarmPriorityCritical": "Kritiek",
-  "alarmPriorityCriticalHint": "Gaat af tot je stopt"
+  "alarmPriorityCriticalHint": "Gaat af tot je stopt",
+  "testShabbatReminders": "Sjabbat-herinneringen testen",
+  "testShabbatSet": "Testherinneringen ingesteld. De eerste gaat over 1 minuut af; je kunt de telefoon vergrendelen.",
+  "testShabbatNone": "Er zijn nog geen sjabbat-herinneringen gepland."
 }

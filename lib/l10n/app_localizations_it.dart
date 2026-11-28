@@ -3965,4 +3965,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get alarmPriorityCriticalHint => 'Suona finché non la fermi';
+
+  @override
+  String get testShabbatReminders => 'Prova i promemoria dello Shabbat';
+
+  @override
+  String get testShabbatSet =>
+      'Promemoria di prova impostati. Il primo suona tra 1 minuto; puoi bloccare il telefono.';
+
+  @override
+  String get testShabbatNone => 'Nessun promemoria dello Shabbat ancora pianificato.';
 }

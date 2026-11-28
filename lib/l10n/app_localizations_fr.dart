@@ -3972,4 +3972,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get alarmPriorityCriticalHint => 'Sonne jusqu\'à ce que vous l\'arrêtiez';
+
+  @override
+  String get testShabbatReminders => 'Tester les rappels de Shabbat';
+
+  @override
+  String get testShabbatSet =>
+      'Rappels de test créés. Le premier sonne dans 1 minute ; vous pouvez verrouiller le téléphone.';
+
+  @override
+  String get testShabbatNone => 'Aucun rappel de Shabbat n\'est encore prévu.';
 }

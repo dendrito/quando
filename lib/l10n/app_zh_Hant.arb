@@ -1167,5 +1167,8 @@
   "alarmPriorityLoud": "響亮",
   "alarmPriorityLoudHint": "全螢幕鬧鐘，勿擾模式下也會響",
   "alarmPriorityCritical": "緊急",
-  "alarmPriorityCriticalHint": "一直響到你關閉為止"
+  "alarmPriorityCriticalHint": "一直響到你關閉為止",
+  "testShabbatReminders": "測試安息日提醒",
+  "testShabbatSet": "測試提醒已設定。第一個將在 1 分鐘後響起，可以鎖定手機。",
+  "testShabbatNone": "尚未安排安息日提醒。"
 }

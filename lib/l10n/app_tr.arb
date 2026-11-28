@@ -1167,5 +1167,8 @@
   "alarmPriorityLoud": "Yüksek",
   "alarmPriorityLoudHint": "Rahatsız Etme'de bile tam ekran alarm",
   "alarmPriorityCritical": "Kritik",
-  "alarmPriorityCriticalHint": "Sen durdurana kadar çalar"
+  "alarmPriorityCriticalHint": "Sen durdurana kadar çalar",
+  "testShabbatReminders": "Şabat hatırlatıcılarını dene",
+  "testShabbatSet": "Deneme hatırlatıcıları kuruldu. İlki 1 dakika sonra çalar; telefonu kilitleyebilirsin.",
+  "testShabbatNone": "Henüz planlanmış Şabat hatırlatıcısı yok."
 }

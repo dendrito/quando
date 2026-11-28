@@ -1167,5 +1167,8 @@
   "alarmPriorityLoud": "大音量",
   "alarmPriorityLoudHint": "おやすみモードでも全画面で鳴るアラーム",
   "alarmPriorityCritical": "緊急",
-  "alarmPriorityCriticalHint": "止めるまで鳴り続けます"
+  "alarmPriorityCriticalHint": "止めるまで鳴り続けます",
+  "testShabbatReminders": "安息日のリマインダーをテスト",
+  "testShabbatSet": "テスト用リマインダーを設定しました。最初のものは1分後に鳴ります。スマートフォンはロックして構いません。",
+  "testShabbatNone": "安息日のリマインダーはまだ予定されていません。"
 }

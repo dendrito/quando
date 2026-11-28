@@ -3848,4 +3848,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get alarmPriorityCriticalHint => '止めるまで鳴り続けます';
+
+  @override
+  String get testShabbatReminders => '安息日のリマインダーをテスト';
+
+  @override
+  String get testShabbatSet => 'テスト用リマインダーを設定しました。最初のものは1分後に鳴ります。スマートフォンはロックして構いません。';
+
+  @override
+  String get testShabbatNone => '安息日のリマインダーはまだ予定されていません。';
 }

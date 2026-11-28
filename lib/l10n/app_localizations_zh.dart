@@ -3839,6 +3839,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get alarmPriorityCriticalHint => '一直响到你关闭为止';
+
+  @override
+  String get testShabbatReminders => '测试安息日提醒';
+
+  @override
+  String get testShabbatSet => '测试提醒已设置。第一个将在 1 分钟后响起，可以锁定手机。';
+
+  @override
+  String get testShabbatNone => '尚未安排安息日提醒。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -7675,4 +7684,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get alarmPriorityCriticalHint => '一直響到你關閉為止';
+
+  @override
+  String get testShabbatReminders => '測試安息日提醒';
+
+  @override
+  String get testShabbatSet => '測試提醒已設定。第一個將在 1 分鐘後響起，可以鎖定手機。';
+
+  @override
+  String get testShabbatNone => '尚未安排安息日提醒。';
 }

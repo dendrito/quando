@@ -1167,5 +1167,8 @@
   "alarmPriorityLoud": "To",
   "alarmPriorityLoudHint": "Báo thức toàn màn hình, kể cả khi Không làm phiền",
   "alarmPriorityCritical": "Khẩn cấp",
-  "alarmPriorityCriticalHint": "Reo đến khi bạn tắt"
+  "alarmPriorityCriticalHint": "Reo đến khi bạn tắt",
+  "testShabbatReminders": "Thử nhắc nhở Shabbat",
+  "testShabbatSet": "Đã đặt nhắc nhở thử. Cái đầu tiên reo sau 1 phút; bạn có thể khóa điện thoại.",
+  "testShabbatNone": "Chưa có nhắc nhở Shabbat nào được lên kế hoạch."
 }

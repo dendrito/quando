@@ -1167,5 +1167,8 @@
   "alarmPriorityLoud": "عالٍ",
   "alarmPriorityLoudHint": "منبّه بملء الشاشة، حتى في وضع عدم الإزعاج",
   "alarmPriorityCritical": "حرج",
-  "alarmPriorityCriticalHint": "يرنّ حتى توقفه"
+  "alarmPriorityCriticalHint": "يرنّ حتى توقفه",
+  "testShabbatReminders": "جرّب تذكيرات السبت",
+  "testShabbatSet": "تم ضبط تذكيرات تجريبية. أولها يرنّ بعد دقيقة؛ يمكنك قفل الهاتف.",
+  "testShabbatNone": "لا توجد تذكيرات للسبت مخططة بعد."
 }

@@ -1167,5 +1167,8 @@
   "alarmPriorityLoud": "크게",
   "alarmPriorityLoudHint": "방해 금지 모드에서도 전체 화면 알람",
   "alarmPriorityCritical": "긴급",
-  "alarmPriorityCriticalHint": "멈출 때까지 울립니다"
+  "alarmPriorityCriticalHint": "멈출 때까지 울립니다",
+  "testShabbatReminders": "안식일 알림 테스트",
+  "testShabbatSet": "테스트 알림을 설정했습니다. 첫 번째는 1분 뒤에 울리며, 휴대전화를 잠가도 됩니다.",
+  "testShabbatNone": "아직 예정된 안식일 알림이 없습니다."
 }

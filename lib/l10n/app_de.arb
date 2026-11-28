@@ -1167,5 +1167,8 @@
   "alarmPriorityLoud": "Laut",
   "alarmPriorityLoudHint": "Vollbild-Alarm, auch bei Nicht stören",
   "alarmPriorityCritical": "Kritisch",
-  "alarmPriorityCriticalHint": "Klingelt, bis du ihn stoppst"
+  "alarmPriorityCriticalHint": "Klingelt, bis du ihn stoppst",
+  "testShabbatReminders": "Schabbat-Erinnerungen testen",
+  "testShabbatSet": "Test-Erinnerungen gesetzt. Die erste klingelt in 1 Minute; du kannst das Handy sperren.",
+  "testShabbatNone": "Noch keine Schabbat-Erinnerungen geplant."
 }

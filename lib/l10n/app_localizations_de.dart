@@ -3966,4 +3966,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get alarmPriorityCriticalHint => 'Klingelt, bis du ihn stoppst';
+
+  @override
+  String get testShabbatReminders => 'Schabbat-Erinnerungen testen';
+
+  @override
+  String get testShabbatSet =>
+      'Test-Erinnerungen gesetzt. Die erste klingelt in 1 Minute; du kannst das Handy sperren.';
+
+  @override
+  String get testShabbatNone => 'Noch keine Schabbat-Erinnerungen geplant.';
 }

@@ -3930,4 +3930,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get alarmPriorityCriticalHint => 'Reo đến khi bạn tắt';
+
+  @override
+  String get testShabbatReminders => 'Thử nhắc nhở Shabbat';
+
+  @override
+  String get testShabbatSet =>
+      'Đã đặt nhắc nhở thử. Cái đầu tiên reo sau 1 phút; bạn có thể khóa điện thoại.';
+
+  @override
+  String get testShabbatNone => 'Chưa có nhắc nhở Shabbat nào được lên kế hoạch.';
 }

@@ -1167,5 +1167,8 @@
   "alarmPriorityLoud": "Forte",
   "alarmPriorityLoudHint": "Sveglia a schermo intero, anche in Non disturbare",
   "alarmPriorityCritical": "Critico",
-  "alarmPriorityCriticalHint": "Suona finché non la fermi"
+  "alarmPriorityCriticalHint": "Suona finché non la fermi",
+  "testShabbatReminders": "Prova i promemoria dello Shabbat",
+  "testShabbatSet": "Promemoria di prova impostati. Il primo suona tra 1 minuto; puoi bloccare il telefono.",
+  "testShabbatNone": "Nessun promemoria dello Shabbat ancora pianificato."
 }

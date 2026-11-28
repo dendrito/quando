@@ -7137,6 +7137,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rings until you stop it'**
   String get alarmPriorityCriticalHint;
+
+  /// No description provided for @testShabbatReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Shabbat reminders'**
+  String get testShabbatReminders;
+
+  /// No description provided for @testShabbatSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Test reminders set. The first rings in 1 minute; you can lock the phone.'**
+  String get testShabbatSet;
+
+  /// No description provided for @testShabbatNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No Shabbat reminders are planned yet.'**
+  String get testShabbatNone;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

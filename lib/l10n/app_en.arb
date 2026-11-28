@@ -2318,5 +2318,8 @@
   "alarmPriorityLoud": "Loud",
   "alarmPriorityLoudHint": "Full-screen alarm, even in Do Not Disturb",
   "alarmPriorityCritical": "Critical",
-  "alarmPriorityCriticalHint": "Rings until you stop it"
+  "alarmPriorityCriticalHint": "Rings until you stop it",
+  "testShabbatReminders": "Test Shabbat reminders",
+  "testShabbatSet": "Test reminders set. The first rings in 1 minute; you can lock the phone.",
+  "testShabbatNone": "No Shabbat reminders are planned yet."
 }

@@ -3960,4 +3960,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get alarmPriorityCriticalHint => 'Toca até você parar';
+
+  @override
+  String get testShabbatReminders => 'Testar lembretes de Shabat';
+
+  @override
+  String get testShabbatSet =>
+      'Lembretes de teste criados. O primeiro toca em 1 minuto; pode bloquear o celular.';
+
+  @override
+  String get testShabbatNone => 'Nenhum lembrete de Shabat planejado ainda.';
 }

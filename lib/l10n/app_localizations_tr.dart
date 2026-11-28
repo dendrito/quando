@@ -3938,4 +3938,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get alarmPriorityCriticalHint => 'Sen durdurana kadar çalar';
+
+  @override
+  String get testShabbatReminders => 'Şabat hatırlatıcılarını dene';
+
+  @override
+  String get testShabbatSet =>
+      'Deneme hatırlatıcıları kuruldu. İlki 1 dakika sonra çalar; telefonu kilitleyebilirsin.';
+
+  @override
+  String get testShabbatNone => 'Henüz planlanmış Şabat hatırlatıcısı yok.';
 }

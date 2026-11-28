@@ -1167,5 +1167,8 @@
   "alarmPriorityLoud": "Громкий",
   "alarmPriorityLoudHint": "Будильник на весь экран, даже в режиме «Не беспокоить»",
   "alarmPriorityCritical": "Критичный",
-  "alarmPriorityCriticalHint": "Звонит, пока вы не остановите"
+  "alarmPriorityCriticalHint": "Звонит, пока вы не остановите",
+  "testShabbatReminders": "Проверить напоминания о Шаббате",
+  "testShabbatSet": "Тестовые напоминания установлены. Первое прозвучит через 1 минуту; можно заблокировать телефон.",
+  "testShabbatNone": "Напоминаний о Шаббате пока нет."
 }

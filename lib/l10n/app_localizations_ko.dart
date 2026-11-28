@@ -3848,4 +3848,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get alarmPriorityCriticalHint => '멈출 때까지 울립니다';
+
+  @override
+  String get testShabbatReminders => '안식일 알림 테스트';
+
+  @override
+  String get testShabbatSet => '테스트 알림을 설정했습니다. 첫 번째는 1분 뒤에 울리며, 휴대전화를 잠가도 됩니다.';
+
+  @override
+  String get testShabbatNone => '아직 예정된 안식일 알림이 없습니다.';
 }
