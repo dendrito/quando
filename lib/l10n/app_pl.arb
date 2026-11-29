@@ -1167,5 +1167,8 @@
   "alarmPriorityLoud": "Głośny",
   "alarmPriorityLoudHint": "Alarm na pełnym ekranie, także w trybie Nie przeszkadzać",
   "alarmPriorityCritical": "Krytyczny",
-  "alarmPriorityCriticalHint": "Dzwoni, dopóki go nie zatrzymasz"
+  "alarmPriorityCriticalHint": "Dzwoni, dopóki go nie zatrzymasz",
+  "testShabbatReminders": "Przetestuj przypomnienia o Szabacie",
+  "testShabbatSet": "Przypomnienia testowe ustawione. Pierwsze zadzwoni za 1 minutę; możesz zablokować telefon.",
+  "testShabbatNone": "Nie zaplanowano jeszcze przypomnień o Szabacie."
 }

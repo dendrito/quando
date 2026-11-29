@@ -3929,4 +3929,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get alarmPriorityCriticalHint => 'जब तक आप रोकें नहीं, बजता रहता है';
+
+  @override
+  String get testShabbatReminders => 'शबात रिमाइंडर जाँचें';
+
+  @override
+  String get testShabbatSet => 'जाँच रिमाइंडर सेट हो गए। पहला 1 मिनट में बजेगा; आप फ़ोन लॉक कर सकते हैं।';
+
+  @override
+  String get testShabbatNone => 'अभी कोई शबात रिमाइंडर निर्धारित नहीं है।';
 }

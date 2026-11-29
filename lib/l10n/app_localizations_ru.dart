@@ -4013,4 +4013,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get alarmPriorityCriticalHint => 'Звонит, пока вы не остановите';
+
+  @override
+  String get testShabbatReminders => 'Проверить напоминания о Шаббате';
+
+  @override
+  String get testShabbatSet =>
+      'Тестовые напоминания установлены. Первое прозвучит через 1 минуту; можно заблокировать телефон.';
+
+  @override
+  String get testShabbatNone => 'Напоминаний о Шаббате пока нет.';
 }

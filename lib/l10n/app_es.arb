@@ -1167,5 +1167,8 @@
   "alarmPriorityLoud": "Fuerte",
   "alarmPriorityLoudHint": "Alarma a pantalla completa, incluso en No molestar",
   "alarmPriorityCritical": "Crítico",
-  "alarmPriorityCriticalHint": "Suena hasta que la detengas"
+  "alarmPriorityCriticalHint": "Suena hasta que la detengas",
+  "testShabbatReminders": "Probar recordatorios de Shabat",
+  "testShabbatSet": "Recordatorios de prueba listos. El primero suena en 1 minuto; puedes bloquear el teléfono.",
+  "testShabbatNone": "Aún no hay recordatorios de Shabat planificados."
 }

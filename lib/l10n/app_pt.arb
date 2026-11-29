@@ -1167,5 +1167,8 @@
   "alarmPriorityLoud": "Alto",
   "alarmPriorityLoudHint": "Alarme em tela cheia, até no Não perturbe",
   "alarmPriorityCritical": "Crítico",
-  "alarmPriorityCriticalHint": "Toca até você parar"
+  "alarmPriorityCriticalHint": "Toca até você parar",
+  "testShabbatReminders": "Testar lembretes de Shabat",
+  "testShabbatSet": "Lembretes de teste criados. O primeiro toca em 1 minuto; pode bloquear o celular.",
+  "testShabbatNone": "Nenhum lembrete de Shabat planejado ainda."
 }

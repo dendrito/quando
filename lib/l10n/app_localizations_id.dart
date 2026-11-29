@@ -3940,4 +3940,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get alarmPriorityCriticalHint => 'Berbunyi sampai kamu menghentikannya';
+
+  @override
+  String get testShabbatReminders => 'Uji pengingat Shabbat';
+
+  @override
+  String get testShabbatSet =>
+      'Pengingat uji sudah diatur. Yang pertama berbunyi 1 menit lagi; kamu boleh mengunci ponsel.';
+
+  @override
+  String get testShabbatNone => 'Belum ada pengingat Shabbat yang direncanakan.';
 }

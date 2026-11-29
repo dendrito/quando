@@ -3959,4 +3959,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get alarmPriorityCriticalHint => 'Gaat af tot je stopt';
+
+  @override
+  String get testShabbatReminders => 'Sjabbat-herinneringen testen';
+
+  @override
+  String get testShabbatSet =>
+      'Testherinneringen ingesteld. De eerste gaat over 1 minuut af; je kunt de telefoon vergrendelen.';
+
+  @override
+  String get testShabbatNone => 'Er zijn nog geen sjabbat-herinneringen gepland.';
 }

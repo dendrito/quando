@@ -3983,4 +3983,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get alarmPriorityCriticalHint => 'يرنّ حتى توقفه';
+
+  @override
+  String get testShabbatReminders => 'جرّب تذكيرات السبت';
+
+  @override
+  String get testShabbatSet => 'تم ضبط تذكيرات تجريبية. أولها يرنّ بعد دقيقة؛ يمكنك قفل الهاتف.';
+
+  @override
+  String get testShabbatNone => 'لا توجد تذكيرات للسبت مخططة بعد.';
 }

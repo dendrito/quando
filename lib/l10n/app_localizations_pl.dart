@@ -4012,4 +4012,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get alarmPriorityCriticalHint => 'Dzwoni, dopóki go nie zatrzymasz';
+
+  @override
+  String get testShabbatReminders => 'Przetestuj przypomnienia o Szabacie';
+
+  @override
+  String get testShabbatSet =>
+      'Przypomnienia testowe ustawione. Pierwsze zadzwoni za 1 minutę; możesz zablokować telefon.';
+
+  @override
+  String get testShabbatNone => 'Nie zaplanowano jeszcze przypomnień o Szabacie.';
 }

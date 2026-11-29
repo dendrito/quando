@@ -3935,4 +3935,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alarmPriorityCriticalHint => 'Rings until you stop it';
+
+  @override
+  String get testShabbatReminders => 'Test Shabbat reminders';
+
+  @override
+  String get testShabbatSet => 'Test reminders set. The first rings in 1 minute; you can lock the phone.';
+
+  @override
+  String get testShabbatNone => 'No Shabbat reminders are planned yet.';
 }

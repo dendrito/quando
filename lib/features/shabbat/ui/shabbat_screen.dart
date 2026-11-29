@@ -10,6 +10,7 @@ import '../../shabbat/domain/jewish_times.dart';
 import 'city_picker.dart';
 import 'shabbat_card.dart';
 import 'preparation_controls.dart';
+import 'shabbat_test.dart';
 
 import 'package:quando/l10n/l10n.dart';
 
@@ -61,6 +62,16 @@ class ShabbatScreen extends ConsumerWidget {
               icon: const Icon(Icons.place_outlined, size: 18),
               label: Text(l10n.placeChange(place.name, place.inIsrael ? l10n.israel : l10n.outsideIsrael)),
               onPressed: () => pickShabbatPlace(context),
+            ),
+          ),
+
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              key: const ValueKey('test-shabbat-reminders'),
+              icon: const Icon(Icons.notifications_active_outlined, size: 18),
+              label: Text(l10n.testShabbatReminders),
+              onPressed: () => testShabbatReminders(context, ref),
             ),
           ),
 

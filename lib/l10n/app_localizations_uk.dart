@@ -4011,4 +4011,14 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get alarmPriorityCriticalHint => 'Дзвонить, доки ви не зупините';
+
+  @override
+  String get testShabbatReminders => 'Перевірити нагадування про Шабат';
+
+  @override
+  String get testShabbatSet =>
+      'Тестові нагадування встановлено. Перше пролунає за 1 хвилину; можна заблокувати телефон.';
+
+  @override
+  String get testShabbatNone => 'Нагадувань про Шабат поки немає.';
 }
