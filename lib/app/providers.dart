@@ -1380,9 +1380,14 @@ class SoundsNotifier extends Notifier<List<AlarmSound>> {
             drive: j['drive'] as String,
           ),
       ];
-      return [...AlarmSound.builtIns, if (mine) ...AlarmSound.mineVoices, ...own, ...drive];
+      return [
+        ...AlarmSound.builtIns,
+        if (mine && AlarmSound.mineVoicesBundled) ...AlarmSound.mineVoices,
+        ...own,
+        ...drive,
+      ];
     } catch (_) {
-      return [...AlarmSound.builtIns, if (mine) ...AlarmSound.mineVoices];
+      return [...AlarmSound.builtIns, if (mine && AlarmSound.mineVoicesBundled) ...AlarmSound.mineVoices];
     }
   }
 

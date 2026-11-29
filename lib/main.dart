@@ -9,6 +9,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
+import 'app/edition.dart';
 import 'app/providers.dart';
 import 'core/util/local_time.dart';
 import 'l10n/l10n.dart';
@@ -18,11 +19,19 @@ import 'features/calendar/data/calendar_background.dart';
 import 'features/ringing/data/spotify.dart';
 import 'features/settings/domain/ui_level.dart';
 import 'features/sounds/data/spotify_account.dart';
+import 'features/sounds/domain/sound.dart';
 import 'features/sounds/data/soundcloud.dart';
 import 'features/sounds/data/youtube_library.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (mine) {
+    // The voice mp3s are not in git, so CI builds have none: list them only when bundled.
+    try {
+      await rootBundle.load('assets/mine/shabat_shalom.mp3');
+      AlarmSound.mineVoicesBundled = true;
+    } catch (_) {}
+  }
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks([
       'Hebcal Torah reading references',

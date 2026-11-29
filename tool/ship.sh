@@ -101,7 +101,9 @@ ship_android() {
   local e=$1 apk=build/app/outputs/flutter-apk/app-$1-release.apk jdk=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
   # macOS has no system Java; fall back to Homebrew's JDK 17 (the project's jvmTarget).
   if [[ -z ${JAVA_HOME:-} ]] && ! /usr/libexec/java_home > /dev/null 2>&1 && [[ -d $jdk ]]; then export JAVA_HOME=$jdk; fi
-  run "$e android build" "$e-android-build" flutter build apk --release --flavor "$e" --dart-define="QUANDO_EDITION=$e" --dart-define="QUANDO_BUILD=$stamp"
+  # Output goes to the log: tail -f it to see a slow first build (Android components download).
+  echo "log: $logs/$e-android-build.log"
+  run "$e android build" "$e-android-build" flutter build apk --release --flavor "$e" --target-platform android-arm64 --build-number="${QUANDO_BUILD_NUMBER:-$(( $(git rev-list --count HEAD) + 3000 ))}" --dart-define="QUANDO_EDITION=$e" --dart-define="QUANDO_BUILD=$stamp"
   mkdir -p "$logs/android" && cp "$apk" "$logs/android/$e.apk"
   if $install; then run "$e android install" "$e-android-install" adb install -r "$logs/android/$e.apk"; fi
 }
