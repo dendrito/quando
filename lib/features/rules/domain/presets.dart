@@ -20,7 +20,7 @@ class Presets {
       Duration(minutes: 15),
       Duration(minutes: 5),
     ],
-    // Quando Mine: Iris counts down, Daniel says "Shabat shalom" at lighting.
+    // Meu Quando?: Iris counts down, Daniel says "Shabat shalom" at lighting.
     atEvent: mine,
     deliveries: mine
         ? {
@@ -61,7 +61,7 @@ class Presets {
     name: l10n.havdalah,
     appliesTo: {EventKind.holyDayEnd},
     atEvent: true,
-    // Quando Mine: Iris at 15 and 5 minutes before, Daniel "Shabua tob" at the end.
+    // Meu Quando?: Iris at 15 and 5 minutes before, Daniel "Shabua tob" at the end.
     before: mine ? [Duration(minutes: 15), Duration(minutes: 5)] : const [],
     after: mine ? const [] : [Duration(minutes: 15)],
     deliveries: mine

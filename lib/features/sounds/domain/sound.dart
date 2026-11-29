@@ -150,9 +150,12 @@ class AlarmSound {
     ),
   ];
 
-  /// Curió's own voice recordings for Quando Mine's Shabbat alarms: Iris
+  /// Curió's own voice recordings for Meu Quando?'s Shabbat alarms: Iris
   /// Lettieri counts down to candle lighting and Havdalah, Craque Daniel
   /// says "Shabat shalom" and "Shabua tob". Bundled in the Mine build only.
+  /// False in CI builds, where the gitignored mp3s are missing.
+  static bool mineVoicesBundled = false;
+
   static List<AlarmSound> get mineVoices => [
     for (final (m, label) in [(120, '2 h'), (60, '1 h'), (30, '30 min'), (15, '15 min'), (5, '5 min')])
       AlarmSound(

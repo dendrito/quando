@@ -47,5 +47,5 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# Personal voice recordings for Quando Mine: never committed
+# Personal voice recordings for Meu Quando?: never committed
 assets/mine/*.mp3
