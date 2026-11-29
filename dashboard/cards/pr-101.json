@@ -1,7 +1,7 @@
 {
   "id": "pr-101",
   "title": "Meu Quando?: local build fixes and voices only when bundled",
-  "status": "review",
+  "status": "done",
   "tag": "pr",
   "prs": [
     101
