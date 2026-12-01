@@ -3856,6 +3856,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get alarmPriorityLoudHint => 'おやすみモードでも全画面で鳴るアラーム';
 
   @override
+  String get alarmPriorityEverywhere => 'すべてで';
+
+  @override
+  String get alarmPriorityEverywhereHint => '本体とBluetoothの両方で';
+
+  @override
   String get alarmPriorityCritical => '緊急';
 
   @override

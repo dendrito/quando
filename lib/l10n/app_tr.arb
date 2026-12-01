@@ -1171,6 +1171,8 @@
   "alarmPriorityNormalHint": "Sesli bildirim",
   "alarmPriorityLoud": "Yüksek",
   "alarmPriorityLoudHint": "Rahatsız Etme'de bile tam ekran alarm",
+  "alarmPriorityEverywhere": "Her yerde",
+  "alarmPriorityEverywhereHint": "Telefon ve Bluetooth birlikte",
   "alarmPriorityCritical": "Kritik",
   "alarmPriorityCriticalHint": "Sen durdurana kadar çalar",
   "testShabbatReminders": "Şabat hatırlatıcılarını dene",

@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:alarm/alarm.dart';
 import 'package:alarm/utils/alarm_set.dart';
 
+import '../../../app/edition.dart';
 import '../../../core/scheduler/scheduler.dart';
 import '../../../core/util/format.dart';
 import '../../../core/util/platform.dart';
@@ -89,6 +90,8 @@ class AlarmRegistrar {
     vibrate: p.localAudio && !soft,
     androidFullScreenIntent: p.localAudio && !soft,
     warningNotificationOnKill: true,
+    // Meu Quando?: a connected Bluetooth device alone, unless the level says phone too.
+    preferConnectedAudioDevice: mine && !p.priority.onPhoneToo,
     // Each alarm's own volume and fades, shrunk to fit a short ring.
     volumeSettings: !p.localAudio
         ? const VolumeSettings.fixed(volume: 0, showSystemUI: false)

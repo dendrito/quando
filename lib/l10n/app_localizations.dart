@@ -7150,6 +7150,18 @@ abstract class AppLocalizations {
   /// **'Full-screen alarm, even in Do Not Disturb'**
   String get alarmPriorityLoudHint;
 
+  /// No description provided for @alarmPriorityEverywhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Everywhere'**
+  String get alarmPriorityEverywhere;
+
+  /// No description provided for @alarmPriorityEverywhereHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone and Bluetooth together'**
+  String get alarmPriorityEverywhereHint;
+
   /// No description provided for @alarmPriorityCritical.
   ///
   /// In en, this message translates to:

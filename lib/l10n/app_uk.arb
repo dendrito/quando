@@ -1171,6 +1171,8 @@
   "alarmPriorityNormalHint": "Сповіщення зі звуком",
   "alarmPriorityLoud": "Гучний",
   "alarmPriorityLoudHint": "Будильник на весь екран, навіть у режимі «Не турбувати»",
+  "alarmPriorityEverywhere": "Усюди",
+  "alarmPriorityEverywhereHint": "На телефоні й по Bluetooth",
   "alarmPriorityCritical": "Критичний",
   "alarmPriorityCriticalHint": "Дзвонить, доки ви не зупините",
   "testShabbatReminders": "Перевірити нагадування про Шабат",

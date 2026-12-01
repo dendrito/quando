@@ -1171,6 +1171,8 @@
   "alarmPriorityNormalHint": "音の出る通知",
   "alarmPriorityLoud": "大音量",
   "alarmPriorityLoudHint": "おやすみモードでも全画面で鳴るアラーム",
+  "alarmPriorityEverywhere": "すべてで",
+  "alarmPriorityEverywhereHint": "本体とBluetoothの両方で",
   "alarmPriorityCritical": "緊急",
   "alarmPriorityCriticalHint": "止めるまで鳴り続けます",
   "testShabbatReminders": "安息日のリマインダーをテスト",

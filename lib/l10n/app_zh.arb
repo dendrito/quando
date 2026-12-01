@@ -1171,6 +1171,8 @@
   "alarmPriorityNormalHint": "带声音的通知",
   "alarmPriorityLoud": "响亮",
   "alarmPriorityLoudHint": "全屏闹钟，勿扰模式下也会响",
+  "alarmPriorityEverywhere": "全部",
+  "alarmPriorityEverywhereHint": "手机和蓝牙同时响",
   "alarmPriorityCritical": "紧急",
   "alarmPriorityCriticalHint": "一直响到你关闭为止",
   "testShabbatReminders": "测试安息日提醒",

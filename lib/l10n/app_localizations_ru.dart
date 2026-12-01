@@ -4021,6 +4021,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get alarmPriorityLoudHint => 'Будильник на весь экран, даже в режиме «Не беспокоить»';
 
   @override
+  String get alarmPriorityEverywhere => 'Везде';
+
+  @override
+  String get alarmPriorityEverywhereHint => 'На телефоне и по Bluetooth';
+
+  @override
   String get alarmPriorityCritical => 'Критичный';
 
   @override

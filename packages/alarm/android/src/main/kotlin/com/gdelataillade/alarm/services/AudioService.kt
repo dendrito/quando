@@ -2,6 +2,7 @@ package com.gdelataillade.alarm.services
 
 import android.content.Context
 import android.media.AudioAttributes
+import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.media.MediaPlayer
 import android.media.RingtoneManager
@@ -107,26 +108,7 @@ class AudioService(private val context: Context) {
                 }
             }
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                val usage = if (preferConnectedAudioDevice)
-                    AudioAttributes.USAGE_MEDIA
-                else
-                    AudioAttributes.USAGE_ALARM
-                mediaPlayer.setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setUsage(usage)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                        .build()
-                )
-            } else {
-                @Suppress("DEPRECATION")
-                val stream = if (preferConnectedAudioDevice)
-                    AudioManager.STREAM_MUSIC
-                else
-                    AudioManager.STREAM_ALARM
-                @Suppress("DEPRECATION")
-                mediaPlayer.setAudioStreamType(stream)
-            }
+            applyAttributes(mediaPlayer, preferConnectedAudioDevice, AudioAttributes.CONTENT_TYPE_SONIFICATION)
 
             mediaPlayer.prepare()
             mediaPlayer.isLooping = loopAudio
@@ -157,25 +139,49 @@ class AudioService(private val context: Context) {
         }
     }
 
-    private fun applyAttributes(mediaPlayer: MediaPlayer, preferConnectedAudioDevice: Boolean) {
+    /**
+     * Quando: alarms always use the alarm stream, so they ring with the phone on
+     * mute. [preferConnectedAudioDevice] only picks where: true sends the sound to a
+     * connected Bluetooth device alone (the phone itself when none is connected);
+     * false leaves the system's own alarm routing, the phone speaker and any
+     * connected device together.
+     */
+    private fun applyAttributes(
+        mediaPlayer: MediaPlayer,
+        preferConnectedAudioDevice: Boolean,
+        contentType: Int = AudioAttributes.CONTENT_TYPE_MUSIC
+    ) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            val usage = if (preferConnectedAudioDevice)
-                AudioAttributes.USAGE_MEDIA
-            else
-                AudioAttributes.USAGE_ALARM
             mediaPlayer.setAudioAttributes(
                 AudioAttributes.Builder()
-                    .setUsage(usage)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .setUsage(AudioAttributes.USAGE_ALARM)
+                    .setContentType(contentType)
                     .build()
             )
         } else {
             @Suppress("DEPRECATION")
-            mediaPlayer.setAudioStreamType(
-                if (preferConnectedAudioDevice) AudioManager.STREAM_MUSIC else AudioManager.STREAM_ALARM
-            )
+            mediaPlayer.setAudioStreamType(AudioManager.STREAM_ALARM)
+        }
+        if (preferConnectedAudioDevice && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            connectedBluetooth()?.let { runCatching { mediaPlayer.setPreferredDevice(it) } }
         }
     }
+
+    /** A Bluetooth audio device that is connected right now, if any. */
+    private fun connectedBluetooth(): AudioDeviceInfo? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return null
+        val manager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        return runCatching {
+            manager.getDevices(AudioManager.GET_DEVICES_OUTPUTS).firstOrNull { isBluetooth(it.type) }
+        }.getOrNull()
+    }
+
+    private fun isBluetooth(type: Int): Boolean =
+        type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP ||
+            type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO ||
+            type == AudioDeviceInfo.TYPE_HEARING_AID ||
+            (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                (type == AudioDeviceInfo.TYPE_BLE_HEADSET || type == AudioDeviceInfo.TYPE_BLE_SPEAKER))
 
     /**
      * Quando: plays an online radio stream. If it hasn't started after

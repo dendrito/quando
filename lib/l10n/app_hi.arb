@@ -1171,6 +1171,8 @@
   "alarmPriorityNormalHint": "आवाज़ के साथ सूचना",
   "alarmPriorityLoud": "तेज़",
   "alarmPriorityLoudHint": "फ़ुल-स्क्रीन अलार्म, परेशान न करें में भी",
+  "alarmPriorityEverywhere": "हर जगह",
+  "alarmPriorityEverywhereHint": "फ़ोन और ब्लूटूथ दोनों पर",
   "alarmPriorityCritical": "अत्यावश्यक",
   "alarmPriorityCriticalHint": "जब तक आप रोकें नहीं, बजता रहता है",
   "testShabbatReminders": "शबात रिमाइंडर जाँचें",

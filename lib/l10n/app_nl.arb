@@ -1171,6 +1171,8 @@
   "alarmPriorityNormalHint": "Melding met geluid",
   "alarmPriorityLoud": "Luid",
   "alarmPriorityLoudHint": "Alarm op volledig scherm, ook bij Niet storen",
+  "alarmPriorityEverywhere": "Overal",
+  "alarmPriorityEverywhereHint": "Telefoon en Bluetooth samen",
   "alarmPriorityCritical": "Kritiek",
   "alarmPriorityCriticalHint": "Gaat af tot je stopt",
   "testShabbatReminders": "Sjabbat-herinneringen testen",

@@ -1171,6 +1171,8 @@
   "alarmPriorityNormalHint": "Notificação com som",
   "alarmPriorityLoud": "Alto",
   "alarmPriorityLoudHint": "Alarme em tela cheia, até no Não perturbe",
+  "alarmPriorityEverywhere": "Em todo lugar",
+  "alarmPriorityEverywhereHint": "No celular e no Bluetooth juntos",
   "alarmPriorityCritical": "Crítico",
   "alarmPriorityCriticalHint": "Toca até você parar",
   "testShabbatReminders": "Testar lembretes de Shabat",

@@ -1171,6 +1171,8 @@
   "alarmPriorityNormalHint": "Benachrichtigung mit Ton",
   "alarmPriorityLoud": "Laut",
   "alarmPriorityLoudHint": "Vollbild-Alarm, auch bei Nicht stören",
+  "alarmPriorityEverywhere": "Überall",
+  "alarmPriorityEverywhereHint": "Handy und Bluetooth zusammen",
   "alarmPriorityCritical": "Kritisch",
   "alarmPriorityCriticalHint": "Klingelt, bis du ihn stoppst",
   "testShabbatReminders": "Schabbat-Erinnerungen testen",

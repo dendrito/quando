@@ -3973,6 +3973,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get alarmPriorityLoudHint => 'Sveglia a schermo intero, anche in Non disturbare';
 
   @override
+  String get alarmPriorityEverywhere => 'Ovunque';
+
+  @override
+  String get alarmPriorityEverywhereHint => 'Telefono e Bluetooth insieme';
+
+  @override
   String get alarmPriorityCritical => 'Critico';
 
   @override

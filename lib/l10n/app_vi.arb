@@ -1171,6 +1171,8 @@
   "alarmPriorityNormalHint": "Thông báo có âm thanh",
   "alarmPriorityLoud": "To",
   "alarmPriorityLoudHint": "Báo thức toàn màn hình, kể cả khi Không làm phiền",
+  "alarmPriorityEverywhere": "Mọi nơi",
+  "alarmPriorityEverywhereHint": "Điện thoại và Bluetooth cùng lúc",
   "alarmPriorityCritical": "Khẩn cấp",
   "alarmPriorityCriticalHint": "Reo đến khi bạn tắt",
   "testShabbatReminders": "Thử nhắc nhở Shabbat",
