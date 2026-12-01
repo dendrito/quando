@@ -117,7 +117,7 @@ void main() {
       final geo = JewishTimes(place: london).events(from, to);
       final spStart = sp.singleWhere((e) => e.kind == EventKind.holyDayStart);
       final geoStart = geo.singleWhere((e) => e.kind == EventKind.holyDayStart);
-      expect(geoStart.at.difference(spStart.at).inMinutes, 2);
+      expect(spStart.at.difference(geoStart.at).inMinutes, 2);
       final spEnd = sp.singleWhere((e) => e.kind == EventKind.holyDayEnd);
       final geoEnd = geo.singleWhere((e) => e.kind == EventKind.holyDayEnd);
       expect(spEnd.at.difference(geoEnd.at).inMinutes.abs(), lessThan(8));
