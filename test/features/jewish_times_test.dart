@@ -107,4 +107,20 @@ void main() {
     expect(Places.candleMinutesAt(40.71, -74.0), 18); // New York
     expect(Places.candleMinutesAt(51.51, -0.13), 18); // London
   });
+
+  group('S&P London', () {
+    const london = Place(name: 'London', latitude: 51.5074, longitude: -0.1278, timeZone: 'Europe/London');
+    test('candles 16 minutes before sunset, havdalah later than the Geonim', () {
+      final from = DateTime.utc(2026, 12, 3);
+      final to = DateTime.utc(2026, 12, 7);
+      final sp = JewishTimes(place: london, havdalah: HavdalahOpinion.sephardiLondon).events(from, to);
+      final geo = JewishTimes(place: london).events(from, to);
+      final spStart = sp.singleWhere((e) => e.kind == EventKind.holyDayStart);
+      final geoStart = geo.singleWhere((e) => e.kind == EventKind.holyDayStart);
+      expect(geoStart.at.difference(spStart.at).inMinutes, 2);
+      final spEnd = sp.singleWhere((e) => e.kind == EventKind.holyDayEnd);
+      final geoEnd = geo.singleWhere((e) => e.kind == EventKind.holyDayEnd);
+      expect(spEnd.at.difference(geoEnd.at).inMinutes.abs(), lessThan(8));
+    });
+  });
 }

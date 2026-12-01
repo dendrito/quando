@@ -611,7 +611,7 @@ class HavdalahNotifier extends Notifier<HavdalahOpinion> {
   @override
   HavdalahOpinion build() {
     final name = ref.read(prefsProvider).getString('havdalah');
-    return HavdalahOpinion.values.firstWhere((h) => h.name == name, orElse: () => HavdalahOpinion.geonim);
+    return HavdalahOpinion.values.firstWhere((h) => h.name == name, orElse: () => mine ? HavdalahOpinion.sephardiLondon : HavdalahOpinion.geonim);
   }
 
   void set(HavdalahOpinion value) {
