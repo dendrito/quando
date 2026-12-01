@@ -179,15 +179,17 @@ class ShabbatScreen extends ConsumerWidget {
               onChanged: (v) => ref.read(placeProvider.notifier).setInIsrael(v),
             ),
             const SizedBox(height: 8),
-            Text(l10n.candleMinutesHeading(place.candleLightingMinutes), style: text.labelSmall),
-            Slider(
-              min: 10,
-              max: 60,
-              divisions: 50,
-              value: place.candleLightingMinutes.toDouble(),
-              label: '${place.candleLightingMinutes}',
-              onChanged: (v) => ref.read(placeProvider.notifier).setCandleMinutes(v.round()),
-            ),
+            if (ref.watch(havdalahProvider) != HavdalahOpinion.sephardiLondon) ...[
+              Text(l10n.candleMinutesHeading(place.candleLightingMinutes), style: text.labelSmall),
+              Slider(
+                min: 10,
+                max: 60,
+                divisions: 50,
+                value: place.candleLightingMinutes.toDouble(),
+                label: '${place.candleLightingMinutes}',
+                onChanged: (v) => ref.read(placeProvider.notifier).setCandleMinutes(v.round()),
+              ),
+            ],
             const SizedBox(height: 8),
             Text(l10n.endOfShabbatHeading, style: text.labelSmall),
             RadioGroup<HavdalahOpinion>(
@@ -195,6 +197,11 @@ class ShabbatScreen extends ConsumerWidget {
               onChanged: (v) => ref.read(havdalahProvider.notifier).set(v!),
               child: Column(
                 children: [
+                  RadioListTile(
+                    contentPadding: EdgeInsets.zero,
+                    value: HavdalahOpinion.sephardiLondon,
+                    title: Text(l10n.sephardiLondon),
+                  ),
                   RadioListTile(
                     contentPadding: EdgeInsets.zero,
                     value: HavdalahOpinion.geonim,

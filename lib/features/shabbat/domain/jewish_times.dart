@@ -12,6 +12,10 @@ enum HavdalahOpinion {
 
   /// 72 fixed minutes after sunset (Rabbeinu Tam).
   rabbeinuTam,
+
+  /// Spanish & Portuguese (London): candles 16 minutes before sunset, havdalah
+  /// with the sun 7° below the horizon plus 5 minutes.
+  sephardiLondon,
 }
 
 /// Produces Shabbat and festival events for a place, calculated on the phone
@@ -60,7 +64,7 @@ class JewishTimes {
             kind: EventKind.holyDayStart,
             title: '${l10n.candleLighting} · ${dayName(tomorrow)}',
             alias: '${l10nEn.candleLighting} · ${dayName(tomorrow, l10nEn)}',
-            at: sunset.toUtc().subtract(Duration(minutes: place.candleLightingMinutes)),
+            at: sunset.toUtc().subtract(Duration(minutes: _candleMinutes)),
             source: 'jewish',
           ),
         );
@@ -149,10 +153,18 @@ class JewishTimes {
     return ComplexZmanimCalendar.intGeoLocation(location);
   }
 
+  int get _candleMinutes =>
+      havdalah == HavdalahOpinion.sephardiLondon && !place.inIsrael ? 16 : place.candleLightingMinutes;
+
   DateTime? _nightfall(ComplexZmanimCalendar z) {
+    if (havdalah == HavdalahOpinion.sephardiLondon) {
+      final t = z.getSunsetOffsetByDegrees(97);
+      if (t != null) return t.toUtc().add(const Duration(minutes: 5));
+    }
     final t = switch (havdalah) {
       HavdalahOpinion.geonim => z.getTzais(),
       HavdalahOpinion.rabbeinuTam => z.getTzais72(),
+      HavdalahOpinion.sephardiLondon => z.getTzais(),
     };
     if (t != null) return t.toUtc();
     // Far north in summer the sun never gets 8.5° below the horizon: end at a
