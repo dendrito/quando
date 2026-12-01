@@ -3936,6 +3936,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get alarmPriorityLoudHint => 'Alarm layar penuh, bahkan saat Jangan Ganggu';
 
   @override
+  String get alarmPriorityEverywhere => 'Di mana saja';
+
+  @override
+  String get alarmPriorityEverywhereHint => 'Ponsel dan Bluetooth bersamaan';
+
+  @override
   String get alarmPriorityCritical => 'Kritis';
 
   @override

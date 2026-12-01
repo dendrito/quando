@@ -1166,6 +1166,8 @@
   "alarmPriorityNormalHint": "소리가 나는 알림",
   "alarmPriorityLoud": "크게",
   "alarmPriorityLoudHint": "방해 금지 모드에서도 전체 화면 알람",
+  "alarmPriorityEverywhere": "모두에서",
+  "alarmPriorityEverywhereHint": "휴대전화와 블루투스 함께",
   "alarmPriorityCritical": "긴급",
   "alarmPriorityCriticalHint": "멈출 때까지 울립니다",
   "testShabbatReminders": "안식일 알림 테스트",

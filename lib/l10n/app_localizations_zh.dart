@@ -3835,6 +3835,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get alarmPriorityLoudHint => '全屏闹钟，勿扰模式下也会响';
 
   @override
+  String get alarmPriorityEverywhere => '全部';
+
+  @override
+  String get alarmPriorityEverywhereHint => '手机和蓝牙同时响';
+
+  @override
   String get alarmPriorityCritical => '紧急';
 
   @override
@@ -7678,6 +7684,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get alarmPriorityLoudHint => '全螢幕鬧鐘，勿擾模式下也會響';
+
+  @override
+  String get alarmPriorityEverywhere => '全部';
+
+  @override
+  String get alarmPriorityEverywhereHint => '手机和蓝牙同时响';
 
   @override
   String get alarmPriorityCritical => '緊急';

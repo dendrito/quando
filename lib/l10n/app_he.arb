@@ -1166,6 +1166,8 @@
   "alarmPriorityNormalHint": "התראה עם צליל",
   "alarmPriorityLoud": "חזק",
   "alarmPriorityLoudHint": "התראה במסך מלא, גם במצב נא לא להפריע",
+  "alarmPriorityEverywhere": "בכל מקום",
+  "alarmPriorityEverywhereHint": "בטלפון ובבלוטוס יחד",
   "alarmPriorityCritical": "קריטי",
   "alarmPriorityCriticalHint": "מצלצל עד שתעצור אותו",
   "testShabbatReminders": "בדיקת תזכורות שבת",

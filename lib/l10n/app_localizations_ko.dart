@@ -3844,6 +3844,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get alarmPriorityLoudHint => '방해 금지 모드에서도 전체 화면 알람';
 
   @override
+  String get alarmPriorityEverywhere => '모두에서';
+
+  @override
+  String get alarmPriorityEverywhereHint => '휴대전화와 블루투스 함께';
+
+  @override
   String get alarmPriorityCritical => '긴급';
 
   @override

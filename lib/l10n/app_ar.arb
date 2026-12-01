@@ -1166,6 +1166,8 @@
   "alarmPriorityNormalHint": "إشعار بصوت",
   "alarmPriorityLoud": "عالٍ",
   "alarmPriorityLoudHint": "منبّه بملء الشاشة، حتى في وضع عدم الإزعاج",
+  "alarmPriorityEverywhere": "في كل مكان",
+  "alarmPriorityEverywhereHint": "على الهاتف والبلوتوث معًا",
   "alarmPriorityCritical": "حرج",
   "alarmPriorityCriticalHint": "يرنّ حتى توقفه",
   "testShabbatReminders": "جرّب تذكيرات السبت",

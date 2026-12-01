@@ -3925,6 +3925,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get alarmPriorityLoudHint => 'फ़ुल-स्क्रीन अलार्म, परेशान न करें में भी';
 
   @override
+  String get alarmPriorityEverywhere => 'हर जगह';
+
+  @override
+  String get alarmPriorityEverywhereHint => 'फ़ोन और ब्लूटूथ दोनों पर';
+
+  @override
   String get alarmPriorityCritical => 'अत्यावश्यक';
 
   @override

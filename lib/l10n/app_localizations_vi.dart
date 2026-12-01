@@ -3926,6 +3926,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get alarmPriorityLoudHint => 'Báo thức toàn màn hình, kể cả khi Không làm phiền';
 
   @override
+  String get alarmPriorityEverywhere => 'Mọi nơi';
+
+  @override
+  String get alarmPriorityEverywhereHint => 'Điện thoại và Bluetooth cùng lúc';
+
+  @override
   String get alarmPriorityCritical => 'Khẩn cấp';
 
   @override

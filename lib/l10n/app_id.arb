@@ -1166,6 +1166,8 @@
   "alarmPriorityNormalHint": "Notifikasi dengan suara",
   "alarmPriorityLoud": "Keras",
   "alarmPriorityLoudHint": "Alarm layar penuh, bahkan saat Jangan Ganggu",
+  "alarmPriorityEverywhere": "Di mana saja",
+  "alarmPriorityEverywhereHint": "Ponsel dan Bluetooth bersamaan",
   "alarmPriorityCritical": "Kritis",
   "alarmPriorityCriticalHint": "Berbunyi sampai kamu menghentikannya",
   "testShabbatReminders": "Uji pengingat Shabbat",

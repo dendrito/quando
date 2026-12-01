@@ -3955,6 +3955,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get alarmPriorityLoudHint => 'Alarm op volledig scherm, ook bij Niet storen';
 
   @override
+  String get alarmPriorityEverywhere => 'Overal';
+
+  @override
+  String get alarmPriorityEverywhereHint => 'Telefoon en Bluetooth samen';
+
+  @override
   String get alarmPriorityCritical => 'Kritiek';
 
   @override

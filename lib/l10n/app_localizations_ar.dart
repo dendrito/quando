@@ -3979,6 +3979,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get alarmPriorityLoudHint => 'منبّه بملء الشاشة، حتى في وضع عدم الإزعاج';
 
   @override
+  String get alarmPriorityEverywhere => 'في كل مكان';
+
+  @override
+  String get alarmPriorityEverywhereHint => 'على الهاتف والبلوتوث معًا';
+
+  @override
   String get alarmPriorityCritical => 'حرج';
 
   @override

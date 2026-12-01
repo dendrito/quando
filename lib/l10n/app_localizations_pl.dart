@@ -4008,6 +4008,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get alarmPriorityLoudHint => 'Alarm na pełnym ekranie, także w trybie Nie przeszkadzać';
 
   @override
+  String get alarmPriorityEverywhere => 'Wszędzie';
+
+  @override
+  String get alarmPriorityEverywhereHint => 'Telefon i Bluetooth razem';
+
+  @override
   String get alarmPriorityCritical => 'Krytyczny';
 
   @override

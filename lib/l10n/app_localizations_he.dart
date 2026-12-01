@@ -3920,6 +3920,12 @@ class AppLocalizationsHe extends AppLocalizations {
   String get alarmPriorityLoudHint => 'התראה במסך מלא, גם במצב נא לא להפריע';
 
   @override
+  String get alarmPriorityEverywhere => 'בכל מקום';
+
+  @override
+  String get alarmPriorityEverywhereHint => 'בטלפון ובבלוטוס יחד';
+
+  @override
   String get alarmPriorityCritical => 'קריטי';
 
   @override

@@ -2317,6 +2317,8 @@
   "alarmPriorityNormalHint": "Notification with sound",
   "alarmPriorityLoud": "Loud",
   "alarmPriorityLoudHint": "Full-screen alarm, even in Do Not Disturb",
+  "alarmPriorityEverywhere": "Everywhere",
+  "alarmPriorityEverywhereHint": "Phone and Bluetooth together",
   "alarmPriorityCritical": "Critical",
   "alarmPriorityCriticalHint": "Rings until you stop it",
   "testShabbatReminders": "Test Shabbat reminders",

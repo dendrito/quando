@@ -48,7 +48,7 @@ class VolumeService(context: Context) {
         // its own, otherwise the old target keeps being forced (#444).
         stopVolumeEnforcement()
 
-        activeStream = if (preferConnectedAudioDevice) AudioManager.STREAM_MUSIC else AudioManager.STREAM_ALARM
+        activeStream = AudioManager.STREAM_ALARM
         // Only the first alarm of a burst sees the user's own level; a later one would
         // record what its predecessor had already forced.
         if (savedVolume == null) {
@@ -75,8 +75,7 @@ class VolumeService(context: Context) {
     ) {
         stopVolumeEnforcement()
 
-        activeStream =
-            if (preferConnectedAudioDevice) AudioManager.STREAM_MUSIC else AudioManager.STREAM_ALARM
+        activeStream = AudioManager.STREAM_ALARM
         val live = audioManager.getStreamVolume(activeStream)
         val level =
             implicitEnforcementTarget(savedVolume, activeStream, live, otherAlarmPlaying)
@@ -151,10 +150,7 @@ class VolumeService(context: Context) {
 
     fun requestAudioFocus(preferConnectedAudioDevice: Boolean) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val usage = if (preferConnectedAudioDevice)
-                AudioAttributes.USAGE_MEDIA
-            else
-                AudioAttributes.USAGE_ALARM
+            val usage = AudioAttributes.USAGE_ALARM
             val audioAttributes = AudioAttributes.Builder()
                 .setUsage(usage)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
@@ -170,10 +166,7 @@ class VolumeService(context: Context) {
                 Log.e(TAG, "Audio focus request failed")
             }
         } else {
-            val stream = if (preferConnectedAudioDevice)
-                AudioManager.STREAM_MUSIC
-            else
-                AudioManager.STREAM_ALARM
+            val stream = AudioManager.STREAM_ALARM
             @Suppress("DEPRECATION")
             val result = audioManager.requestAudioFocus(
                 null,

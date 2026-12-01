@@ -1166,6 +1166,8 @@
   "alarmPriorityNormalHint": "Notification avec son",
   "alarmPriorityLoud": "Fort",
   "alarmPriorityLoudHint": "Alarme plein écran, même en Ne pas déranger",
+  "alarmPriorityEverywhere": "Partout",
+  "alarmPriorityEverywhereHint": "Téléphone et Bluetooth ensemble",
   "alarmPriorityCritical": "Critique",
   "alarmPriorityCriticalHint": "Sonne jusqu'à ce que vous l'arrêtiez",
   "testShabbatReminders": "Tester les rappels de Shabbat",

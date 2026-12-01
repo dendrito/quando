@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../app/edition.dart';
 import '../../../l10n/l10n.dart';
 import '../domain/alarm_priority.dart';
 
@@ -15,6 +16,7 @@ class PriorityPicker extends StatelessWidget {
     AlarmPriority.quiet => l10n.alarmPriorityQuiet,
     AlarmPriority.normal => l10n.alarmPriorityNormal,
     AlarmPriority.loud => l10n.alarmPriorityLoud,
+    AlarmPriority.everywhere => l10n.alarmPriorityEverywhere,
     AlarmPriority.critical => l10n.alarmPriorityCritical,
   };
 
@@ -22,6 +24,7 @@ class PriorityPicker extends StatelessWidget {
     AlarmPriority.quiet => l10n.alarmPriorityQuietHint,
     AlarmPriority.normal => l10n.alarmPriorityNormalHint,
     AlarmPriority.loud => l10n.alarmPriorityLoudHint,
+    AlarmPriority.everywhere => l10n.alarmPriorityEverywhereHint,
     AlarmPriority.critical => l10n.alarmPriorityCriticalHint,
   };
 
@@ -43,7 +46,8 @@ class PriorityPicker extends StatelessWidget {
         if (onDefault != null)
           row(const ValueKey('priority-default'), l10n.defaultLabel, null, value == null, onDefault!),
         for (final p in AlarmPriority.values)
-          row(ValueKey('priority-${p.name}'), label(p), hint(p), value == p, () => onChanged(p)),
+          if (p != AlarmPriority.everywhere || mine)
+            row(ValueKey('priority-${p.name}'), label(p), hint(p), value == p, () => onChanged(p)),
       ],
     );
   }

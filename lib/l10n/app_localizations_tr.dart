@@ -3934,6 +3934,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get alarmPriorityLoudHint => 'Rahatsız Etme\'de bile tam ekran alarm';
 
   @override
+  String get alarmPriorityEverywhere => 'Her yerde';
+
+  @override
+  String get alarmPriorityEverywhereHint => 'Telefon ve Bluetooth birlikte';
+
+  @override
   String get alarmPriorityCritical => 'Kritik';
 
   @override

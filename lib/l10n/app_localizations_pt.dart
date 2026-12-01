@@ -3956,6 +3956,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get alarmPriorityLoudHint => 'Alarme em tela cheia, até no Não perturbe';
 
   @override
+  String get alarmPriorityEverywhere => 'Em todo lugar';
+
+  @override
+  String get alarmPriorityEverywhereHint => 'No celular e no Bluetooth juntos';
+
+  @override
   String get alarmPriorityCritical => 'Crítico';
 
   @override

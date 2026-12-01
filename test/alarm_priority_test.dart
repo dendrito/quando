@@ -9,6 +9,13 @@ RingPayload _p({bool safe = false}) =>
     RingPayload.forAlarm(title: 't', body: 'b', options: const AlarmOptions(), shabbatSafe: safe);
 
 void main() {
+  test('only everywhere and above also play on the phone', () {
+    expect(AlarmPriority.loud.onPhoneToo, isFalse);
+    expect(AlarmPriority.everywhere.onPhoneToo, isTrue);
+    expect(AlarmPriority.critical.onPhoneToo, isTrue);
+    expect(AlarmPriority.parse('everywhere'), AlarmPriority.everywhere);
+  });
+
   test('priority survives storage and defaults to loud', () {
     expect(const AlarmOptions().priority, AlarmPriority.loud);
     final o = AlarmOptions.fromJson(const AlarmOptions(priority: AlarmPriority.normal).toJson());

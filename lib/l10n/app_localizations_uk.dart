@@ -4007,6 +4007,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get alarmPriorityLoudHint => 'Будильник на весь екран, навіть у режимі «Не турбувати»';
 
   @override
+  String get alarmPriorityEverywhere => 'Усюди';
+
+  @override
+  String get alarmPriorityEverywhereHint => 'На телефоні й по Bluetooth';
+
+  @override
   String get alarmPriorityCritical => 'Критичний';
 
   @override
