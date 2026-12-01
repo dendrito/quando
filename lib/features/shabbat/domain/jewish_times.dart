@@ -158,7 +158,7 @@ class JewishTimes {
 
   DateTime? _nightfall(ComplexZmanimCalendar z) {
     if (havdalah == HavdalahOpinion.sephardiLondon) {
-      final t = z.getSunsetOffsetByDegrees(AstronomicalCalendar.GEOMETRIC_ZENITH + 7);
+      final t = z.getSunsetOffsetByDegrees(97);
       if (t != null) return t.toUtc().add(const Duration(minutes: 5));
     }
     final t = switch (havdalah) {
