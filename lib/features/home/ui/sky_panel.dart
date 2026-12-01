@@ -112,7 +112,11 @@ class _SkyPanelState extends ConsumerState<SkyPanel> {
             if (!options.moon)
               Text('${l10n.moonsetLabel} · ${time(moon.set, l10n.noSetToday)}', style: text.bodySmall),
             Text(
-              '${l10n.nightfallLabel} ${time(nightfall, '—')} · ${switch (ref.watch(havdalahProvider)) { HavdalahOpinion.geonim => '8.5°', HavdalahOpinion.rabbeinuTam => '+72m', HavdalahOpinion.sephardiLondon => '7°+5m' }}',
+              '${l10n.nightfallLabel} ${time(nightfall, '—')} · ${switch (ref.watch(havdalahProvider)) {
+                HavdalahOpinion.geonim => '8.5°',
+                HavdalahOpinion.rabbeinuTam => '+72m',
+                HavdalahOpinion.sephardiLondon => '7°+5m',
+              }}',
               style: text.bodySmall,
             ),
             if (moon.alwaysUp) Text(l10n.moonAlwaysUp, style: text.bodySmall),
@@ -168,7 +172,11 @@ class _SkyPanelState extends ConsumerState<SkyPanel> {
     final moonSky = place != null && track != null ? SkyStrip.ofMoon(place, track, report) : null;
     final nightfallText = nightfall == null
         ? null
-        : '${l10n.nightfallLabel} ${time(nightfall, '—')} · ${switch (ref.watch(havdalahProvider)) { HavdalahOpinion.geonim => '8.5°', HavdalahOpinion.rabbeinuTam => '+72m', HavdalahOpinion.sephardiLondon => '7°+5m' }}';
+        : '${l10n.nightfallLabel} ${time(nightfall, '—')} · ${switch (ref.watch(havdalahProvider)) {
+            HavdalahOpinion.geonim => '8.5°',
+            HavdalahOpinion.rabbeinuTam => '+72m',
+            HavdalahOpinion.sephardiLondon => '7°+5m',
+          }}';
     final details = illumination != null && phases != null
         ? MoonDetails(
             illumination: illumination,

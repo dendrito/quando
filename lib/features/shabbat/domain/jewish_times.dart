@@ -153,9 +153,8 @@ class JewishTimes {
     return ComplexZmanimCalendar.intGeoLocation(location);
   }
 
-  int get _candleMinutes => havdalah == HavdalahOpinion.sephardiLondon && !place.inIsrael
-      ? 16
-      : place.candleLightingMinutes;
+  int get _candleMinutes =>
+      havdalah == HavdalahOpinion.sephardiLondon && !place.inIsrael ? 16 : place.candleLightingMinutes;
 
   DateTime? _nightfall(ComplexZmanimCalendar z) {
     if (havdalah == HavdalahOpinion.sephardiLondon) {
