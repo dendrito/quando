@@ -1,12 +1,14 @@
 {
   "id": "meu-quando-rings-on-mute",
   "title": "Meu Quando? alarms ring on mute, Bluetooth only",
-  "status": "review",
+  "status": "done",
   "group": "Alarms",
   "tag": "app",
   "threads": [
     "cmsg_01S2XqLxGrBPg2Wxfyp1KBzkNjWsLXhS726koR8SbeG82x"
   ],
-  "prs": [103],
+  "prs": [
+    103
+  ],
   "order": 152
 }
