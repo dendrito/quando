@@ -901,6 +901,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get nightfallGeonim => 'Salida de las estrellas (Gueonim, 8,5°)';
 
   @override
+  String get sephardiLondon => 'S&P London';
+
+  @override
   String get rabbeinuTam => '72 minutos después del atardecer (Rabenu Tam)';
 
   @override

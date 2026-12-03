@@ -878,6 +878,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nightfallGeonim => '星出（Geonim，8.5°）';
 
   @override
+  String get sephardiLondon => 'S&P London';
+
+  @override
   String get rabbeinuTam => '日落后 72 分钟（Rabbeinu Tam）';
 
   @override
@@ -4739,6 +4742,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get nightfallGeonim => '星出（Geonim，8.5°）';
+
+  @override
+  String get sephardiLondon => 'S&P London';
 
   @override
   String get rabbeinuTam => '日落後 72 分鐘（Rabbeinu Tam）';

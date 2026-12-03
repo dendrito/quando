@@ -41,6 +41,7 @@ import '../features/settings/domain/alarm_options.dart';
 import '../features/sounds/domain/sound.dart';
 import '../features/shabbat/domain/jewish_times.dart';
 import '../features/shabbat/domain/place.dart';
+import '../features/shabbat/domain/zemanim.dart';
 import '../features/shabbat/ui/city_picker.dart'
     show LocationFailure, LocationProblem, locationLookupProvider;
 import '../features/weather_alarms/data/weather_alarm_alarms.dart';
@@ -633,7 +634,8 @@ class HavdalahNotifier extends Notifier<HavdalahOpinion> {
     final name = ref.read(prefsProvider).getString('havdalah');
     return HavdalahOpinion.values.firstWhere(
       (h) => h.name == name,
-      orElse: () => mine ? HavdalahOpinion.sephardiLondon : HavdalahOpinion.geonim,
+      // Matai? and Meu Quando? start on S&P London (KosherJava, 16 min, 7°+5).
+      orElse: () => jewishHome ? HavdalahOpinion.sephardiLondon : HavdalahOpinion.geonim,
     );
   }
 
@@ -644,6 +646,29 @@ class HavdalahNotifier extends Notifier<HavdalahOpinion> {
 }
 
 final havdalahProvider = NotifierProvider<HavdalahNotifier, HavdalahOpinion>(HavdalahNotifier.new);
+
+/// The person's own tradition for dawn, talit and the day's hours.
+class ZemanimOpinionsNotifier extends Notifier<ZemanimOpinions> {
+  @override
+  ZemanimOpinions build() {
+    try {
+      return ZemanimOpinions.fromJson(
+        jsonDecode(ref.read(prefsProvider).getString('zemanim.opinions') ?? '{}') as Map<String, dynamic>,
+      );
+    } catch (_) {
+      return const ZemanimOpinions();
+    }
+  }
+
+  void set(ZemanimOpinions value) {
+    state = value;
+    ref.read(prefsProvider).setString('zemanim.opinions', jsonEncode(value.toJson()));
+  }
+}
+
+final zemanimOpinionsProvider = NotifierProvider<ZemanimOpinionsNotifier, ZemanimOpinions>(
+  ZemanimOpinionsNotifier.new,
+);
 
 class RulesNotifier extends Notifier<List<AlarmRule>> {
   SharedPreferences get _prefs => ref.read(prefsProvider);

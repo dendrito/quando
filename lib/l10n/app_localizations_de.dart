@@ -900,6 +900,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get nightfallGeonim => 'Nachteinbruch (Geonim, 8,5°)';
 
   @override
+  String get sephardiLondon => 'S&P London';
+
+  @override
   String get rabbeinuTam => '72 Minuten nach Sonnenuntergang (Rabbenu Tam)';
 
   @override

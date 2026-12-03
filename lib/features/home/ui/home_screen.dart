@@ -20,6 +20,7 @@ import '../../alarms/ui/missed_ask.dart';
 import '../../shabbat/ui/city_picker.dart';
 import '../../shabbat/ui/shabbat_card.dart';
 import '../../shabbat/ui/preparation_controls.dart';
+import '../../shabbat/ui/zemanim_text.dart' show zemanimTitle;
 import '../../../app/edition.dart';
 import '../../shabbat/domain/hebrew_date.dart';
 import '../../timezones/ui/world_clocks.dart';
@@ -795,6 +796,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               icon: Icons.timer_outlined,
                               label: l10n.timersTitle,
                               onTap: () => context.push('/timers'),
+                            ),
+                          if (jewishHome)
+                            HeaderAction(
+                              icon: Icons.wb_twilight,
+                              label: zemanimTitle,
+                              onTap: () => context.push('/zemanim'),
                             ),
                           HeaderAction(
                             icon: Icons.event_outlined,

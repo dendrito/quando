@@ -933,6 +933,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get nightfallGeonim => 'Поява зірок (Гаонім, 8,5°)';
 
   @override
+  String get sephardiLondon => 'S&P London';
+
+  @override
   String get rabbeinuTam => '72 хвилини після заходу (Рабейну Там)';
 
   @override

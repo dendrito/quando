@@ -894,7 +894,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get endOfShabbatHeading => 'FIM DO SHABAT E DAS FESTAS';
 
   @override
-  String get nightfallGeonim => 'Saída das estrelas (Gueonim, 8,5°)';
+  String get nightfallGeonim => 'Hebcal · Gueonim, 8,5°';
+
+  @override
+  String get sephardiLondon => 'S&P London · 16 min, 7° + 5 min';
 
   @override
   String get rabbeinuTam => '72 minutos após o pôr do sol (Rabeinu Tam)';

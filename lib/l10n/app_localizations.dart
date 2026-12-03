@@ -1639,8 +1639,14 @@ abstract class AppLocalizations {
   /// No description provided for @nightfallGeonim.
   ///
   /// In en, this message translates to:
-  /// **'Nightfall (Geonim, 8.5°)'**
+  /// **'Hebcal · Geonim, 8.5°'**
   String get nightfallGeonim;
+
+  /// No description provided for @sephardiLondon.
+  ///
+  /// In en, this message translates to:
+  /// **'S&P London · 16 min, 7° + 5 min'**
+  String get sephardiLondon;
 
   /// No description provided for @rabbeinuTam.
   ///

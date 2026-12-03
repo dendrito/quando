@@ -34,6 +34,7 @@ import '../features/ringing/ring_payload.dart';
 import '../features/ringing/ring_screen.dart';
 import '../features/rules/ui/preset_screen.dart';
 import '../features/shabbat/ui/shabbat_screen.dart';
+import '../features/shabbat/ui/zemanim_screen.dart';
 import '../features/sync/sync_service.dart';
 import '../features/timers/ui/timers_screen.dart';
 import '../features/sounds/ui/sounds_screen.dart';
@@ -75,6 +76,7 @@ final _router = GoRouter(
           CalendarRuleScreen(id: state.pathParameters['id']!, timesQuery: state.uri.queryParameters['times']),
     ),
     GoRoute(path: '/shabbat', builder: (context, state) => const ShabbatScreen()),
+    GoRoute(path: '/zemanim', builder: (context, state) => const ZemanimScreen()),
     GoRoute(
       path: '/preset/:id',
       builder: (context, state) => PresetScreen(id: state.pathParameters['id']!),
