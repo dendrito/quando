@@ -1,10 +1,12 @@
 {
   "id": "zemanim-kosherjava-defaults",
   "title": "Zemanim screen and KosherJava times for Matai? and Meu Quando?",
-  "status": "review",
+  "status": "done",
   "tag": "app",
   "note": "PR open. Quando? unchanged.",
-  "prs": [104],
+  "prs": [
+    104
+  ],
   "threads": [
     "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzk5HfYB7cgjaaniWsamMNZdP"
   ],
