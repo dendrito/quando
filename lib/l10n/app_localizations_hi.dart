@@ -893,6 +893,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get nightfallGeonim => 'तारे निकलना (गेओनीम, 8.5°)';
 
   @override
+  String get sephardiLondon => 'S&P London';
+
+  @override
   String get rabbeinuTam => 'सूर्यास्त के 72 मिनट बाद (रब्बेनु ताम)';
 
   @override

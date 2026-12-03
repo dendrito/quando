@@ -882,6 +882,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get nightfallGeonim => '星の出（ゲオニーム、8.5°）';
 
   @override
+  String get sephardiLondon => 'S&P London';
+
+  @override
   String get rabbeinuTam => '日の入りの72分後（ラベイヌ・タム）';
 
   @override

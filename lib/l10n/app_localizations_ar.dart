@@ -932,6 +932,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nightfallGeonim => 'ظهور النجوم (الجيونيم، 8.5°)';
 
   @override
+  String get sephardiLondon => 'S&P London';
+
+  @override
   String get rabbeinuTam => '72 دقيقة بعد الغروب (رابينو تام)';
 
   @override

@@ -898,6 +898,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get nightfallGeonim => 'Vallen van de avond (Geoniem, 8,5°)';
 
   @override
+  String get sephardiLondon => 'S&P London';
+
+  @override
   String get rabbeinuTam => '72 minuten na zonsondergang (Rabbeinoe Tam)';
 
   @override

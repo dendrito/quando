@@ -1,0 +1,12 @@
+{
+  "id": "zemanim-kosherjava-defaults",
+  "title": "Zemanim screen and KosherJava times for Matai? and Meu Quando?",
+  "status": "review",
+  "tag": "app",
+  "note": "PR open. Quando? unchanged.",
+  "prs": [104],
+  "threads": [
+    "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzk5HfYB7cgjaaniWsamMNZdP"
+  ],
+  "details": "Matai? and Meu Quando? start on S&P London times (KosherJava: candles 16 min, nightfall 7° + 5 min). Hebcal (18 min, 8.5°) and Rabbeinu Tam stay as choices. New Zemanim screen from the home header: 11 daily times with Hebrew names, past dimmed, next in amber, tap for a one-line caption. Tradition sheet: dawn 16.1° or 72 min, talit 11.5° or 10.2°, GRA or Magen Avraham, nightfall."
+}

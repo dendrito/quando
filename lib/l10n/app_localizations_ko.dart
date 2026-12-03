@@ -883,6 +883,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get nightfallGeonim => '별이 뜰 때 (게오님, 8.5°)';
 
   @override
+  String get sephardiLondon => 'S&P London';
+
+  @override
   String get rabbeinuTam => '일몰 72분 후 (라베이누 탐)';
 
   @override

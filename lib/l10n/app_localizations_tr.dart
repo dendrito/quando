@@ -894,6 +894,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get nightfallGeonim => 'Yıldızların çıkışı (Geonim, 8,5°)';
 
   @override
+  String get sephardiLondon => 'S&P London';
+
+  @override
   String get rabbeinuTam => 'Gün batımından 72 dakika sonra (Rabenu Tam)';
 
   @override
