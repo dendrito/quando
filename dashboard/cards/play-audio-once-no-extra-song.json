@@ -1,0 +1,7 @@
+{
+  "id": "play-audio-once-no-extra-song",
+  "title": "Meu Quando?: play the reminder audio once, nothing after",
+  "status": "review",
+  "group": "Alarms",
+  "order": 150
+}
