@@ -130,6 +130,12 @@ abstract class AppLocalizations {
     Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
+  /// No description provided for @restoreShabbatAlarms.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Shabbat alarms'**
+  String get restoreShabbatAlarms;
+
   /// No description provided for @chanukahLights.
   ///
   /// In en, this message translates to:

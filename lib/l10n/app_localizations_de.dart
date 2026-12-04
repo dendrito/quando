@@ -10,6 +10,9 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String get restoreShabbatAlarms => 'Schabbat-Wecker zurücksetzen';
+
+  @override
   String get chanukahLights => 'Chanukka-Lichter';
 
   @override

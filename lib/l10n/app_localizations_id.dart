@@ -10,6 +10,9 @@ class AppLocalizationsId extends AppLocalizations {
   AppLocalizationsId([String locale = 'id']) : super(locale);
 
   @override
+  String get restoreShabbatAlarms => 'Pulihkan alarm Sabat';
+
+  @override
   String get chanukahLights => 'Lilin Hanukkah';
 
   @override

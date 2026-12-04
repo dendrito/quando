@@ -10,6 +10,9 @@ class AppLocalizationsPl extends AppLocalizations {
   AppLocalizationsPl([String locale = 'pl']) : super(locale);
 
   @override
+  String get restoreShabbatAlarms => 'Przywróć alarmy szabatu';
+
+  @override
   String get chanukahLights => 'Świece chanukowe';
 
   @override

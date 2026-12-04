@@ -10,6 +10,9 @@ class AppLocalizationsUk extends AppLocalizations {
   AppLocalizationsUk([String locale = 'uk']) : super(locale);
 
   @override
+  String get restoreShabbatAlarms => 'Відновити будильники Шабату';
+
+  @override
   String get chanukahLights => 'Ханукальні свічки';
 
   @override

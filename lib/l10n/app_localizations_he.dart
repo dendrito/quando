@@ -10,6 +10,9 @@ class AppLocalizationsHe extends AppLocalizations {
   AppLocalizationsHe([String locale = 'he']) : super(locale);
 
   @override
+  String get restoreShabbatAlarms => 'שחזור התראות שבת';
+
+  @override
   String get chanukahLights => 'הדלקת נרות חנוכה';
 
   @override

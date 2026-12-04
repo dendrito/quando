@@ -10,6 +10,9 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
+  String get restoreShabbatAlarms => 'Восстановить будильники Шаббата';
+
+  @override
   String get chanukahLights => 'Ханукальные свечи';
 
   @override

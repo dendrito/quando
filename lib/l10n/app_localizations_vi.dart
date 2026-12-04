@@ -10,6 +10,9 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
+  String get restoreShabbatAlarms => 'Khôi phục báo thức Shabbat';
+
+  @override
   String get chanukahLights => 'Thắp nến Hanukkah';
 
   @override

@@ -167,6 +167,24 @@ class ShabbatScreen extends ConsumerWidget {
                 },
               ),
             ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              icon: const Icon(Icons.settings_backup_restore),
+              label: Text(l10n.restoreShabbatAlarms),
+              onPressed: () {
+                final rulesNotifier = ref.read(rulesProvider.notifier);
+                for (final id in const ['preset.countdown', 'preset.secondNight', 'preset.havdalah']) {
+                  rulesNotifier
+                    ..reset(id)
+                    ..restore(id);
+                }
+                ref.read(preparationProvider.notifier)
+                  ..setEnabled(true)
+                  ..skipUntil(null);
+              },
+            ),
+          ),
           Text(l10n.presetsHint, style: text.bodySmall),
 
           // ---- How the times are worked out (moved here from Settings) ----
