@@ -1,4 +1,5 @@
 {
+  "festivalAlarms": "Święta",
   "@@locale": "pl",
   "undo": "Cofnij",
   "duplicatedNamed": "Zduplikowano „{name}”",

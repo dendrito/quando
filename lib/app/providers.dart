@@ -1,3 +1,5 @@
+import '../core/util/local_time.dart';
+
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show debugPrint;
@@ -647,6 +649,43 @@ class HavdalahNotifier extends Notifier<HavdalahOpinion> {
 
 final havdalahProvider = NotifierProvider<HavdalahNotifier, HavdalahOpinion>(HavdalahNotifier.new);
 
+/// Two switches: alarms for ordinary Shabbatot, and for festivals (Yom Tov).
+/// A festival that falls on or next to Shabbat is one period, rings once, and
+/// follows the Shabbat switch.
+class _SwitchNotifier extends Notifier<bool> {
+  _SwitchNotifier(this.key);
+  final String key;
+
+  @override
+  bool build() => ref.read(prefsProvider).getBool(key) ?? true;
+
+  void set(bool value) {
+    state = value;
+    ref.read(prefsProvider).setBool(key, value);
+  }
+}
+
+final festivalAlarmsProvider = NotifierProvider<_SwitchNotifier, bool>(
+  () => _SwitchNotifier('alarms.festivals'),
+);
+final shabbatAlarmsProvider = NotifierProvider<_SwitchNotifier, bool>(
+  () => _SwitchNotifier('alarms.shabbat'),
+);
+
+/// True when some day from [p]'s start to its end is a Saturday in [zone].
+bool periodHasShabbat(HolyPeriod p, String zone) {
+  final start = inZone(p.start, zone);
+  final end = inZone(p.end, zone);
+  for (
+    var d = DateTime.utc(start.year, start.month, start.day);
+    !d.isAfter(DateTime.utc(end.year, end.month, end.day));
+    d = d.add(const Duration(days: 1))
+  ) {
+    if (d.weekday == DateTime.saturday) return true;
+  }
+  return false;
+}
+
 /// The person's own tradition for dawn, talit and the day's hours.
 class ZemanimOpinionsNotifier extends Notifier<ZemanimOpinions> {
   @override
@@ -1255,7 +1294,21 @@ final eventsProvider = Provider<List<AnchorEvent>>((ref) {
   ref.watch(localeProvider);
   final now = ref.watch(clockProvider)();
   final window = scheduler.eventWindow(now, ref.watch(allRulesProvider));
-  final events = ref.watch(jewishTimesProvider).events(window.from, window.to)
+  final jewish = ref.watch(jewishTimesProvider);
+  final events = jewish.events(window.from, window.to);
+  final festivals = ref.watch(festivalAlarmsProvider);
+  final shabbats = ref.watch(shabbatAlarmsProvider);
+  if (!festivals || !shabbats) {
+    final zone = ref.watch(placeProvider).timeZone;
+    final off = [
+      for (final p in jewish.periods(window.from, window.to))
+        // No Saturday in it: a festival. With a Saturday (a festival touching
+        // Shabbat too): it follows the Shabbat switch and rings once.
+        if (!periodHasShabbat(p, zone) ? !festivals : !shabbats) p,
+    ];
+    events.removeWhere((e) => off.any((p) => !e.at.isBefore(p.start) && !e.at.isAfter(p.end)));
+  }
+  events
     ..addAll(ref.watch(calendarProvider.select((c) => c.events)))
     ..addAll(rememberedEvents(ref.watch(calendarRulesProvider), ref.watch(calendarMemoryProvider)));
   final wantsSun = ref

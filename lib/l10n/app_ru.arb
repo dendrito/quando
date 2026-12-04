@@ -1,4 +1,5 @@
 {
+  "festivalAlarms": "Праздники",
   "@@locale": "ru",
   "undo": "Отменить",
   "duplicatedNamed": "«{name}» скопирован",

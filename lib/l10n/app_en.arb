@@ -1,4 +1,5 @@
 {
+  "festivalAlarms": "Festivals",
   "@@locale": "en",
   "undo": "Undo",
   "duplicatedNamed": "Duplicated “{name}”",

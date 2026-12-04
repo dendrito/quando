@@ -1,4 +1,5 @@
 {
+  "festivalAlarms": "חגים",
   "@@locale": "he",
   "undo": "ביטול",
   "duplicatedNamed": "„{name}” שוכפל",

@@ -10,6 +10,9 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String get festivalAlarms => 'Feiertage';
+
+  @override
   String get undo => 'Rückgängig';
 
   @override

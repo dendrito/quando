@@ -1,4 +1,5 @@
 {
+  "festivalAlarms": "Свята",
   "@@locale": "uk",
   "undo": "Скасувати",
   "duplicatedNamed": "«{name}» скопійовано",

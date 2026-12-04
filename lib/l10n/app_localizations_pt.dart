@@ -10,6 +10,9 @@ class AppLocalizationsPt extends AppLocalizations {
   AppLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
+  String get festivalAlarms => 'Festas';
+
+  @override
   String get undo => 'Desfazer';
 
   @override

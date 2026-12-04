@@ -1,4 +1,5 @@
 {
+  "festivalAlarms": "Feiertage",
   "@@locale": "de",
   "undo": "Rückgängig",
   "duplicatedNamed": "„{name}“ dupliziert",

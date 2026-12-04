@@ -10,6 +10,9 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
+  String get festivalAlarms => '祝祭日';
+
+  @override
   String get undo => '元に戻す';
 
   @override

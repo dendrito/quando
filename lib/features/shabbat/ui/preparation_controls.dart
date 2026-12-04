@@ -109,6 +109,18 @@ class PreparationControls extends ConsumerWidget {
             value: lock.shabbat,
             onChanged: (v) => ref.read(lockSettingsProvider.notifier).update((s) => s.copyWith(shabbat: v)),
           ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.shabbat),
+            value: ref.watch(shabbatAlarmsProvider),
+            onChanged: (v) => ref.read(shabbatAlarmsProvider.notifier).set(v),
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.festivalAlarms),
+            value: ref.watch(festivalAlarmsProvider),
+            onChanged: (v) => ref.read(festivalAlarmsProvider.notifier).set(v),
+          ),
           for (final rule in rules.where(
             (r) => !prep.any((p) => p.id == r.id) && !hidden.contains(r.id) && r.id != havdalahRule?.id,
           ))

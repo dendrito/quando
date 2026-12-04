@@ -1,4 +1,5 @@
 {
+  "festivalAlarms": "الأعياد",
   "@@locale": "ar",
   "undo": "تراجع",
   "duplicatedNamed": "تم نسخ “{name}”",

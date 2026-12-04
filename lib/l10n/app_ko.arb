@@ -1,4 +1,5 @@
 {
+  "festivalAlarms": "절기",
   "@@locale": "ko",
   "undo": "실행 취소",
   "duplicatedNamed": "“{name}” 복제됨",
