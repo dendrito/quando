@@ -69,32 +69,39 @@ class _QuoteLineState extends ConsumerState<QuoteLine> {
             )
           : const SizedBox.shrink();
     }
+    final switcher = AnimatedSwitcher(
+      duration: const Duration(milliseconds: 400),
+      child: widget.oneLine
+          ? Text(
+              '${q.text} — ${q.by}',
+              key: ValueKey(q.text),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: text.bodyMedium?.copyWith(color: color, fontStyle: FontStyle.italic),
+            )
+          : Column(
+              key: ValueKey(q.text),
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  q.text,
+                  style: text.bodyLarge?.copyWith(color: color, fontStyle: FontStyle.italic),
+                ),
+                const SizedBox(height: 2),
+                Text('— ${q.by}', style: text.bodySmall?.copyWith(color: color.withValues(alpha: 0.75))),
+              ],
+            ),
+    );
+    // One line is shorter than a finger: keep the tap target 48 high.
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () => setState(() => _skip++),
-      child: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 400),
-        child: widget.oneLine
-            ? Text(
-                '${q.text} — ${q.by}',
-                key: ValueKey(q.text),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: text.bodyMedium?.copyWith(color: color, fontStyle: FontStyle.italic),
-              )
-            : Column(
-                key: ValueKey(q.text),
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    q.text,
-                    style: text.bodyLarge?.copyWith(color: color, fontStyle: FontStyle.italic),
-                  ),
-                  const SizedBox(height: 2),
-                  Text('— ${q.by}', style: text.bodySmall?.copyWith(color: color.withValues(alpha: 0.75))),
-                ],
-              ),
-      ),
+      child: widget.oneLine
+          ? ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Align(alignment: AlignmentDirectional.centerStart, child: switcher),
+            )
+          : switcher,
     );
   }
 }

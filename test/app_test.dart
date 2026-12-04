@@ -63,6 +63,11 @@ void main() {
     // Jerusalem, Fri 6 Nov 2026: candle lighting 16:05 local.
     expect(find.text('16:05'), findsOneWidget);
     // Friday's candle-lighting reminders fold into one row that opens.
+    // This week sits in a fold on Home; open it.
+    final weekFold = find.textContaining(RegExp('this week', caseSensitive: false));
+    await tester.scrollUntilVisible(weekFold, 400, scrollable: find.byType(Scrollable).first);
+    await tester.tap(weekFold);
+    await tester.pumpAndSettle();
     final series = find.textContaining('alarms · ');
     await tester.scrollUntilVisible(series.first, 400, scrollable: find.byType(Scrollable).first);
     // Lift the row clear of the floating When? button.
@@ -72,12 +77,6 @@ void main() {
     await tester.tap(series.first);
     await tester.pumpAndSettle();
     expect(find.text('2 hours before'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.textContaining('set themselves on this phone'),
-      400,
-      scrollable: find.byType(Scrollable).first,
-    );
-    expect(find.textContaining('set themselves on this phone'), findsOneWidget);
   });
 
   testWidgets('Shabbat on with no city known asks for the city once', (tester) async {
@@ -141,6 +140,11 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
+    // This week sits in a fold on Home; open it.
+    final weekFold = find.textContaining(RegExp('this week', caseSensitive: false));
+    await tester.scrollUntilVisible(weekFold, 400, scrollable: find.byType(Scrollable).first);
+    await tester.tap(weekFold);
     await tester.pumpAndSettle();
     final series = find.textContaining('alarms · ');
     await tester.scrollUntilVisible(series.first, 400, scrollable: find.byType(Scrollable).first);

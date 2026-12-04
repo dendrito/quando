@@ -12,6 +12,7 @@ class Fold extends StatelessWidget {
     this.count,
     this.summary,
     this.initiallyExpanded = false,
+    this.night = false,
   });
 
   final String title;
@@ -24,13 +25,16 @@ class Fold extends StatelessWidget {
   final String? summary;
   final bool initiallyExpanded;
 
+  /// On the night-coloured Home, whatever the theme in use.
+  final bool night;
+
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     return Padding(
       padding: const EdgeInsets.only(top: 6),
       child: Material(
-        color: QuandoColors.surface,
+        color: night ? DuskColors.surface : QuandoColors.surface,
         borderRadius: const BorderRadius.all(Radius.circular(22)),
         clipBehavior: Clip.antiAlias,
         child: Theme(

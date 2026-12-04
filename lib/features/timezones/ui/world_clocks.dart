@@ -12,7 +12,10 @@ import 'package:quando/l10n/l10n.dart';
 
 /// Home-screen clocks for the zones you care about, ticking every 20 s.
 class WorldClocks extends ConsumerStatefulWidget {
-  const WorldClocks({super.key, this.now});
+  const WorldClocks({super.key, this.now, this.heading = true});
+
+  /// False inside a fold that already carries the title.
+  final bool heading;
 
   /// For tests.
   final DateTime Function()? now;
@@ -59,7 +62,11 @@ class _WorldClocksState extends ConsumerState<WorldClocks> {
       children: [
         Row(
           children: [
-            Expanded(child: Text(l10n.worldClocksHeading, style: text.labelSmall)),
+            Expanded(
+              child: widget.heading
+                  ? Text(l10n.worldClocksHeading, style: text.labelSmall)
+                  : const SizedBox.shrink(),
+            ),
             TextButton.icon(
               onPressed: () async {
                 final z = await pickZone(context, home: home);
