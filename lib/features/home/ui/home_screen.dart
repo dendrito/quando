@@ -27,6 +27,7 @@ import '../../timezones/ui/world_clocks.dart';
 import '../domain/sky.dart';
 import '../../alarms/ui/group_picker.dart';
 import '../domain/week.dart';
+import '../../../app/widgets/fold.dart';
 import '../../../app/widgets/tiles.dart';
 import 'alarm_group_card.dart';
 import 'clock_hero.dart';
@@ -59,6 +60,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Timer? _tick;
   bool _showShabbat = true;
   bool _arranging = false;
+
+  /// The sun, moon and weather panel: one line until opened. Remembered.
+  static const _skyOpenKey = 'home.sky.open';
+  late bool _skyOpen = ref.read(prefsProvider).getBool(_skyOpenKey) ?? false;
   final _openGroups = <String>{};
 
   void _undo(String message, VoidCallback undo) {
@@ -89,7 +94,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       showDragHandle: true,
       builder: (context) {
         final text = Theme.of(context).textTheme;
-        Widget option(String value, IconData icon, String title, String sub) => ListTile(
+        Widget option(String value, IconData icon, String title) => ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
           leading: CircleAvatar(
             radius: 24,
@@ -97,7 +102,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             child: Icon(icon, color: DuskColors.amber),
           ),
           title: Text(title, style: text.titleLarge),
-          subtitle: Text(sub, style: text.bodySmall),
           onTap: () => Navigator.pop(context, value),
         );
         return SafeArea(
@@ -109,10 +113,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
                 child: Text(l10n.when, style: text.headlineMedium),
               ),
-              option('say', Icons.mic_none_rounded, l10n.askOption, l10n.askOptionHint),
-              option('time', Icons.schedule, l10n.newAtTime, l10n.newAtTimeHint),
-              option('event', Icons.manage_search, l10n.newAroundEvent, l10n.newAroundEventHint),
-              option('ready', Icons.auto_awesome_outlined, l10n.newFromReadyMade, l10n.newFromReadyMadeHint),
+              option('say', Icons.mic_none_rounded, l10n.askOption),
+              option('time', Icons.schedule, l10n.newAtTime),
+              option('event', Icons.manage_search, l10n.newAroundEvent),
+              option('ready', Icons.auto_awesome_outlined, l10n.newFromReadyMade),
               const SizedBox(height: 12),
             ],
           ),
@@ -488,6 +492,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final upcoming = plan.where((a) => a.at.isAfter(now) && a.ruleId != 'lock').toList();
     final next = upcoming.firstOrNull;
     final nextSunset = sky.nextSunset;
+    final skyZone = skyPlace?.timeZone ?? home;
 
     // ---- Shabbat ---- (first thing on the screen in Quando? Shabbat)
     final shabbat = <Widget>[
@@ -571,6 +576,27 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
         if (nextSunset != null) _WhenChip(label: l10n.atSunset, onTap: () => _quick(nextSunset, l10n.sunset)),
       ],
+    );
+
+    // On the phone's list the chips stay on one line and scroll.
+    final quickRow = SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (final m in const [10, 20, 60]) ...[
+            _WhenChip(
+              label: m < 60 ? l10n.inMinutes(m) : l10n.inOneHour,
+              onTap: () => _quick(
+                DateTime.now().toUtc().add(Duration(minutes: m)),
+                m < 60 ? l10n.inMinutes(m) : l10n.inOneHour,
+              ),
+            ),
+            const SizedBox(width: 8),
+          ],
+          if (nextSunset != null)
+            _WhenChip(label: l10n.atSunset, onTap: () => _quick(nextSunset, l10n.sunset)),
+        ],
+      ),
     );
 
     final alarms = <Widget>[
@@ -937,15 +963,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               );
                             },
                           ),
-                          QuoteLine(now: now, idle: next == null),
+                          QuoteLine(now: now, idle: next == null, oneLine: !simple),
                           const SizedBox(height: 10),
-                          SkyPanel(
-                            simple: simple,
-                            sky: sky,
-                            marks: [
-                              for (final a in upcoming)
-                                if (sky.at(a.at) case final t? when t >= 0 && t <= 1) t,
-                            ],
+                          _SkyFold(
+                            // Simple has its one small sun card; Everything folds the panel.
+                            alwaysOpen: simple,
+                            open: _skyOpen,
+                            summary: [
+                              if (sky.sunrise != null) l10n.sunriseAt(hhmm(inZone(sky.sunrise!, skyZone))),
+                              if (sky.sunset != null) l10n.sunsetAt(hhmm(inZone(sky.sunset!, skyZone))),
+                            ].join(' · '),
+                            onToggle: () {
+                              setState(() => _skyOpen = !_skyOpen);
+                              ref.read(prefsProvider).setBool(_skyOpenKey, _skyOpen);
+                            },
+                            child: SkyPanel(
+                              simple: simple,
+                              sky: sky,
+                              marks: [
+                                for (final a in upcoming)
+                                  if (sky.at(a.at) case final t? when t >= 0 && t <= 1) t,
+                              ],
+                            ),
                           ),
                         ],
                       ),
@@ -1013,15 +1052,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       onChanged: ref.read(homeGridProvider.notifier).set,
                     ),
                   ] else if (!jewishHome || !_showShabbat) ...[
-                    if (!simple) ...[
-                      // ---- Stopwatch, timer and "get set": one tap away ----
-                      const _TimerTiles(),
-                      const SizedBox(height: 16),
-                      // ---- One-tap "when" ----
-                      quick,
-                      const SizedBox(height: 16),
-                    ],
-
                     if (!jewishHome && ref.watch(shabbatInUseProvider)) ...shabbat,
                     // ---- Your alarms ----
                     const SizedBox(height: 8),
@@ -1062,29 +1092,39 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ],
 
                     if (!simple) ...[
-                      // ---- This week ----
+                      // ---- One-tap "when", then the stopwatch, timer and "get set" ----
                       const SizedBox(height: 18),
-                      Text(l10n.thisWeekHeading, style: text.labelSmall),
-                      if (ref.watch(fullPlanProvider).isEmpty)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          child: Text(l10n.noAlarmsThisWeek, style: text.bodySmall),
-                        ),
-                      WeekList(
-                        days: weekPlan(ref.watch(fullPlanProvider), home),
-                        today: inZone(now, home),
-                        zone: home,
-                        skipped: ref.watch(skippedProvider),
-                        onTap: _alarmActions,
-                        onSeries: (s) => _actions(s.alarms),
+                      quickRow,
+                      const SizedBox(height: 12),
+                      const _TimerTiles(),
+                      const SizedBox(height: 12),
+
+                      // ---- Folded away, nothing removed ----
+                      Fold(
+                        night: true,
+                        title: l10n.thisWeekHeading,
+                        count: ref.watch(fullPlanProvider).length,
+                        children: [
+                          if (ref.watch(fullPlanProvider).isEmpty)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              child: Text(l10n.noAlarmsThisWeek, style: text.bodySmall),
+                            ),
+                          WeekList(
+                            days: weekPlan(ref.watch(fullPlanProvider), home),
+                            today: inZone(now, home),
+                            zone: home,
+                            skipped: ref.watch(skippedProvider),
+                            onTap: _alarmActions,
+                            onSeries: (s) => _actions(s.alarms),
+                          ),
+                        ],
                       ),
-
-                      // ---- World clocks ----
-                      const SizedBox(height: 22),
-                      const WorldClocks(),
-
-                      const SizedBox(height: 16),
-                      Text(l10n.alarmsSetThemselves, style: text.bodySmall),
+                      Fold(
+                        night: true,
+                        title: l10n.worldClocksHeading,
+                        children: const [WorldClocks(heading: false)],
+                      ),
                     ],
                   ],
                 ],
@@ -1247,7 +1287,7 @@ class _TimerTiles extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    Widget tile(int tab, IconData icon, String title, String subtitle) => Expanded(
+    Widget tile(int tab, IconData icon, String title) => Expanded(
       child: Material(
         color: DuskColors.surface,
         borderRadius: BorderRadius.circular(20),
@@ -1255,14 +1295,18 @@ class _TimerTiles extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           onTap: () => context.push('/timers?tab=$tab'),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
+            padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(icon, color: DuskColors.amber, size: 28),
-                const SizedBox(height: 8),
-                Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.titleMedium),
-                Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.bodySmall),
+                Icon(icon, color: DuskColors.amber, size: 26),
+                const SizedBox(height: 6),
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: text.titleMedium?.copyWith(fontSize: 14),
+                ),
               ],
             ),
           ),
@@ -1273,11 +1317,11 @@ class _TimerTiles extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          tile(0, Icons.timer_outlined, l10n.timerStopwatch, l10n.timerStopwatchSub),
+          tile(0, Icons.timer_outlined, l10n.timerStopwatch),
           const SizedBox(width: 10),
-          tile(1, Icons.hourglass_bottom, l10n.timerCountdown, l10n.timerCountdownSub),
+          tile(1, Icons.hourglass_bottom, l10n.timerCountdown),
           const SizedBox(width: 10),
-          tile(2, Icons.flag_outlined, l10n.timerSequence, l10n.timerSequenceSub),
+          tile(2, Icons.flag_outlined, l10n.timerSequence),
         ],
       ),
     );
@@ -1351,4 +1395,52 @@ class _ArrangeBar extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// The sun, moon and weather panel folded to one line (sunrise and sunset);
+/// a tap opens it. Simple shows its small sun card as it is.
+class _SkyFold extends StatelessWidget {
+  const _SkyFold({
+    required this.alwaysOpen,
+    required this.open,
+    required this.summary,
+    required this.onToggle,
+    required this.child,
+  });
+
+  final bool alwaysOpen, open;
+  final String summary;
+  final VoidCallback onToggle;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (alwaysOpen) return child;
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        InkWell(
+          key: const ValueKey('sky-fold'),
+          borderRadius: const BorderRadius.all(Radius.circular(16)),
+          onTap: onToggle,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    summary.isEmpty ? l10n.skySun : summary,
+                    style: text.bodyMedium?.copyWith(color: DuskColors.blush),
+                  ),
+                ),
+                Icon(open ? Icons.expand_less : Icons.expand_more, color: DuskColors.blush),
+              ],
+            ),
+          ),
+        ),
+        if (open) child,
+      ],
+    );
+  }
 }

@@ -1,0 +1,9 @@
+{
+  "id": "declutter-the-home-screen",
+  "title": "Declutter the app",
+  "status": "review",
+  "group": "Fixes",
+  "order": 152,
+  "note": "Home in Everything mode: alarms first, sun panel folded to one line, This week and World clocks folded, captions trimmed.",
+  "thread": "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzk288TLuNDBch5FW5sMUyxET"
+}
