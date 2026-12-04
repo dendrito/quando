@@ -44,9 +44,10 @@ class AlarmSound {
   /// A voice or recording rings once by default; true loops it until stopped.
   final bool repeats;
 
-  /// Your own recording or file, or a bundled voice: played once, with no
+  /// Your own recording or file (a Drive file too, even when streamed), or a
+  /// bundled voice: played once, with no
   /// spoken reminder over it. The built-in tones and radio are not.
-  bool get isRecorded => !isRadio && !isLink && (id.startsWith('mine.') || !builtIn);
+  bool get isRecorded => !isLink && (isDrive || (!isRadio && (id.startsWith('mine.') || !builtIn)));
 
   /// A song or playlist in another app, e.g. a Spotify or SoundCloud link.
   /// The alarm rings with [path] (a built-in sound), then opens this when
