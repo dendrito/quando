@@ -54,6 +54,26 @@ class Presets {
     name: l10n.presetSecondNight,
     appliesTo: {EventKind.secondNightCandles},
     atEvent: true,
+    // Meu Quando?: the same countdown as the first night, and the festival greeting.
+    before: mine
+        ? [
+            Duration(hours: 2),
+            Duration(hours: 1),
+            Duration(minutes: 30),
+            Duration(minutes: 15),
+            Duration(minutes: 5),
+          ]
+        : const [],
+    deliveries: mine
+        ? {
+            -120: ReminderDelivery(soundId: 'mine.velas.120'),
+            -60: ReminderDelivery(soundId: 'mine.velas.60'),
+            -30: ReminderDelivery(soundId: 'mine.velas.30'),
+            -15: ReminderDelivery(soundId: 'mine.velas.15'),
+            -5: ReminderDelivery(soundId: 'mine.velas.5'),
+            0: ReminderDelivery(soundId: 'mine.chag'),
+          }
+        : const {},
   );
 
   static AlarmRule get chanukah => AlarmRule(
@@ -61,6 +81,26 @@ class Presets {
     name: l10n.chanukahLights,
     appliesTo: {EventKind.chanukahLights},
     atEvent: true,
+    // Meu Quando?: every night of Chanukah gets the countdown and the festival greeting.
+    before: mine
+        ? [
+            Duration(hours: 2),
+            Duration(hours: 1),
+            Duration(minutes: 30),
+            Duration(minutes: 15),
+            Duration(minutes: 5),
+          ]
+        : const [],
+    deliveries: mine
+        ? {
+            -120: ReminderDelivery(soundId: 'mine.velas.120'),
+            -60: ReminderDelivery(soundId: 'mine.velas.60'),
+            -30: ReminderDelivery(soundId: 'mine.velas.30'),
+            -15: ReminderDelivery(soundId: 'mine.velas.15'),
+            -5: ReminderDelivery(soundId: 'mine.velas.5'),
+            0: ReminderDelivery(soundId: 'mine.chag'),
+          }
+        : const {},
   );
 
   static AlarmRule get havdalah => AlarmRule(
