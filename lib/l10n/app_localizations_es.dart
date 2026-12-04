@@ -10,6 +10,9 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get restoreShabbatAlarms => 'Restaurar alarmas de Shabat';
+
+  @override
   String get chanukahLights => 'Velas de Janucá';
 
   @override

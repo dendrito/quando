@@ -10,6 +10,9 @@ class AppLocalizationsPt extends AppLocalizations {
   AppLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
+  String get restoreShabbatAlarms => 'Restaurar alarmes de Shabat';
+
+  @override
   String get chanukahLights => 'Velas de Chanuká';
 
   @override

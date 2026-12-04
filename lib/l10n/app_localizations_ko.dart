@@ -10,6 +10,9 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
+  String get restoreShabbatAlarms => '안식일 알람 복원';
+
+  @override
   String get chanukahLights => '하누카 촛불';
 
   @override

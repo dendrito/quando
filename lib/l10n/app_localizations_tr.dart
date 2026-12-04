@@ -10,6 +10,9 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
+  String get restoreShabbatAlarms => 'Şabat alarmlarını geri yükle';
+
+  @override
   String get chanukahLights => 'Hanuka mumları';
 
   @override
