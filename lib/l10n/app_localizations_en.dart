@@ -10,6 +10,9 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get chanukahLights => 'Chanukah lights';
+
+  @override
   String get festivalAlarms => 'Festivals';
 
   @override

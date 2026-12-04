@@ -10,6 +10,9 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
+  String get chanukahLights => 'Luci di Chanukkà';
+
+  @override
   String get festivalAlarms => 'Feste';
 
   @override

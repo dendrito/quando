@@ -10,6 +10,9 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get chanukahLights => 'Bougies de Hanouka';
+
+  @override
   String get festivalAlarms => 'Fêtes';
 
   @override
