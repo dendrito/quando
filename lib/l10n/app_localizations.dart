@@ -130,6 +130,12 @@ abstract class AppLocalizations {
     Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
+  /// No description provided for @festivalAlarms.
+  ///
+  /// In en, this message translates to:
+  /// **'Festivals'**
+  String get festivalAlarms;
+
   /// No description provided for @undo.
   ///
   /// In en, this message translates to:

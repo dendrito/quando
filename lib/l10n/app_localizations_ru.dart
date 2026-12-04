@@ -10,6 +10,9 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
+  String get festivalAlarms => 'Праздники';
+
+  @override
   String get undo => 'Отменить';
 
   @override

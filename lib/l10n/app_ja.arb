@@ -1,4 +1,5 @@
 {
+  "festivalAlarms": "祝祭日",
   "@@locale": "ja",
   "undo": "元に戻す",
   "duplicatedNamed": "「{name}」を複製しました",

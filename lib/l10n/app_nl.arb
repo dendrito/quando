@@ -1,4 +1,5 @@
 {
+  "festivalAlarms": "Feestdagen",
   "@@locale": "nl",
   "undo": "Ongedaan maken",
   "duplicatedNamed": "“{name}” gedupliceerd",

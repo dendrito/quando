@@ -10,6 +10,9 @@ class AppLocalizationsHi extends AppLocalizations {
   AppLocalizationsHi([String locale = 'hi']) : super(locale);
 
   @override
+  String get festivalAlarms => 'त्योहार';
+
+  @override
   String get undo => 'पहले जैसा करें';
 
   @override

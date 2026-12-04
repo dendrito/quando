@@ -10,6 +10,9 @@ class AppLocalizationsNl extends AppLocalizations {
   AppLocalizationsNl([String locale = 'nl']) : super(locale);
 
   @override
+  String get festivalAlarms => 'Feestdagen';
+
+  @override
   String get undo => 'Ongedaan maken';
 
   @override

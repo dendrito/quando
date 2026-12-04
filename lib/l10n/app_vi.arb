@@ -1,4 +1,5 @@
 {
+  "festivalAlarms": "Ngày lễ",
   "@@locale": "vi",
   "undo": "Hoàn tác",
   "duplicatedNamed": "Đã nhân bản “{name}”",

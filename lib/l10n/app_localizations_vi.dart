@@ -10,6 +10,9 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
+  String get festivalAlarms => 'Ngày lễ';
+
+  @override
   String get undo => 'Hoàn tác';
 
   @override

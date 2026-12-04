@@ -10,6 +10,9 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
+  String get festivalAlarms => 'Bayramlar';
+
+  @override
   String get undo => 'Geri al';
 
   @override
