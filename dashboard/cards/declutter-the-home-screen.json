@@ -1,7 +1,7 @@
 {
   "id": "declutter-the-home-screen",
   "title": "Declutter the app",
-  "status": "review",
+  "status": "done",
   "group": "Fixes",
   "order": 152,
   "note": "Home in Everything mode: alarms first, sun panel folded to one line, This week and World clocks folded, captions trimmed.",
