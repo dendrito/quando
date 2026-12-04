@@ -56,6 +56,13 @@ class Presets {
     atEvent: true,
   );
 
+  static AlarmRule get chanukah => AlarmRule(
+    id: 'preset.chanukah',
+    name: l10n.chanukahLights,
+    appliesTo: {EventKind.chanukahLights},
+    atEvent: true,
+  );
+
   static AlarmRule get havdalah => AlarmRule(
     id: 'preset.havdalah',
     name: l10n.havdalah,
@@ -105,6 +112,7 @@ class Presets {
     fridayReminder,
     secondNight,
     havdalah,
+    chanukah,
     sunrise,
     sunset,
   ];

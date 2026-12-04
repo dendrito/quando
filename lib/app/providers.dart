@@ -1,3 +1,5 @@
+import 'package:kosher_dart/kosher_dart.dart' show JewishCalendar;
+
 import '../core/util/local_time.dart';
 
 import 'dart:convert';
@@ -671,6 +673,38 @@ final festivalAlarmsProvider = NotifierProvider<_SwitchNotifier, bool>(
 final shabbatAlarmsProvider = NotifierProvider<_SwitchNotifier, bool>(
   () => _SwitchNotifier('alarms.shabbat'),
 );
+
+/// A festival, or Shabbat with a festival: more than one night, or no Saturday.
+bool periodHasFestival(HolyPeriod p, String zone) => !periodHasShabbat(p, zone) || p.names.length > 1;
+
+/// Shabbat that falls in Chanukah: its Saturday is a day of Chanukah.
+bool periodIsShabbatChanukah(HolyPeriod p, String zone) {
+  final start = inZone(p.start, zone);
+  final end = inZone(p.end, zone);
+  for (
+    var d = DateTime.utc(start.year, start.month, start.day);
+    !d.isAfter(DateTime.utc(end.year, end.month, end.day));
+    d = d.add(const Duration(days: 1))
+  ) {
+    if (d.weekday == DateTime.saturday) {
+      return JewishCalendar.fromDateTime(DateTime(d.year, d.month, d.day)).getYomTovIndex() ==
+          JewishCalendar.CHANUKAH;
+    }
+  }
+  return false;
+}
+
+/// Meu Quando?: the candle-lighting greeting of a festival (or Shabbat with a
+/// festival) is "Shabbat shalom, chag sameach", not the plain Shabbat one.
+ScheduledAlarm _festivalVoice(ScheduledAlarm a, List<HolyPeriod> periods, String zone) {
+  if (!mine || !AlarmSound.mineVoicesBundled) return a;
+  if (a.soundId != 'mine.shabat' || a.offset != Duration.zero) return a;
+  final p = periods.where((p) => !a.at.isBefore(p.start) && !a.at.isAfter(p.end)).firstOrNull;
+  if (p == null) return a;
+  if (periodIsShabbatChanukah(p, zone)) return a.withSound('mine.chanukah');
+  if (!periodHasFestival(p, zone)) return a;
+  return a.withSound('mine.chag');
+}
 
 /// True when some day from [p]'s start to its end is a Saturday in [zone].
 bool periodHasShabbat(HolyPeriod p, String zone) {
@@ -1700,6 +1734,7 @@ final fullPlanProvider = Provider<List<ScheduledAlarm>>((ref) {
   final now = ref.watch(clockProvider)();
   final zone = ref.watch(homeZoneProvider);
   final ring = Duration(seconds: ref.watch(alarmOptionsProvider).ringSeconds);
+  final periods = ref.watch(periodsProvider);
   final fromRules = scheduler.plan(
     now: now,
     events: ref.watch(eventsProvider),
@@ -1713,7 +1748,7 @@ final fullPlanProvider = Provider<List<ScheduledAlarm>>((ref) {
       if (r.eventId.startsWith('jewish.')) r.at.millisecondsSinceEpoch ~/ 60000,
   };
   return [
-    ...fromRules,
+    ...[for (final r in fromRules) _festivalVoice(r, periods, zone)],
     for (final a in ref.watch(userAlarmsProvider))
       for (final x in a.plan(now: now, horizon: scheduler.horizon, zone: zone, defaultRing: ring))
         if (!shabbatMinutes.contains(x.at.millisecondsSinceEpoch ~/ 60000)) x,

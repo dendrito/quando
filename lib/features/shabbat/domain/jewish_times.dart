@@ -50,10 +50,28 @@ class JewishTimes {
       final tomorrow = _jewishDay(day.add(const Duration(days: 1)));
       final holyToday = today.isAssurBemelacha();
       final holyTomorrow = tomorrow.isAssurBemelacha();
-      if (!holyToday && !holyTomorrow) continue;
-
       final zmanim = _zmanim(day);
       final key = '${day.year}-${day.month}-${day.day}';
+
+      // Chanukah: tonight's lights are for the night before a Chanukah day.
+      if (tomorrow.getYomTovIndex() == JewishCalendar.CHANUKAH) {
+        final friday = day.weekday == DateTime.friday;
+        final base = friday ? zmanim.getSeaLevelSunset() : _nightfall(zmanim);
+        if (base != null) {
+          out.add(
+            AnchorEvent(
+              id: 'jewish.chanukah.$key',
+              kind: EventKind.chanukahLights,
+              title: l10n.chanukahLights,
+              alias: l10nEn.chanukahLights,
+              // Friday: before Shabbat candle lighting, and well before sunset.
+              at: friday ? base.toUtc().subtract(Duration(minutes: _candleMinutes + 20)) : base.toUtc(),
+              source: 'jewish',
+            ),
+          );
+        }
+      }
+      if (!holyToday && !holyTomorrow) continue;
 
       if (!holyToday && holyTomorrow) {
         final sunset = zmanim.getSeaLevelSunset();

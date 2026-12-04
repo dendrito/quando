@@ -11,6 +11,9 @@ enum EventKind {
   /// Havdalah: the end of Shabbat or a festival.
   holyDayEnd,
 
+  /// Lighting the Chanukah menorah (nightfall; before candle lighting on Friday).
+  chanukahLights,
+
   sunrise,
   sunset,
 

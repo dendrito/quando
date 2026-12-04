@@ -47,6 +47,22 @@ class ScheduledAlarm {
   /// "When this rings, I will…": shown and read aloud when it rings.
   final String iWill;
 
+  ScheduledAlarm withSound(String? sound) => ScheduledAlarm(
+    id: id,
+    at: at,
+    title: title,
+    body: body,
+    ringDuration: ringDuration,
+    ruleId: ruleId,
+    eventId: eventId,
+    offset: offset,
+    soundId: sound,
+    ringDurationOverride: ringDurationOverride,
+    style: style,
+    delivery: delivery,
+    iWill: iWill,
+  );
+
   @override
   String toString() => 'ScheduledAlarm(${at.toIso8601String()}, $title, $body)';
 }

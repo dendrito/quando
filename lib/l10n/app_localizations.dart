@@ -130,6 +130,12 @@ abstract class AppLocalizations {
     Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
+  /// No description provided for @chanukahLights.
+  ///
+  /// In en, this message translates to:
+  /// **'Chanukah lights'**
+  String get chanukahLights;
+
   /// No description provided for @festivalAlarms.
   ///
   /// In en, this message translates to:

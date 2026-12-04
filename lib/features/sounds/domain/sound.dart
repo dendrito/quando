@@ -172,6 +172,18 @@ class AlarmSound {
       builtIn: true,
     ),
     AlarmSound(
+      id: 'mine.chag',
+      name: 'Shabbat shalom, chag sameach',
+      path: 'assets/mine/chag_sameach.mp3',
+      builtIn: true,
+    ),
+    AlarmSound(
+      id: 'mine.chanukah',
+      name: 'Shabbat shalom, Chanukah sameach',
+      path: 'assets/mine/chanuka_sameach.mp3',
+      builtIn: true,
+    ),
+    AlarmSound(
       id: 'mine.shabua',
       name: 'Shabua tob · Daniel',
       path: 'assets/mine/shabua_tob.mp3',
