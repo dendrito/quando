@@ -1647,15 +1647,23 @@ final fullPlanProvider = Provider<List<ScheduledAlarm>>((ref) {
   final now = ref.watch(clockProvider)();
   final zone = ref.watch(homeZoneProvider);
   final ring = Duration(seconds: ref.watch(alarmOptionsProvider).ringSeconds);
+  final fromRules = scheduler.plan(
+    now: now,
+    events: ref.watch(eventsProvider),
+    rules: ref.watch(allRulesProvider),
+    allowReminder: ref.watch(preparationProvider).allows,
+  );
+  // A Shabbat rule (candle lighting, Havdalah) already rings this minute: an
+  // alarm of your own at the same minute would ring right after it. Keep the rule's.
+  final shabbatMinutes = {
+    for (final r in fromRules)
+      if (r.eventId.startsWith('jewish.')) r.at.millisecondsSinceEpoch ~/ 60000,
+  };
   return [
-    ...scheduler.plan(
-      now: now,
-      events: ref.watch(eventsProvider),
-      rules: ref.watch(allRulesProvider),
-      allowReminder: ref.watch(preparationProvider).allows,
-    ),
+    ...fromRules,
     for (final a in ref.watch(userAlarmsProvider))
-      ...a.plan(now: now, horizon: scheduler.horizon, zone: zone, defaultRing: ring),
+      for (final x in a.plan(now: now, horizon: scheduler.horizon, zone: zone, defaultRing: ring))
+        if (!shabbatMinutes.contains(x.at.millisecondsSinceEpoch ~/ 60000)) x,
     ...ref.watch(lockStartAlarmsProvider),
     ...weatherAlarmsFor(ref.watch(weatherAlertsProvider), now),
   ]..sort((a, b) => a.at.compareTo(b.at));

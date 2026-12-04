@@ -25,6 +25,7 @@ class PreparationControls extends ConsumerWidget {
           r.offsets().any((d) => d.isNegative) &&
           !hidden.contains(r.id),
     );
+    final havdalahRule = rules.where((r) => r.id == 'preset.havdalah' && !hidden.contains(r.id)).firstOrNull;
     final place = ref.watch(placeProvider);
     final lock = ref.watch(lockSettingsProvider);
     return Column(
@@ -69,6 +70,37 @@ class PreparationControls extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 12),
+        if (detailed && havdalahRule != null) ...[
+          Material(
+            color: DuskColors.surface,
+            borderRadius: BorderRadius.circular(24),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(l10n.havdalah, style: Theme.of(context).textTheme.titleLarge),
+                  RuleTile(
+                    title: havdalahRule.name,
+                    subtitle: timesLabel(havdalahRule.offsets()),
+                    on: havdalahRule.enabled,
+                    onTap: () => context.push('/preset/${havdalahRule.id}'),
+                    onToggle: (v) => ref.read(rulesProvider.notifier).toggle(havdalahRule.id, v),
+                  ),
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton.icon(
+                      onPressed: () => context.push('/preset/${havdalahRule.id}'),
+                      icon: const Icon(Icons.tune),
+                      label: Text(l10n.timesAndSound),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+        ],
         if (detailed) ...[
           Text(l10n.duringAfterShabbat, style: Theme.of(context).textTheme.titleLarge),
           SwitchListTile(
@@ -77,7 +109,9 @@ class PreparationControls extends ConsumerWidget {
             value: lock.shabbat,
             onChanged: (v) => ref.read(lockSettingsProvider.notifier).update((s) => s.copyWith(shabbat: v)),
           ),
-          for (final rule in rules.where((r) => !prep.any((p) => p.id == r.id) && !hidden.contains(r.id)))
+          for (final rule in rules.where(
+            (r) => !prep.any((p) => p.id == r.id) && !hidden.contains(r.id) && r.id != havdalahRule?.id,
+          ))
             RuleTile(
               title: rule.name,
               subtitle: timesLabel(rule.offsets()),
