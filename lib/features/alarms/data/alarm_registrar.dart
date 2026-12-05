@@ -6,6 +6,7 @@ import 'package:alarm/alarm.dart';
 import 'package:alarm/utils/alarm_set.dart';
 
 import '../../../app/edition.dart';
+import '../../beta/activity_log.dart';
 import '../../../core/scheduler/scheduler.dart';
 import '../../../core/util/format.dart';
 import '../../../core/util/platform.dart';
@@ -29,10 +30,24 @@ class AlarmRegistrar {
 
   void _tell(AlarmHappening what, AlarmSettings s) {
     try {
-      onHappening?.call(what, RingPayload.decode(s.payload, fallbackTitle: s.notificationSettings.title));
+      final p = RingPayload.decode(
+        s.payload,
+        fallbackTitle: s.notificationSettings.title,
+      );
+      ActivityLog.add(
+        '${what.key} #${s.id} "${p.title}" sound=${p.sound ?? 'phone'}',
+      );
+      onHappening?.call(
+        what,
+        RingPayload.decode(
+          s.payload,
+          fallbackTitle: s.notificationSettings.title,
+        ),
+      );
     } catch (_) {}
   }
 
+  final _logged = <int, String>{};
   final _stopTimers = <int, Timer>{};
   final _musicMonitors = <int, Timer>{};
   StreamSubscription<AlarmSet>? _ringingSub;
@@ -45,7 +60,10 @@ class AlarmRegistrar {
     _ringingSub ??= Alarm.ringing.listen(_enforceRingDuration);
   }
 
-  Future<int> sync(List<ScheduledAlarm> plan, RingPayload Function(ScheduledAlarm) payloadFor) async {
+  Future<int> sync(
+    List<ScheduledAlarm> plan,
+    RingPayload Function(ScheduledAlarm) payloadFor,
+  ) async {
     await init();
     final existing = await Alarm.getAlarms();
     final wanted = {for (final a in plan) a.id: a};
@@ -62,7 +80,18 @@ class AlarmRegistrar {
     // Re-set everything so changed options (spoken, snooze...) apply.
     var added = 0;
     for (final a in plan) {
-      if (await set(a.id, a.at, payloadFor(a))) added++;
+      final p = payloadFor(a);
+      if (await set(a.id, a.at, p)) {
+        added++;
+        final line =
+            'set #${a.id} ${a.at.toLocal().toIso8601String().substring(5, 16)} ${a.ruleId} ${a.offset.inMinutes}m '
+            'sound=${p.sound ?? 'phone'} audio=${p.localAudio} safe=${p.shabbatSafe}';
+        // Every sync re-sets the whole plan: write only what changed.
+        if (_logged[a.id] != line) {
+          _logged[a.id] = line;
+          ActivityLog.add(line);
+        }
+      }
     }
     return added;
   }
@@ -80,7 +109,12 @@ class AlarmRegistrar {
     return _settings(id, at, p, soft);
   }
 
-  static AlarmSettings _settings(int id, DateTime at, RingPayload p, bool soft) => AlarmSettings(
+  static AlarmSettings _settings(
+    int id,
+    DateTime at,
+    RingPayload p,
+    bool soft,
+  ) => AlarmSettings(
     id: id,
     dateTime: at.toLocal(),
     // null = the phone's alarm sound; otherwise built-in or the user's own.
@@ -97,12 +131,15 @@ class AlarmRegistrar {
         ? const VolumeSettings.fixed(volume: 0, showSystemUI: false)
         : p.isLock
         ? const VolumeSettings.fixed(volume: 0.15)
-        : (p.song == null ? p.loudness : p.loudness.backupForSong).toVolumeSettings(p.ringSeconds),
+        : (p.song == null ? p.loudness : p.loudness.backupForSong)
+              .toVolumeSettings(p.ringSeconds),
     notificationSettings: NotificationSettings(
       title: p.title,
       body: p.body,
       // A check must be answered on the ringing screen.
-      stopButton: p.gentle ? l10n.stop : (p.isCheck || p.hasTask || p.isLock ? null : l10n.stop),
+      stopButton: p.gentle
+          ? l10n.stop
+          : (p.isCheck || p.hasTask || p.isLock ? null : l10n.stop),
     ),
     payload: p.encode(),
   );
@@ -110,7 +147,10 @@ class AlarmRegistrar {
   /// Rings once more in [RingPayload.snoozeMinutes]. Returns false when the
   /// snooze limit is reached.
   Future<bool> snooze(AlarmSettings ringing) async {
-    final p = RingPayload.decode(ringing.payload, fallbackTitle: ringing.notificationSettings.title);
+    final p = RingPayload.decode(
+      ringing.payload,
+      fallbackTitle: ringing.notificationSettings.title,
+    );
     if (!p.canSnooze) return false;
     unawaited(Music.pause(alarmId: ringing.id));
     await Alarm.stop(ringing.id);
@@ -160,7 +200,8 @@ class AlarmRegistrar {
       // The real alarm takes over from its gentle lead-up.
       if (!p.gentle) {
         for (final other in ringing.alarms) {
-          if (other.id != settings.id && RingPayload.decode(other.payload).gentle) {
+          if (other.id != settings.id &&
+              RingPayload.decode(other.payload).gentle) {
             unawaited(Alarm.stop(other.id));
           }
         }
@@ -174,7 +215,8 @@ class AlarmRegistrar {
       }
       // Auto-snooze: untouched for its set time with snoozes left, so it
       // snoozes instead of ringing on or stopping.
-      final autoSnooze = p.localAudio && p.autoSnoozeMinutes > 0 && p.canSnooze && !p.isCheck;
+      final autoSnooze =
+          p.localAudio && p.autoSnoozeMinutes > 0 && p.canSnooze && !p.isCheck;
       final seconds = !p.localAudio
           ? 1
           : autoSnooze && p.autoSnoozeMinutes * 60 < p.ringSeconds
@@ -217,7 +259,8 @@ class AlarmRegistrar {
       alarmId: settings.id,
     );
     if (!ok) {
-      if (muted && await Alarm.isRinging(settings.id)) await AlarmAudio.mute(settings.id, false);
+      if (muted && await Alarm.isRinging(settings.id))
+        await AlarmAudio.mute(settings.id, false);
       return;
     }
     if (!await Alarm.isRinging(settings.id)) {
@@ -231,7 +274,9 @@ class AlarmRegistrar {
     var checking = false;
     var silentTicks = 0;
     _musicMonitors[settings.id]?.cancel();
-    _musicMonitors[settings.id] = Timer.periodic(const Duration(seconds: 1), (timer) async {
+    _musicMonitors[settings.id] = Timer.periodic(const Duration(seconds: 1), (
+      timer,
+    ) async {
       if (checking) return;
       checking = true;
       try {

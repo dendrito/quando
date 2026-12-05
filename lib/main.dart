@@ -1,7 +1,8 @@
 import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, LicenseRegistry;
+import 'package:flutter/foundation.dart'
+    show LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +18,7 @@ import 'features/alarms/data/missed_log.dart';
 import 'features/beta/beta_log.dart';
 import 'features/calendar/data/calendar_background.dart';
 import 'features/ringing/data/spotify.dart';
+import 'features/beta/activity_log.dart';
 import 'features/settings/domain/ui_level.dart';
 import 'features/sounds/data/spotify_account.dart';
 import 'features/sounds/domain/sound.dart';
@@ -52,6 +54,7 @@ Future<void> main() async {
   final (prefs, deviceZone) = await _setUp();
   // Beta: only does anything once a tester has turned sharing on.
   BetaLog.init(prefs);
+  ActivityLog.init(prefs);
   MissedLog.init(prefs);
   final presentError = FlutterError.onError;
   FlutterError.onError = (details) {
@@ -64,7 +67,10 @@ Future<void> main() async {
   };
   runApp(
     ProviderScope(
-      overrides: [prefsProvider.overrideWithValue(prefs), deviceZoneProvider.overrideWithValue(deviceZone)],
+      overrides: [
+        prefsProvider.overrideWithValue(prefs),
+        deviceZoneProvider.overrideWithValue(deviceZone),
+      ],
       child: const QuandoApp(),
     ),
   );
@@ -81,7 +87,9 @@ Future<(SharedPreferences, String?)> _setUp() async {
   // including alarms set before any screen is built.
   final language = prefs.getString('language');
   useLocale(
-    language == null ? WidgetsBinding.instance.platformDispatcher.locales : [localeFromTag(language)],
+    language == null
+        ? WidgetsBinding.instance.platformDispatcher.locales
+        : [localeFromTag(language)],
   );
   await initializeDateFormatting();
   SpotifyPlay.connected = prefs.getBool(SpotifyPlay.prefKey) ?? false;
@@ -107,7 +115,10 @@ Future<void> calendarBackground() async {
   try {
     final (prefs, deviceZone) = await _setUp();
     final container = ProviderContainer(
-      overrides: [prefsProvider.overrideWithValue(prefs), deviceZoneProvider.overrideWithValue(deviceZone)],
+      overrides: [
+        prefsProvider.overrideWithValue(prefs),
+        deviceZoneProvider.overrideWithValue(deviceZone),
+      ],
     );
     try {
       ok = await CalendarBackground.run(container);

@@ -11,6 +11,7 @@ class BetaWords {
   static const share = 'Share how I use it';
   static const shareHint = 'Anonymous. No email, alarms or places.';
   static const feedback = 'Send feedback';
+  static const sendLog = 'Send alarm log';
   static const bug = 'Bug';
   static const idea = 'Idea';
   static const love = 'Love';
@@ -26,7 +27,8 @@ class BetaWords {
   static const sometimes = 'Sometimes';
   static const rarely = 'Rarely';
   static const talkHint = 'Email, if you would talk for 15 minutes (optional)';
-  static String survey(String app) => 'How would you feel if you could no longer use $app?';
+  static String survey(String app) =>
+      'How would you feel if you could no longer use $app?';
 }
 
 class BetaShareNotifier extends Notifier<bool> {
@@ -41,7 +43,9 @@ class BetaShareNotifier extends Notifier<bool> {
   }
 }
 
-final betaShareProvider = NotifierProvider<BetaShareNotifier, bool>(BetaShareNotifier.new);
+final betaShareProvider = NotifierProvider<BetaShareNotifier, bool>(
+  BetaShareNotifier.new,
+);
 
 /// The two rows at the bottom of Settings.
 class BetaSettings extends ConsumerWidget {
@@ -63,16 +67,29 @@ class BetaSettings extends ConsumerWidget {
         title: const Text(BetaWords.feedback),
         onTap: () => showBetaFeedback(context),
       ),
+      ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.receipt_long_outlined),
+        title: const Text(BetaWords.sendLog),
+        onTap: () async {
+          final messenger = ScaffoldMessenger.of(context);
+          final ok = await BetaLog.sendActivityLog();
+          messenger.showSnackBar(
+            SnackBar(content: Text(ok ? BetaWords.thanks : BetaWords.failed)),
+          );
+        },
+      ),
     ],
   );
 }
 
-Future<void> showBetaFeedback(BuildContext context) => showModalBottomSheet<void>(
-  context: context,
-  showDragHandle: true,
-  isScrollControlled: true,
-  builder: (_) => const _FeedbackSheet(),
-);
+Future<void> showBetaFeedback(BuildContext context) =>
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (_) => const _FeedbackSheet(),
+    );
 
 class _FeedbackSheet extends StatefulWidget {
   const _FeedbackSheet();
@@ -98,17 +115,28 @@ class _FeedbackSheetState extends State<_FeedbackSheet> {
     final body = _text.text.trim();
     if (body.isEmpty || _busy) return;
     setState(() => _busy = true);
-    final ok = await BetaLog.feedback(_kind, body, contact: _contact.text.trim());
+    final ok = await BetaLog.feedback(
+      _kind,
+      body,
+      contact: _contact.text.trim(),
+    );
     if (!mounted) return;
     final messenger = ScaffoldMessenger.of(context);
     if (ok) Navigator.pop(context);
-    messenger.showSnackBar(SnackBar(content: Text(ok ? BetaWords.thanks : BetaWords.failed)));
+    messenger.showSnackBar(
+      SnackBar(content: Text(ok ? BetaWords.thanks : BetaWords.failed)),
+    );
     if (!ok) setState(() => _busy = false);
   }
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + MediaQuery.viewInsetsOf(context).bottom),
+    padding: EdgeInsets.fromLTRB(
+      20,
+      0,
+      20,
+      16 + MediaQuery.viewInsetsOf(context).bottom,
+    ),
     child: Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -121,18 +149,31 @@ class _FeedbackSheetState extends State<_FeedbackSheet> {
               ('idea', BetaWords.idea),
               ('love', BetaWords.love),
             ])
-              ChoiceChip(label: Text(l), selected: _kind == k, onSelected: (_) => setState(() => _kind = k)),
+              ChoiceChip(
+                label: Text(l),
+                selected: _kind == k,
+                onSelected: (_) => setState(() => _kind = k),
+              ),
           ],
         ),
         const SizedBox(height: 12),
-        TextField(controller: _text, autofocus: true, minLines: 3, maxLines: 6, maxLength: 2000),
+        TextField(
+          controller: _text,
+          autofocus: true,
+          minLines: 3,
+          maxLines: 6,
+          maxLength: 2000,
+        ),
         TextField(
           controller: _contact,
           keyboardType: TextInputType.emailAddress,
           decoration: const InputDecoration(hintText: BetaWords.email),
         ),
         const SizedBox(height: 12),
-        FilledButton(onPressed: _busy ? null : _send, child: const Text(BetaWords.send)),
+        FilledButton(
+          onPressed: _busy ? null : _send,
+          child: const Text(BetaWords.send),
+        ),
       ],
     ),
   );
@@ -151,7 +192,10 @@ Future<void> askBetaSurvey(BuildContext context) async {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(BetaWords.survey(appTitle), style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              BetaWords.survey(appTitle),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 12),
             FilledButton(
               onPressed: () => Navigator.pop(context, 'very'),
@@ -186,19 +230,31 @@ Future<void> _askTime(BuildContext context) async {
     isScrollControlled: true,
     builder: (context) => SafeArea(
       child: Padding(
-        padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + MediaQuery.viewInsetsOf(context).bottom),
+        padding: EdgeInsets.fromLTRB(
+          20,
+          0,
+          20,
+          16 + MediaQuery.viewInsetsOf(context).bottom,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(BetaWords.timeAsk, style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              BetaWords.timeAsk,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 12),
             for (final (k, l) in const [
               ('often', BetaWords.often),
               ('sometimes', BetaWords.sometimes),
               ('rarely', BetaWords.rarely),
             ]) ...[
-              OutlinedButton(key: Key('time-$k'), onPressed: () => Navigator.pop(context, k), child: Text(l)),
+              OutlinedButton(
+                key: Key('time-$k'),
+                onPressed: () => Navigator.pop(context, k),
+                child: Text(l),
+              ),
               const SizedBox(height: 8),
             ],
             TextField(
@@ -212,6 +268,7 @@ Future<void> _askTime(BuildContext context) async {
       ),
     ),
   );
-  if (answer != null) await BetaLog.answerTime(answer, contact: email.text.trim());
+  if (answer != null)
+    await BetaLog.answerTime(answer, contact: email.text.trim());
   email.dispose();
 }

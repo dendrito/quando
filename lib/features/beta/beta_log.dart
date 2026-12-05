@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../app/edition.dart';
+import 'activity_log.dart';
 
 /// Beta follow-up, opt-in. When a tester turns "Share how I use" on, Quando?
 /// sends a few anonymous events (installed, first alarm, opened, crashed) to
@@ -55,7 +56,10 @@ class BetaLog {
     var id = p.getString(_id);
     if (id == null) {
       final r = Random.secure();
-      id = List.generate(16, (_) => r.nextInt(256).toRadixString(16).padLeft(2, '0')).join();
+      id = List.generate(
+        16,
+        (_) => r.nextInt(256).toRadixString(16).padLeft(2, '0'),
+      ).join();
       unawaited(p.setString(_id, id));
     }
     return id;
@@ -78,7 +82,8 @@ class BetaLog {
   static void opened([DateTime? now]) {
     final t = now ?? DateTime.now();
     final last = _lastOpen;
-    if (last != null && t.difference(last) < const Duration(minutes: 30)) return;
+    if (last != null && t.difference(last) < const Duration(minutes: 30))
+      return;
     _lastOpen = t;
     event('open');
   }
@@ -98,17 +103,23 @@ class BetaLog {
   /// Only the kind of error and where in Quando? it happened, never its
   /// message, which could hold a label or a place.
   static String crashDetail(Object error, StackTrace? stack) {
-    final where = RegExp(r'package:quando/([^\s:)]+):(\d+)').firstMatch(stack?.toString() ?? '');
+    final where = RegExp(r'package:quando/([^\s:)]+):(\d+)')
+        .firstMatch(stack?.toString() ?? '');
     final type = error.runtimeType.toString();
-    return where == null ? type : '$type at ${where.group(1)}:${where.group(2)}';
+    return where == null
+        ? type
+        : '$type at ${where.group(1)}:${where.group(2)}';
   }
 
   /// Day 7 after turning sharing on, once: "How would you feel…?"
   static bool surveyDue([DateTime? now]) {
     final p = _p;
     final at = p?.getInt(_at);
-    if (p == null || !on || at == null || (p.getBool(_survey) ?? false)) return false;
-    return (now ?? DateTime.now()).difference(DateTime.fromMillisecondsSinceEpoch(at)) >=
+    if (p == null || !on || at == null || (p.getBool(_survey) ?? false))
+      return false;
+    return (now ?? DateTime.now()).difference(
+          DateTime.fromMillisecondsSinceEpoch(at),
+        ) >=
         const Duration(days: 7);
   }
 
@@ -123,23 +134,44 @@ class BetaLog {
   }
 
   /// "Do you lose track of time?": often, sometimes or rarely.
-  static Future<void> answerTime(String answer, {String contact = ''}) => sink.post('/api/feedback', {
-    'kind': 'time',
-    'body': answer,
-    'platform': platform,
-    'version': appVersion,
-    if (contact.isNotEmpty) 'contact': contact,
-  });
-
-  /// Feedback is the person's own choice, so it does not need the switch.
-  static Future<bool> feedback(String kind, String body, {String contact = ''}) =>
+  static Future<void> answerTime(String answer, {String contact = ''}) =>
       sink.post('/api/feedback', {
-        'kind': kind,
-        'body': body,
+        'kind': 'time',
+        'body': answer,
         'platform': platform,
         'version': appVersion,
         if (contact.isNotEmpty) 'contact': contact,
       });
+
+  /// The alarm diary, sent only when the person taps for it. Newest part
+  /// first; each part is its own bug note starting "[log n]".
+  static Future<bool> sendActivityLog() async {
+    final parts = ActivityLog.chunks();
+    if (parts.isEmpty) return false;
+    var ok = true;
+    for (var i = 0; i < parts.length; i++) {
+      ok =
+          await feedback(
+            'bug',
+            '[log ${i + 1}/${parts.length}]\n${parts[i]}',
+          ) &&
+          ok;
+    }
+    return ok;
+  }
+
+  /// Feedback is the person's own choice, so it does not need the switch.
+  static Future<bool> feedback(
+    String kind,
+    String body, {
+    String contact = '',
+  }) => sink.post('/api/feedback', {
+    'kind': kind,
+    'body': body,
+    'platform': platform,
+    'version': appVersion,
+    if (contact.isNotEmpty) 'contact': contact,
+  });
 }
 
 abstract interface class BetaSink {
