@@ -1033,9 +1033,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                     const SizedBox(height: 16),
                     if (_showShabbat) ...[
-                      const PreparationActions(),
+                      // The times first; the reminders' switch, then one fold for the rest.
                       ...shabbat,
-                      const PreparationControls(showActions: false),
+                      const PreparationActions(),
+                      const PreparationControls(showActions: false, folded: true),
                     ],
                   ],
                   if (cardsMode && grid != null) ...[

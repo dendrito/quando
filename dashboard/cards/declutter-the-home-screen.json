@@ -1,9 +1,9 @@
 {
   "id": "declutter-the-home-screen",
   "title": "Declutter the app",
-  "status": "done",
+  "status": "review",
   "group": "Fixes",
   "order": 152,
-  "note": "Home in Everything mode: alarms first, sun panel folded to one line, This week and World clocks folded, captions trimmed.",
+  "note": "Home in Everything mode: alarms first, sun panel folded to one line, This week and World clocks folded, captions trimmed. Also in Meu Quando? and Matai?: Shabbat tab shows the times first, with reminders in one fold.",
   "thread": "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzk288TLuNDBch5FW5sMUyxET"
 }
