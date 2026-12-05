@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../app/edition.dart';
+import 'activity_log.dart';
 
 /// Beta follow-up, opt-in. When a tester turns "Share how I use" on, Quando?
 /// sends a few anonymous events (installed, first alarm, opened, crashed) to
@@ -130,6 +131,18 @@ class BetaLog {
     'version': appVersion,
     if (contact.isNotEmpty) 'contact': contact,
   });
+
+  /// The alarm diary, sent only when the person taps for it. Newest part
+  /// first; each part is its own bug note starting "[log n]".
+  static Future<bool> sendActivityLog() async {
+    final parts = ActivityLog.chunks();
+    if (parts.isEmpty) return false;
+    var ok = true;
+    for (var i = 0; i < parts.length; i++) {
+      ok = await feedback('bug', '[log ${i + 1}/${parts.length}]\n${parts[i]}') && ok;
+    }
+    return ok;
+  }
 
   /// Feedback is the person's own choice, so it does not need the switch.
   static Future<bool> feedback(String kind, String body, {String contact = ''}) =>

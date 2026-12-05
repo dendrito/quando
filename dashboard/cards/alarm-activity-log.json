@@ -1,0 +1,12 @@
+{
+  "id": "alarm-activity-log",
+  "title": "Send the alarm log from the phone",
+  "status": "review",
+  "tag": "app",
+  "note": "PR open.",
+  "prs": [],
+  "threads": [
+    "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzkD3zXxZUywcehKjDjDrj4bE"
+  ],
+  "details": "The app keeps a short diary of what alarms were planned and what rang, with the sound used. Settings, Beta, Send alarm log sends it to the beta dashboard so a bug can be traced."
+}

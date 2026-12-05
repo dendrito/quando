@@ -17,6 +17,7 @@ import 'features/alarms/data/missed_log.dart';
 import 'features/beta/beta_log.dart';
 import 'features/calendar/data/calendar_background.dart';
 import 'features/ringing/data/spotify.dart';
+import 'features/beta/activity_log.dart';
 import 'features/settings/domain/ui_level.dart';
 import 'features/sounds/data/spotify_account.dart';
 import 'features/sounds/domain/sound.dart';
@@ -52,6 +53,7 @@ Future<void> main() async {
   final (prefs, deviceZone) = await _setUp();
   // Beta: only does anything once a tester has turned sharing on.
   BetaLog.init(prefs);
+  ActivityLog.init(prefs);
   MissedLog.init(prefs);
   final presentError = FlutterError.onError;
   FlutterError.onError = (details) {

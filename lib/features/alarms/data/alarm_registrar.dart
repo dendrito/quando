@@ -6,6 +6,7 @@ import 'package:alarm/alarm.dart';
 import 'package:alarm/utils/alarm_set.dart';
 
 import '../../../app/edition.dart';
+import '../../beta/activity_log.dart';
 import '../../../core/scheduler/scheduler.dart';
 import '../../../core/util/format.dart';
 import '../../../core/util/platform.dart';
@@ -29,10 +30,13 @@ class AlarmRegistrar {
 
   void _tell(AlarmHappening what, AlarmSettings s) {
     try {
+      final p = RingPayload.decode(s.payload, fallbackTitle: s.notificationSettings.title);
+      ActivityLog.add('${what.key} #${s.id} "${p.title}" sound=${p.sound ?? 'phone'}');
       onHappening?.call(what, RingPayload.decode(s.payload, fallbackTitle: s.notificationSettings.title));
     } catch (_) {}
   }
 
+  final _logged = <int, String>{};
   final _stopTimers = <int, Timer>{};
   final _musicMonitors = <int, Timer>{};
   StreamSubscription<AlarmSet>? _ringingSub;
@@ -62,7 +66,18 @@ class AlarmRegistrar {
     // Re-set everything so changed options (spoken, snooze...) apply.
     var added = 0;
     for (final a in plan) {
-      if (await set(a.id, a.at, payloadFor(a))) added++;
+      final p = payloadFor(a);
+      if (await set(a.id, a.at, p)) {
+        added++;
+        final line =
+            'set #${a.id} ${a.at.toLocal().toIso8601String().substring(5, 16)} ${a.ruleId} ${a.offset.inMinutes}m '
+            'sound=${p.sound ?? 'phone'} audio=${p.localAudio} safe=${p.shabbatSafe}';
+        // Every sync re-sets the whole plan: write only what changed.
+        if (_logged[a.id] != line) {
+          _logged[a.id] = line;
+          ActivityLog.add(line);
+        }
+      }
     }
     return added;
   }

@@ -11,6 +11,7 @@ class BetaWords {
   static const share = 'Share how I use it';
   static const shareHint = 'Anonymous. No email, alarms or places.';
   static const feedback = 'Send feedback';
+  static const sendLog = 'Send alarm log';
   static const bug = 'Bug';
   static const idea = 'Idea';
   static const love = 'Love';
@@ -62,6 +63,16 @@ class BetaSettings extends ConsumerWidget {
         leading: const Icon(Icons.chat_bubble_outline),
         title: const Text(BetaWords.feedback),
         onTap: () => showBetaFeedback(context),
+      ),
+      ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.receipt_long_outlined),
+        title: const Text(BetaWords.sendLog),
+        onTap: () async {
+          final messenger = ScaffoldMessenger.of(context);
+          final ok = await BetaLog.sendActivityLog();
+          messenger.showSnackBar(SnackBar(content: Text(ok ? BetaWords.thanks : BetaWords.failed)));
+        },
       ),
     ],
   );
