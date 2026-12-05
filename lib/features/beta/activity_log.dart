@@ -20,10 +20,7 @@ class ActivityLog {
   static void add(String text, [DateTime? now]) {
     final p = _p;
     if (p == null) return;
-    final t = (now ?? DateTime.now())
-        .toIso8601String()
-        .substring(5, 19)
-        .replaceFirst('T', ' ');
+    final t = (now ?? DateTime.now()).toIso8601String().substring(5, 19).replaceFirst('T', ' ');
     _lines.add('$t $text');
     if (_lines.length > _max) _lines = _lines.sublist(_lines.length - _max);
     p.setStringList(_key, _lines).ignore();
