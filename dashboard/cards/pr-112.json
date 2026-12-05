@@ -1,7 +1,7 @@
 {
   "id": "pr-112",
   "title": "Missing voice clip falls back to the app chime, not the phone ringtone",
-  "status": "review",
+  "status": "done",
   "tag": "pr",
   "prs": [
     112
