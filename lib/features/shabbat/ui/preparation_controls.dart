@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/theme.dart';
+import '../../../app/widgets/fold.dart';
 import '../../../app/widgets/tiles.dart';
 import '../../../l10n/l10n.dart';
 import '../../../core/util/local_time.dart';
@@ -11,9 +12,12 @@ import '../../events/domain/event.dart';
 import 'city_picker.dart';
 
 class PreparationControls extends ConsumerWidget {
-  const PreparationControls({super.key, this.detailed = false, this.showActions = true});
+  const PreparationControls({super.key, this.detailed = false, this.showActions = true, this.folded = false});
   final bool detailed;
   final bool showActions;
+
+  /// On Home: the preparation reminders sit in one fold, with no captions.
+  final bool folded;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -35,40 +39,57 @@ class PreparationControls extends ConsumerWidget {
           contentPadding: EdgeInsets.zero,
           leading: Icon(Icons.place_outlined, color: DuskColors.amber),
           title: Text(timesInLabel(place.name, place.timeZone)),
-          subtitle: Text(l10n.changeCity),
+          subtitle: folded ? null : Text(l10n.changeCity),
           onTap: () => pickShabbatPlace(context),
         ),
-        Material(
-          color: DuskColors.surface,
-          borderRadius: BorderRadius.circular(24),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(l10n.beforeShabbat, style: Theme.of(context).textTheme.titleLarge),
-                if (showActions) const PreparationActions(),
-                for (final rule in prep) ...[
-                  RuleTile(
-                    title: rule.name,
-                    subtitle: timesLabel(rule.offsets()),
-                    on: rule.enabled,
-                    onTap: () => context.push('/preset/${rule.id}'),
-                    onToggle: (v) => ref.read(rulesProvider.notifier).toggle(rule.id, v),
-                  ),
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: TextButton.icon(
-                      onPressed: () => context.push('/preset/${rule.id}'),
-                      icon: const Icon(Icons.tune),
-                      label: Text(l10n.timesAndSound),
+        if (folded)
+          Fold(
+            night: true,
+            title: l10n.beforeShabbat,
+            count: prep.length,
+            children: [
+              for (final rule in prep)
+                RuleTile(
+                  title: rule.name,
+                  subtitle: timesLabel(rule.offsets()),
+                  on: rule.enabled,
+                  onTap: () => context.push('/preset/${rule.id}'),
+                  onToggle: (v) => ref.read(rulesProvider.notifier).toggle(rule.id, v),
+                ),
+            ],
+          )
+        else
+          Material(
+            color: DuskColors.surface,
+            borderRadius: BorderRadius.circular(24),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(l10n.beforeShabbat, style: Theme.of(context).textTheme.titleLarge),
+                  if (showActions) const PreparationActions(),
+                  for (final rule in prep) ...[
+                    RuleTile(
+                      title: rule.name,
+                      subtitle: timesLabel(rule.offsets()),
+                      on: rule.enabled,
+                      onTap: () => context.push('/preset/${rule.id}'),
+                      onToggle: (v) => ref.read(rulesProvider.notifier).toggle(rule.id, v),
                     ),
-                  ),
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: TextButton.icon(
+                        onPressed: () => context.push('/preset/${rule.id}'),
+                        icon: const Icon(Icons.tune),
+                        label: Text(l10n.timesAndSound),
+                      ),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
-        ),
         const SizedBox(height: 12),
         if (detailed && havdalahRule != null) ...[
           Material(
