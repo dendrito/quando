@@ -217,7 +217,7 @@ class AlarmRule {
           ? null
           : Duration(seconds: (j['ringSeconds'] as num).toInt().clamp(1, 3600)),
       style: RingStyle.fromJson(j['style']),
-      deliveries: ReminderDelivery.decode(j['deliveries']),
+      deliveries: j.containsKey('deliveries') ? ReminderDelivery.decode(j['deliveries']) : null,
     );
     return sound == null ? styled.copyWith(defaultSound: true) : styled.copyWith(soundId: sound);
   }
