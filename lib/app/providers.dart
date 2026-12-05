@@ -1810,7 +1810,9 @@ final payloadForProvider = Provider<RingPayload Function(ScheduledAlarm)>((ref) 
     );
     p = p.withPriority(level);
     // No live radio on Shabbat or a festival: a built-in sound instead.
-    final path = sounds[id];
+    // A Meu Quando? voice clip missing from this build (CI builds have none)
+    // falls back to the app's own sound, never the phone's stock ringtone.
+    final path = sounds[id] ?? (id != null && id.startsWith('mine.') ? AlarmSound.builtIns[0].path : null);
     final radio = path != null && (path.startsWith('http://') || path.startsWith('https://'));
     p = _withSound(p, radio && p.shabbatSafe ? AlarmSound.builtIns[1].path : path);
     final song = links[id];
