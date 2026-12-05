@@ -1,0 +1,12 @@
+{
+  "id": "mine-voice-fallback",
+  "title": "Stop a stock Android tune playing when a voice clip is missing",
+  "status": "review",
+  "tag": "app",
+  "note": "PR open.",
+  "prs": [],
+  "threads": [
+    "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzkD3zXxZUywcehKjDjDrj4bE"
+  ],
+  "details": "Chanukah countdown on Saturday night rings 1 h before Havdalah. A build without the voice mp3s fell back to the phone's stock ringtone; now it uses the app's own chime."
+}
