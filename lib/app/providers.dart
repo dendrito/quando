@@ -706,6 +706,21 @@ ScheduledAlarm _festivalVoice(ScheduledAlarm a, List<HolyPeriod> periods, String
   return a.withSound('mine.chag');
 }
 
+/// Meu Quando? Chanukah lights. The voice clips all open with "Shabbat shalom",
+/// so only Friday's lights (the night Shabbat comes in) get the Chanukah one.
+/// Saturday night's lights fall at Havdalah: no countdown, which would ring
+/// during Shabbat and sound like a second Havdalah.
+ScheduledAlarm? chanukahVoice(ScheduledAlarm a) {
+  const prefix = 'jewish.chanukah.';
+  if (!a.eventId.startsWith(prefix)) return a;
+  final d = a.eventId.substring(prefix.length).split('-').map(int.parse).toList();
+  final weekday = DateTime.utc(d[0], d[1], d[2]).weekday;
+  if (weekday == DateTime.saturday) return a.offset.isNegative ? null : a;
+  if (!mine || !AlarmSound.mineVoicesBundled) return a;
+  if (weekday == DateTime.friday && a.offset == Duration.zero) return a.withSound('mine.chanukah');
+  return a;
+}
+
 /// True when some day from [p]'s start to its end is a Saturday in [zone].
 bool periodHasShabbat(HolyPeriod p, String zone) {
   final start = inZone(p.start, zone);
@@ -1748,7 +1763,7 @@ final fullPlanProvider = Provider<List<ScheduledAlarm>>((ref) {
       if (r.eventId.startsWith('jewish.')) r.at.millisecondsSinceEpoch ~/ 60000,
   };
   return [
-    ...[for (final r in fromRules) _festivalVoice(r, periods, zone)],
+    ...[for (final r in fromRules) ?chanukahVoice(_festivalVoice(r, periods, zone))],
     for (final a in ref.watch(userAlarmsProvider))
       for (final x in a.plan(now: now, horizon: scheduler.horizon, zone: zone, defaultRing: ring))
         if (!shabbatMinutes.contains(x.at.millisecondsSinceEpoch ~/ 60000)) x,

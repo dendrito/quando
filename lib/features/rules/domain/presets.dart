@@ -81,7 +81,8 @@ class Presets {
     name: l10n.chanukahLights,
     appliesTo: {EventKind.chanukahLights},
     atEvent: true,
-    // Meu Quando?: every night of Chanukah gets the countdown and the festival greeting.
+    // Meu Quando?: every night of Chanukah gets the countdown. The greeting clips all say
+    // "Shabbat shalom", so only Friday's lights get one (see chanukahVoice).
     before: mine
         ? [
             Duration(hours: 2),
@@ -98,7 +99,6 @@ class Presets {
             -30: ReminderDelivery(soundId: 'mine.velas.30'),
             -15: ReminderDelivery(soundId: 'mine.velas.15'),
             -5: ReminderDelivery(soundId: 'mine.velas.5'),
-            0: ReminderDelivery(soundId: 'mine.chag'),
           }
         : const {},
   );
