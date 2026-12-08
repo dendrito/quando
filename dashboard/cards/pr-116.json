@@ -1,0 +1,15 @@
+{
+  "id": "pr-116",
+  "title": "ship.sh: print how to verify the build",
+  "status": "review",
+  "tag": "pr",
+  "prs": [
+    116
+  ],
+  "note": "Added automatically from the pull request.",
+  "auto": true,
+  "order": 953,
+  "threadIds": [
+    "cmsg_01S2XqLxGrBPg2Wxfyp1KBzkW2Qf1NrRprBzyygg5seeAt"
+  ]
+}
