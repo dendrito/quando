@@ -81,8 +81,8 @@ class Presets {
     name: l10n.chanukahLights,
     appliesTo: {EventKind.chanukahLights},
     atEvent: true,
-    // Meu Quando?: every night of Chanukah gets the countdown. The greeting clips all say
-    // "Shabbat shalom", so only Friday's lights get one (see chanukahVoice).
+    // Meu Quando?: every night of Chanukah gets the countdown; the greeting
+    // clip at the lights is set in chanukahVoice.
     before: mine
         ? [
             Duration(hours: 2),

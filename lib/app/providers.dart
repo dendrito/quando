@@ -706,8 +706,8 @@ ScheduledAlarm _festivalVoice(ScheduledAlarm a, List<HolyPeriod> periods, String
   return a.withSound('mine.chag');
 }
 
-/// Meu Quando? Chanukah lights. The voice clips all open with "Shabbat shalom",
-/// so only Friday's lights (the night Shabbat comes in) get the Chanukah one.
+/// Meu Quando? Chanukah lights: every night's lights get the Chanukah greeting
+/// clip (3 s, too short to include "Shabbat shalom").
 /// Saturday night's lights fall at Havdalah: no countdown, which would ring
 /// during Shabbat and sound like a second Havdalah.
 ScheduledAlarm? chanukahVoice(ScheduledAlarm a) {
@@ -715,9 +715,9 @@ ScheduledAlarm? chanukahVoice(ScheduledAlarm a) {
   if (!a.eventId.startsWith(prefix)) return a;
   final d = a.eventId.substring(prefix.length).split('-').map(int.parse).toList();
   final weekday = DateTime.utc(d[0], d[1], d[2]).weekday;
-  if (weekday == DateTime.saturday) return a.offset.isNegative ? null : a;
+  if (weekday == DateTime.saturday && a.offset.isNegative) return null;
   if (!mine || !AlarmSound.mineVoicesBundled) return a;
-  if (weekday == DateTime.friday && a.offset == Duration.zero) return a.withSound('mine.chanukah');
+  if (a.offset == Duration.zero) return a.withSound('mine.chanukah');
   return a;
 }
 

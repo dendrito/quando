@@ -23,4 +23,9 @@ void main() {
     final a = _a('2026-12-7', const Duration(hours: -1));
     expect(chanukahVoice(a), same(a));
   });
+
+  test('the lights themselves keep their own sound when voices are not bundled', () {
+    final a = _a('2026-12-8', Duration.zero);
+    expect(chanukahVoice(a), same(a));
+  });
 }
