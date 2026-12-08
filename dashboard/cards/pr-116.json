@@ -1,7 +1,7 @@
 {
   "id": "pr-116",
   "title": "ship.sh: print how to verify the build",
-  "status": "review",
+  "status": "done",
   "tag": "pr",
   "prs": [
     116
