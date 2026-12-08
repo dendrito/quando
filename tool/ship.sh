@@ -105,6 +105,8 @@ ship_android() {
   echo "log: $logs/$e-android-build.log"
   run "$e android build" "$e-android-build" flutter build apk --release --flavor "$e" --target-platform android-arm64 --build-number="${QUANDO_BUILD_NUMBER:-$(( $(git rev-list --count HEAD) + 3000 ))}" --dart-define="QUANDO_EDITION=$e" --dart-define="QUANDO_BUILD=$stamp"
   mkdir -p "$logs/android" && cp "$apk" "$logs/android/$e.apk"
+  echo "apk   $PWD/build/ship/android/$e.apk ($(du -h "$logs/android/$e.apk" | cut -f1), built $(date '+%H:%M'))"
+  echo "check Settings must end with: $stamp   (build number ${QUANDO_BUILD_NUMBER:-$(( $(git rev-list --count HEAD) + 3000 ))})"
   if $install; then run "$e android install" "$e-android-install" adb install -r "$logs/android/$e.apk"; fi
 }
 
