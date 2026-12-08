@@ -26,13 +26,6 @@ import 'features/sounds/data/youtube_library.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  if (mine) {
-    // The voice mp3s are not in git, so CI builds have none: list them only when bundled.
-    try {
-      await rootBundle.load('assets/mine/shabat_shalom.mp3');
-      AlarmSound.mineVoicesBundled = true;
-    } catch (_) {}
-  }
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks([
       'Hebcal Torah reading references',
@@ -76,6 +69,16 @@ Future<void> main() async {
 /// language and accounts.
 Future<(SharedPreferences, String?)> _setUp() async {
   ensureTimeZones();
+  // Runs in the background isolate too (calendarBackground re-plans alarms with
+  // the app closed): without it, a Meu Quando? voice clip is missing there and
+  // the alarm is re-registered with the chime instead.
+  if (mine) {
+    // The voice mp3s are not in git, so CI builds have none: list them only when bundled.
+    try {
+      await rootBundle.load('assets/mine/shabat_shalom.mp3');
+      AlarmSound.mineVoicesBundled = true;
+    } catch (_) {}
+  }
   final prefs = await SharedPreferences.getInstance();
   // Before anything saves a setting: is this a brand-new install?
   UiLevelStore.init(prefs);
