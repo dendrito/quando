@@ -245,6 +245,9 @@ class RingPayload {
 
   RingPayload withRingSeconds(int seconds) => _copy(ringSeconds: seconds);
 
+  /// The sound already speaks (a Meu Quando? voice clip): no spoken reminder on top.
+  RingPayload withoutSpeech() => _copy(spoken: false);
+
   /// A recording rings on its own: no spoken reminder, once unless [loop].
   RingPayload withRecording({required bool loop}) => _copy(spoken: false, loop: loop);
 
