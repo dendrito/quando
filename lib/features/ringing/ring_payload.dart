@@ -233,6 +233,10 @@ class RingPayload {
     loudness: loudness.copyWith(fadeInSeconds: fades.fadeInSeconds, fadeOutSeconds: fades.fadeOutSeconds),
   );
 
+  /// A short voice clip must be heard whole: full volume from the first
+  /// second (a 10 s fade-in would finish a 3 s clip while it is still silent).
+  RingPayload withoutFades() => _copy(loudness: loudness.copyWith(fadeInSeconds: 0, fadeOutSeconds: 0));
+
   /// Applies [level]. Inside Shabbat or a festival nothing may keep ringing
   /// until touched, so critical is loud there.
   RingPayload withPriority(AlarmPriority level) {
