@@ -823,6 +823,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               label: l10n.timersTitle,
                               onTap: () => context.push('/timers'),
                             ),
+                          if (jewishHome)
+                            HeaderAction(
+                              icon: Icons.local_fire_department_outlined,
+                              label: l10n.shabbatAndFestivals,
+                              onTap: () => context.push('/shabbat'),
+                            ),
                           HeaderAction(
                             icon: Icons.flag_outlined,
                             label: l10n.seqGetSet,
