@@ -286,7 +286,11 @@ void main() {
       for (final word in [l10n.timersTitle, l10n.calendars, l10n.lockMode, l10n.settings]) {
         expect(find.text(word), findsWidgets, reason: word);
       }
-      expect(find.byKey(const Key('headerPills')).evaluate().length + find.byKey(const Key('headerStacked')).evaluate().length, 1);
+      expect(
+        find.byKey(const Key('headerPills')).evaluate().length +
+            find.byKey(const Key('headerStacked')).evaluate().length,
+        1,
+      );
       expect(find.text(l10n.thisWeekHeading, skipOffstage: false), findsOneWidget);
       expect(find.textContaining('Work'), findsWidgets);
 
