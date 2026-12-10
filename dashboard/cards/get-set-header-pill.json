@@ -1,0 +1,12 @@
+{
+  "id": "get-set-header-pill",
+  "title": "Make Get set easier to find",
+  "status": "review",
+  "tag": "app",
+  "note": "PR open.",
+  "prs": [],
+  "threads": [
+    "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzkTJBeyjdQv2cigr1VAURtTw"
+  ],
+  "details": "Get set now has its own pill in the home header, opening straight to its tab in Timers."
+}
