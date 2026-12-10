@@ -122,7 +122,11 @@ class PreparationControls extends ConsumerWidget {
             onChanged: (v) => ref.read(festivalAlarmsProvider.notifier).set(v),
           ),
           for (final rule in rules.where(
-            (r) => !prep.any((p) => p.id == r.id) && !hidden.contains(r.id) && r.id != havdalahRule?.id && r.id != chanukahRule?.id,
+            (r) =>
+                !prep.any((p) => p.id == r.id) &&
+                !hidden.contains(r.id) &&
+                r.id != havdalahRule?.id &&
+                r.id != chanukahRule?.id,
           ))
             RuleTile(
               title: rule.name,

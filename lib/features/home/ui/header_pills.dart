@@ -67,7 +67,13 @@ class HeaderPills extends StatelessWidget {
             key: const Key('headerStacked'),
             spacing: _between,
             runSpacing: 6,
-            children: [for (final a in actions) SizedBox(width: w, child: _Stacked(action: a, style: style))],
+            children: [
+              for (final a in actions)
+                SizedBox(
+                  width: w,
+                  child: _Stacked(action: a, style: style),
+                ),
+            ],
           );
         }
         return Row(
