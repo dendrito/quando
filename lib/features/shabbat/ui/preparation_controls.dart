@@ -9,6 +9,7 @@ import '../../../app/widgets/tiles.dart';
 import '../../../l10n/l10n.dart';
 import '../../../core/util/local_time.dart';
 import '../../events/domain/event.dart';
+import '../../rules/domain/alarm_rule.dart';
 import 'city_picker.dart';
 
 class PreparationControls extends ConsumerWidget {
@@ -30,6 +31,7 @@ class PreparationControls extends ConsumerWidget {
           !hidden.contains(r.id),
     );
     final havdalahRule = rules.where((r) => r.id == 'preset.havdalah' && !hidden.contains(r.id)).firstOrNull;
+    final chanukahRule = rules.where((r) => r.id == 'preset.chanukah' && !hidden.contains(r.id)).firstOrNull;
     final place = ref.watch(placeProvider);
     final lock = ref.watch(lockSettingsProvider);
     return Column(
@@ -92,34 +94,11 @@ class PreparationControls extends ConsumerWidget {
           ),
         const SizedBox(height: 12),
         if (detailed && havdalahRule != null) ...[
-          Material(
-            color: DuskColors.surface,
-            borderRadius: BorderRadius.circular(24),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(l10n.havdalah, style: Theme.of(context).textTheme.titleLarge),
-                  RuleTile(
-                    title: havdalahRule.name,
-                    subtitle: timesLabel(havdalahRule.offsets()),
-                    on: havdalahRule.enabled,
-                    onTap: () => context.push('/preset/${havdalahRule.id}'),
-                    onToggle: (v) => ref.read(rulesProvider.notifier).toggle(havdalahRule.id, v),
-                  ),
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: TextButton.icon(
-                      onPressed: () => context.push('/preset/${havdalahRule.id}'),
-                      icon: const Icon(Icons.tune),
-                      label: Text(l10n.timesAndSound),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          _RuleCard(heading: l10n.havdalah, rule: havdalahRule),
+          const SizedBox(height: 12),
+        ],
+        if (detailed && chanukahRule != null) ...[
+          _RuleCard(heading: l10n.chanukahLights, rule: chanukahRule),
           const SizedBox(height: 12),
         ],
         if (detailed) ...[
@@ -143,7 +122,7 @@ class PreparationControls extends ConsumerWidget {
             onChanged: (v) => ref.read(festivalAlarmsProvider.notifier).set(v),
           ),
           for (final rule in rules.where(
-            (r) => !prep.any((p) => p.id == r.id) && !hidden.contains(r.id) && r.id != havdalahRule?.id,
+            (r) => !prep.any((p) => p.id == r.id) && !hidden.contains(r.id) && r.id != havdalahRule?.id && r.id != chanukahRule?.id,
           ))
             RuleTile(
               title: rule.name,
@@ -197,4 +176,41 @@ class PreparationActions extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// One preset alarm on its own card: heading, switch, and its times and sound.
+class _RuleCard extends ConsumerWidget {
+  const _RuleCard({required this.heading, required this.rule});
+  final String heading;
+  final AlarmRule rule;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Material(
+    color: DuskColors.surface,
+    borderRadius: BorderRadius.circular(24),
+    child: Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(heading, style: Theme.of(context).textTheme.titleLarge),
+          RuleTile(
+            title: rule.name,
+            subtitle: timesLabel(rule.offsets()),
+            on: rule.enabled,
+            onTap: () => context.push('/preset/${rule.id}'),
+            onToggle: (v) => ref.read(rulesProvider.notifier).toggle(rule.id, v),
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton.icon(
+              onPressed: () => context.push('/preset/${rule.id}'),
+              icon: const Icon(Icons.tune),
+              label: Text(l10n.timesAndSound),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }
