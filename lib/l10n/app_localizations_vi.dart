@@ -16,6 +16,33 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chanukahLights => 'Thắp nến Hanukkah';
 
   @override
+  String get purim => 'Purim';
+
+  @override
+  String get fastBegins => 'Bắt đầu nhịn ăn';
+
+  @override
+  String get fastEnds => 'Kết thúc nhịn ăn';
+
+  @override
+  String get fastDays => 'Ngày nhịn ăn';
+
+  @override
+  String get fastGedaliah => 'Nhịn ăn Gedaliah';
+
+  @override
+  String get fastTevet => '10 Tevet';
+
+  @override
+  String get fastEsther => 'Nhịn ăn Esther';
+
+  @override
+  String get fastTammuz => '17 Tammuz';
+
+  @override
+  String get tishaBav => 'Tisha B\'Av';
+
+  @override
   String get festivalAlarms => 'Ngày lễ';
 
   @override

@@ -16,6 +16,33 @@ class AppLocalizationsNl extends AppLocalizations {
   String get chanukahLights => 'Chanoeka-lichtjes';
 
   @override
+  String get purim => 'Poerim';
+
+  @override
+  String get fastBegins => 'Vasten begint';
+
+  @override
+  String get fastEnds => 'Vasten eindigt';
+
+  @override
+  String get fastDays => 'Vastendagen';
+
+  @override
+  String get fastGedaliah => 'Vasten van Gedalja';
+
+  @override
+  String get fastTevet => '10 Tevet';
+
+  @override
+  String get fastEsther => 'Vasten van Esther';
+
+  @override
+  String get fastTammuz => '17 Tammoez';
+
+  @override
+  String get tishaBav => 'Tisja beAv';
+
+  @override
   String get festivalAlarms => 'Feestdagen';
 
   @override

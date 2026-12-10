@@ -16,6 +16,33 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chanukahLights => 'हनुक्का की बत्तियाँ';
 
   @override
+  String get purim => 'पूरीम';
+
+  @override
+  String get fastBegins => 'उपवास शुरू';
+
+  @override
+  String get fastEnds => 'उपवास समाप्त';
+
+  @override
+  String get fastDays => 'उपवास के दिन';
+
+  @override
+  String get fastGedaliah => 'गदल्याह का उपवास';
+
+  @override
+  String get fastTevet => '10 तेवेत';
+
+  @override
+  String get fastEsther => 'एस्तेर का उपवास';
+
+  @override
+  String get fastTammuz => '17 तम्मूज़';
+
+  @override
+  String get tishaBav => 'तिशा बाव';
+
+  @override
   String get festivalAlarms => 'त्योहार';
 
   @override

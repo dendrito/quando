@@ -16,6 +16,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chanukahLights => 'Chanukah lights';
 
   @override
+  String get purim => 'Purim';
+
+  @override
+  String get fastBegins => 'Fast begins';
+
+  @override
+  String get fastEnds => 'Fast ends';
+
+  @override
+  String get fastDays => 'Fast days';
+
+  @override
+  String get fastGedaliah => 'Fast of Gedaliah';
+
+  @override
+  String get fastTevet => '10 Tevet';
+
+  @override
+  String get fastEsther => 'Fast of Esther';
+
+  @override
+  String get fastTammuz => '17 Tammuz';
+
+  @override
+  String get tishaBav => 'Tisha B\'Av';
+
+  @override
   String get festivalAlarms => 'Festivals';
 
   @override

@@ -16,6 +16,33 @@ class AppLocalizationsUk extends AppLocalizations {
   String get chanukahLights => 'Ханукальні свічки';
 
   @override
+  String get purim => 'Пурим';
+
+  @override
+  String get fastBegins => 'Початок посту';
+
+  @override
+  String get fastEnds => 'Кінець посту';
+
+  @override
+  String get fastDays => 'Дні посту';
+
+  @override
+  String get fastGedaliah => 'Піст Гедалії';
+
+  @override
+  String get fastTevet => '10 тевета';
+
+  @override
+  String get fastEsther => 'Піст Естер';
+
+  @override
+  String get fastTammuz => '17 тамуза';
+
+  @override
+  String get tishaBav => 'Дев\'ятого ава';
+
+  @override
   String get festivalAlarms => 'Свята';
 
   @override

@@ -142,6 +142,60 @@ abstract class AppLocalizations {
   /// **'Chanukah lights'**
   String get chanukahLights;
 
+  /// No description provided for @purim.
+  ///
+  /// In en, this message translates to:
+  /// **'Purim'**
+  String get purim;
+
+  /// No description provided for @fastBegins.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast begins'**
+  String get fastBegins;
+
+  /// No description provided for @fastEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast ends'**
+  String get fastEnds;
+
+  /// No description provided for @fastDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast days'**
+  String get fastDays;
+
+  /// No description provided for @fastGedaliah.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast of Gedaliah'**
+  String get fastGedaliah;
+
+  /// No description provided for @fastTevet.
+  ///
+  /// In en, this message translates to:
+  /// **'10 Tevet'**
+  String get fastTevet;
+
+  /// No description provided for @fastEsther.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast of Esther'**
+  String get fastEsther;
+
+  /// No description provided for @fastTammuz.
+  ///
+  /// In en, this message translates to:
+  /// **'17 Tammuz'**
+  String get fastTammuz;
+
+  /// No description provided for @tishaBav.
+  ///
+  /// In en, this message translates to:
+  /// **'Tisha B\'Av'**
+  String get tishaBav;
+
   /// No description provided for @festivalAlarms.
   ///
   /// In en, this message translates to:

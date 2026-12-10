@@ -16,6 +16,33 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chanukahLights => 'Velas de Janucá';
 
   @override
+  String get purim => 'Purim';
+
+  @override
+  String get fastBegins => 'Comienza el ayuno';
+
+  @override
+  String get fastEnds => 'Termina el ayuno';
+
+  @override
+  String get fastDays => 'Días de ayuno';
+
+  @override
+  String get fastGedaliah => 'Ayuno de Guedalías';
+
+  @override
+  String get fastTevet => '10 de Tevet';
+
+  @override
+  String get fastEsther => 'Ayuno de Ester';
+
+  @override
+  String get fastTammuz => '17 de Tamuz';
+
+  @override
+  String get tishaBav => 'Tisha B\'Av';
+
+  @override
   String get festivalAlarms => 'Festividades';
 
   @override
