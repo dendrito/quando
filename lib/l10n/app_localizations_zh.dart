@@ -16,6 +16,33 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chanukahLights => '光明节点灯';
 
   @override
+  String get purim => '普珥节';
+
+  @override
+  String get fastBegins => '禁食开始';
+
+  @override
+  String get fastEnds => '禁食结束';
+
+  @override
+  String get fastDays => '禁食日';
+
+  @override
+  String get fastGedaliah => '基大利禁食';
+
+  @override
+  String get fastTevet => '提别月10日';
+
+  @override
+  String get fastEsther => '以斯帖禁食';
+
+  @override
+  String get fastTammuz => '搭模斯月17日';
+
+  @override
+  String get tishaBav => '阿布月9日';
+
+  @override
   String get festivalAlarms => '节日';
 
   @override
@@ -3889,6 +3916,33 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get chanukahLights => '光明節點燈';
+
+  @override
+  String get purim => '普珥節';
+
+  @override
+  String get fastBegins => '禁食開始';
+
+  @override
+  String get fastEnds => '禁食結束';
+
+  @override
+  String get fastDays => '禁食日';
+
+  @override
+  String get fastGedaliah => '基大利禁食';
+
+  @override
+  String get fastTevet => '提別月10日';
+
+  @override
+  String get fastEsther => '以斯帖禁食';
+
+  @override
+  String get fastTammuz => '搭模斯月17日';
+
+  @override
+  String get tishaBav => '阿布月9日';
 
   @override
   String get festivalAlarms => '節日';

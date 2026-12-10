@@ -4,6 +4,7 @@ import 'package:quando/features/shabbat/domain/jewish_times.dart';
 import 'package:quando/features/shabbat/domain/place.dart';
 
 void main() {
+  purimAndFastTests();
   group('Ordinary Shabbat', () {
     final times = JewishTimes(place: Places.jerusalem);
     final events = times.events(DateTime.utc(2026, 11, 5), DateTime.utc(2026, 11, 9));
@@ -51,7 +52,11 @@ void main() {
 
     test('second night candles are after nightfall on Saturday, no havdalah in between', () {
       final events = JewishTimes(place: Places.newYork).events(from, to);
-      final kinds = events.map((e) => e.kind).toList();
+      // The Fast of Gedaliah follows on Monday 14 Sept; it is not part of Shabbat or the festival.
+      final kinds = events
+          .map((e) => e.kind)
+          .where((k) => k != EventKind.fastStart && k != EventKind.fastEnd)
+          .toList();
       expect(kinds, [EventKind.holyDayStart, EventKind.secondNightCandles, EventKind.holyDayEnd]);
       expect(events[1].title, 'Candle lighting · Rosh Hashanah');
     });
@@ -121,6 +126,84 @@ void main() {
       final spEnd = sp.singleWhere((e) => e.kind == EventKind.holyDayEnd);
       final geoEnd = geo.singleWhere((e) => e.kind == EventKind.holyDayEnd);
       expect(spEnd.at.difference(geoEnd.at).inMinutes.abs(), lessThan(8));
+    });
+  });
+}
+
+void purimAndFastTests() {
+  group('Purim and fast days', () {
+    final london = Places.london;
+    final times = JewishTimes(place: london, havdalah: HavdalahOpinion.sephardiLondon);
+
+    List<AnchorEvent> of(EventKind k, DateTime from, DateTime to) =>
+        times.events(from, to).where((e) => e.kind == k).toList();
+
+    test('Purim 2027 (23 Mar): the eve rings at nightfall, once', () {
+      final eve = of(EventKind.purim, DateTime.utc(2027, 3, 1), DateTime.utc(2027, 4, 1));
+      expect(eve, hasLength(1));
+      // Purim is Tue 23 Mar 2027, so its eve is Mon 22 Mar, after sunset (~18:15 UTC).
+      expect(eve.single.at.day, 22);
+      expect(eve.single.at.hour, inInclusiveRange(18, 19));
+      expect(eve.single.title, 'Purim');
+    });
+
+    test('Fast of Esther 2024 moves to Thursday 21 Mar: dawn to nightfall', () {
+      // 13 Adar fell on Shabbat, so the fast is on the Thursday before Purim (Sun 24 Mar).
+      final from = DateTime.utc(2024, 3, 20), to = DateTime.utc(2024, 3, 23);
+      final start = of(EventKind.fastStart, from, to).single;
+      final end = of(EventKind.fastEnd, from, to).single;
+      expect(start.at.day, 21);
+      expect(start.at.hour, inInclusiveRange(3, 5));
+      expect(end.at.day, 21);
+      expect(end.at.hour, inInclusiveRange(17, 20));
+      expect(start.title, 'Fast begins · Fast of Esther');
+      expect(end.title, 'Fast ends · Fast of Esther');
+    });
+
+    test('Tisha B\'Av 2027 (Thu 12 Aug) begins at sunset on its eve', () {
+      final from = DateTime.utc(2027, 8, 10), to = DateTime.utc(2027, 8, 14);
+      final start = of(EventKind.fastStart, from, to).single;
+      final end = of(EventKind.fastEnd, from, to).single;
+      expect(start.at.day, 11);
+      expect(start.at.hour, inInclusiveRange(19, 20));
+      expect(end.at.day, 12);
+      expect(start.title, "Fast begins · Tisha B'Av");
+    });
+
+    test('Tisha B\'Av moved to Sunday: the fast begins when Shabbat ends', () {
+      // 2025: 9 Av is Shabbat 2 Aug, so the fast is Sunday 3 Aug.
+      final from = DateTime.utc(2025, 8, 1), to = DateTime.utc(2025, 8, 5);
+      final start = of(EventKind.fastStart, from, to).single;
+      final havdalah = times.events(from, to).singleWhere((e) => e.kind == EventKind.holyDayEnd);
+      expect(start.at, havdalah.at);
+    });
+
+    test('a fast on a Friday has no "Fast ends": Shabbat is already in', () {
+      final all = times.events(DateTime.utc(2026, 9, 1), DateTime.utc(2036, 9, 1));
+      final fridayStarts = all
+          .where((e) => e.kind == EventKind.fastStart && e.at.weekday == DateTime.friday)
+          .toList();
+      expect(fridayStarts, isNotEmpty, reason: 'ten years hold a Friday fast');
+      for (final s in fridayStarts) {
+        final ends = all.where(
+          (e) => e.kind == EventKind.fastEnd && e.at.isAfter(s.at) && e.at.difference(s.at).inHours < 20,
+        );
+        expect(ends, isEmpty, reason: 'fast starting ${s.at}');
+      }
+    });
+
+    test('Yom Kippur and ordinary days have none', () {
+      expect(of(EventKind.fastStart, DateTime.utc(2026, 9, 20), DateTime.utc(2026, 9, 24)), isEmpty);
+      expect(of(EventKind.purim, DateTime.utc(2026, 6, 1), DateTime.utc(2026, 6, 30)), isEmpty);
+    });
+
+    test('a year has Gedaliah, 10 Tevet, Esther, 17 Tammuz and Tisha B\'Av', () {
+      final names = times
+          .events(DateTime.utc(2026, 9, 1), DateTime.utc(2027, 9, 1))
+          .where((e) => e.kind == EventKind.fastEnd)
+          .map((e) => e.title.split(' · ').last)
+          .toList();
+      expect(names, ['Fast of Gedaliah', '10 Tevet', 'Fast of Esther', '17 Tammuz', "Tisha B'Av"]);
     });
   });
 }

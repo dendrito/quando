@@ -16,6 +16,33 @@ class AppLocalizationsHe extends AppLocalizations {
   String get chanukahLights => 'הדלקת נרות חנוכה';
 
   @override
+  String get purim => 'פורים';
+
+  @override
+  String get fastBegins => 'תחילת הצום';
+
+  @override
+  String get fastEnds => 'סוף הצום';
+
+  @override
+  String get fastDays => 'ימי צום';
+
+  @override
+  String get fastGedaliah => 'צום גדליה';
+
+  @override
+  String get fastTevet => 'עשרה בטבת';
+
+  @override
+  String get fastEsther => 'תענית אסתר';
+
+  @override
+  String get fastTammuz => 'שבעה עשר בתמוז';
+
+  @override
+  String get tishaBav => 'תשעה באב';
+
+  @override
   String get festivalAlarms => 'חגים';
 
   @override

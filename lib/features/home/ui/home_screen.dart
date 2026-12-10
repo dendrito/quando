@@ -14,6 +14,7 @@ import '../../../core/util/format.dart';
 import '../../../core/util/local_time.dart';
 import '../../alarms/domain/user_alarm.dart';
 import '../../calendar/domain/calendar_rule.dart';
+import '../../events/domain/event.dart';
 import '../../rules/domain/alarm_rule.dart';
 import '../../ready/ready_screen.dart';
 import '../../alarms/ui/missed_ask.dart';
@@ -141,9 +142,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         final text = Theme.of(context).textTheme;
         final hidden = ref.read(rulesProvider.notifier).hidden;
         final shabbat = ref.watch(shabbatInUseProvider);
+        final near = ref.watch(nearFestivalsProvider);
+        // Purim and the fasts are listed only when they are close.
+        bool inSeason(String id) => switch (id) {
+          'preset.purim' => near.contains(EventKind.purim),
+          'preset.fastStart' || 'preset.fastEnd' => near.contains(EventKind.fastStart),
+          _ => true,
+        };
         final rules = [
           for (final r in ref.watch(rulesProvider))
-            if (!hidden.contains(r.id) && (shabbat || r.id == 'preset.sunrise' || r.id == 'preset.sunset')) r,
+            if (!hidden.contains(r.id) &&
+                inSeason(r.id) &&
+                (shabbat || r.id == 'preset.sunrise' || r.id == 'preset.sunset'))
+              r,
         ];
         return SafeArea(
           child: ConstrainedBox(

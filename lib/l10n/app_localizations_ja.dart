@@ -16,6 +16,33 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chanukahLights => 'ハヌカのろうそく';
 
   @override
+  String get purim => 'プリム';
+
+  @override
+  String get fastBegins => '断食の開始';
+
+  @override
+  String get fastEnds => '断食の終了';
+
+  @override
+  String get fastDays => '断食日';
+
+  @override
+  String get fastGedaliah => 'ゲダルヤの断食';
+
+  @override
+  String get fastTevet => 'テベトの10日';
+
+  @override
+  String get fastEsther => 'エステルの断食';
+
+  @override
+  String get fastTammuz => 'タンムズの17日';
+
+  @override
+  String get tishaBav => 'ティシャ・ベアブ';
+
+  @override
   String get festivalAlarms => '祝祭日';
 
   @override
