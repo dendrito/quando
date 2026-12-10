@@ -825,6 +825,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             ),
                           if (jewishHome)
                             HeaderAction(
+                              icon: Icons.local_fire_department_outlined,
+                              label: l10n.shabbatAndFestivals,
+                              onTap: () => context.push('/shabbat'),
+                            ),
+                          HeaderAction(
+                            icon: Icons.flag_outlined,
+                            label: l10n.seqGetSet,
+                            onTap: () => context.push('/timers?tab=2'),
+                          ),
+                          if (jewishHome)
+                            HeaderAction(
                               icon: Icons.wb_twilight,
                               label: zemanimTitle,
                               onTap: () => context.push('/zemanim'),

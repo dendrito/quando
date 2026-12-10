@@ -60,6 +60,16 @@ class HeaderPills extends StatelessWidget {
             ],
           );
         }
+        if (actions.length > 5) {
+          // Too many for one row: four to a row, icon over word.
+          final w = (box.maxWidth - 3 * _between) / 4;
+          return Wrap(
+            key: const Key('headerStacked'),
+            spacing: _between,
+            runSpacing: 6,
+            children: [for (final a in actions) SizedBox(width: w, child: _Stacked(action: a, style: style))],
+          );
+        }
         return Row(
           key: const Key('headerStacked'),
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
