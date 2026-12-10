@@ -1,10 +1,11 @@
 import 'package:alarm/alarm.dart';
+import 'package:quando/app/edition.dart';
 import 'package:quando/l10n/l10n.dart';
 
 /// How loud an alarm rings, and how it fades in at the start and out at the
 /// end, when it stops by itself.
 class Loudness {
-  const Loudness({this.volume, this.fadeInSeconds = 10, this.fadeOutSeconds = 0});
+  const Loudness({this.volume, this.fadeInSeconds = defaultFadeIn, this.fadeOutSeconds = 0});
 
   /// Percent of the phone's alarm volume, 0 to 100. null = leave the phone's
   /// alarm volume as it is.
@@ -15,6 +16,10 @@ class Loudness {
 
   /// Seconds to sink back to silent before it stops by itself. 0 = no fade.
   final int fadeOutSeconds;
+
+  /// Meu Quando? starts at full volume (its voice clips last 3 to 4 s, shorter
+  /// than a fade-in); the other editions fade in over 10 s. Either can be changed.
+  static const defaultFadeIn = mine ? 0 : 10;
 
   static const standard = Loudness();
 
@@ -83,7 +88,7 @@ class Loudness {
     if (j is! Map) return null;
     return Loudness(
       volume: (j['volume'] as num?)?.toInt(),
-      fadeInSeconds: (j['fadeIn'] as num?)?.toInt() ?? 10,
+      fadeInSeconds: (j['fadeIn'] as num?)?.toInt() ?? defaultFadeIn,
       fadeOutSeconds: (j['fadeOut'] as num?)?.toInt() ?? 0,
     );
   }

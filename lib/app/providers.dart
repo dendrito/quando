@@ -1853,7 +1853,7 @@ final payloadForProvider = Provider<RingPayload Function(ScheduledAlarm)>((ref) 
     p = _withSound(p, radio && p.shabbatSafe ? AlarmSound.builtIns[1].path : path);
     // A voice clip says it all: the phone's own voice must not talk over it.
     final voiceClip = !p.isLock && id != null && id.startsWith('mine.') && sounds.containsKey(id);
-    if (voiceClip) p = p.withoutSpeech().withoutFades();
+    if (voiceClip) p = p.withoutSpeech();
     final song = links[id];
     // A recording plays on its own: once (or repeating), no spoken reminder.
     if (!p.isLock && song != null && song.isRecorded) p = p.withRecording(loop: song.repeats);
@@ -1866,7 +1866,7 @@ final payloadForProvider = Provider<RingPayload Function(ScheduledAlarm)>((ref) 
     // Candle lighting and Havdalah: no Snooze.
     if (a.eventId.startsWith('jewish.')) p = p.withoutSnooze();
     if (!a.ruleId.startsWith('gentle.')) {
-      return options.fadesForAll && !voiceClip ? p.withFadesOf(options.loudness) : p;
+      return options.fadesForAll ? p.withFadesOf(options.loudness) : p;
     }
     final calm =
         (AlarmSound.calm.where((c) => c.id == a.style.gentleSound).firstOrNull ?? AlarmSound.calm.first).path;
