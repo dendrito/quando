@@ -169,7 +169,9 @@ class JewishTimes {
     final fast = _fastIndex(today);
     if (fast != null) {
       final night = _nightfall(zmanim);
-      if (night != null) {
+      // A Friday fast (10 Tevet) ends with Shabbat's arrival: no alarm at
+      // nightfall, when Shabbat is already in.
+      if (night != null && day.weekday != DateTime.friday) {
         out.add(_fastEvent('jewish.fast.end.$key', EventKind.fastEnd, fast, night));
       }
       if (fast != JewishCalendar.TISHA_BEAV) {

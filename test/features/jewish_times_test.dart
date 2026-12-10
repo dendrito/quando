@@ -178,6 +178,20 @@ void purimAndFastTests() {
       expect(start.at, havdalah.at);
     });
 
+    test('a fast on a Friday has no "Fast ends": Shabbat is already in', () {
+      final all = times.events(DateTime.utc(2026, 9, 1), DateTime.utc(2036, 9, 1));
+      final fridayStarts = all
+          .where((e) => e.kind == EventKind.fastStart && e.at.weekday == DateTime.friday)
+          .toList();
+      expect(fridayStarts, isNotEmpty, reason: 'ten years hold a Friday fast');
+      for (final s in fridayStarts) {
+        final ends = all.where(
+          (e) => e.kind == EventKind.fastEnd && e.at.isAfter(s.at) && e.at.difference(s.at).inHours < 20,
+        );
+        expect(ends, isEmpty, reason: 'fast starting ${s.at}');
+      }
+    });
+
     test('Yom Kippur and ordinary days have none', () {
       expect(of(EventKind.fastStart, DateTime.utc(2026, 9, 20), DateTime.utc(2026, 9, 24)), isEmpty);
       expect(of(EventKind.purim, DateTime.utc(2026, 6, 1), DateTime.utc(2026, 6, 30)), isEmpty);
