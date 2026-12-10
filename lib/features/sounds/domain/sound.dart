@@ -184,6 +184,12 @@ class AlarmSound {
       builtIn: true,
     ),
     AlarmSound(
+      id: 'mine.jejum',
+      name: 'Jejum de caxerut · Daniel',
+      path: 'assets/mine/jejum_comecou.mp3',
+      builtIn: true,
+    ),
+    AlarmSound(
       id: 'mine.shabua',
       name: 'Shabua tob · Daniel',
       path: 'assets/mine/shabua_tob.mp3',

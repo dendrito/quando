@@ -113,6 +113,8 @@ class Presets {
     atEvent: true,
     // Half an hour to the last bite before dawn.
     before: [Duration(minutes: 30)],
+    // Meu Quando?: Daniel's "jejum de caxerut" when the fast starts.
+    deliveries: mine ? {0: ReminderDelivery(soundId: 'mine.jejum')} : const {},
   );
 
   static AlarmRule get fastEnd =>
