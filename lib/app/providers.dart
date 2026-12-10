@@ -886,8 +886,24 @@ final alarmOptionsProvider = NotifierProvider<AlarmOptionsNotifier, AlarmOptions
 const scheduler = Scheduler();
 
 final jewishTimesProvider = Provider<JewishTimes>(
-  (ref) => JewishTimes(place: ref.watch(placeProvider), havdalah: ref.watch(havdalahProvider)),
+  (ref) => JewishTimes(
+    place: ref.watch(placeProvider),
+    havdalah: ref.watch(havdalahProvider),
+    dawn: ref.watch(zemanimOpinionsProvider.select((o) => o.dawn)),
+  ),
 );
+
+/// Festivals with their own alarms that are close: from yesterday to three
+/// weeks ahead. Their cards show on Shabbat & festivals only then.
+final nearFestivalsProvider = Provider<Set<EventKind>>((ref) {
+  final now = ref.watch(clockProvider)();
+  final times = ref.watch(jewishTimesProvider);
+  ref.watch(localeProvider);
+  return {
+    for (final e in times.events(now.subtract(const Duration(days: 1)), now.add(const Duration(days: 21))))
+      if (e.kind == EventKind.purim || e.kind == EventKind.fastStart || e.kind == EventKind.fastEnd) e.kind,
+  };
+});
 
 /// Events wide enough to plan every rule's alarms for the next 7 days.
 // ---- Calendars ----
@@ -1355,7 +1371,12 @@ final eventsProvider = Provider<List<AnchorEvent>>((ref) {
         // Shabbat too): it follows the Shabbat switch and rings once.
         if (!periodHasShabbat(p, zone) ? !festivals : !shabbats) p,
     ];
-    events.removeWhere((e) => off.any((p) => !e.at.isBefore(p.start) && !e.at.isAfter(p.end)));
+    // Purim and fasts ring on their own, even at the very moment a Shabbat ends.
+    bool ownAlarm(AnchorEvent e) =>
+        e.kind == EventKind.purim || e.kind == EventKind.fastStart || e.kind == EventKind.fastEnd;
+    events.removeWhere(
+      (e) => !ownAlarm(e) && off.any((p) => !e.at.isBefore(p.start) && !e.at.isAfter(p.end)),
+    );
   }
   events
     ..addAll(ref.watch(calendarProvider.select((c) => c.events)))

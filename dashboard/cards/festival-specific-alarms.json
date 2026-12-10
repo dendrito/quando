@@ -1,12 +1,13 @@
 {
   "id": "festival-specific-alarms",
-  "title": "Alarms for each festival, shown when its time comes",
-  "status": "next",
+  "title": "Alarms for Purim and fast days, shown when near",
+  "status": "review",
   "tag": "app",
-  "note": "Needs new festival times in the app.",
+  "note": "PR open. Purim at nightfall on its eve; fast days at dawn and nightfall; Tisha B'Av from sunset. Pesach, Sukkot and Shavuot keep candle lighting and Havdalah.",
   "prs": [],
   "threads": [
-    "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzkTJBeyjdQv2cigr1VAURtTw"
+    "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzkTJBeyjdQv2cigr1VAURtTw",
+    "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzk1NoP5HRReXHxRcVSPiB56T"
   ],
   "details": "Today festivals reuse candle lighting and Havdalah; only Chanukah has its own alarm. Idea: Purim, Pesach, Shavuot, Sukkot and fast days each get an alarm card that appears on Shabbat & festivals when the festival is near."
 }

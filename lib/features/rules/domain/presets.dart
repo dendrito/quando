@@ -103,6 +103,21 @@ class Presets {
         : const {},
   );
 
+  static AlarmRule get purim =>
+      AlarmRule(id: 'preset.purim', name: l10n.purim, appliesTo: {EventKind.purim}, atEvent: true);
+
+  static AlarmRule get fastStart => AlarmRule(
+    id: 'preset.fastStart',
+    name: l10n.fastBegins,
+    appliesTo: {EventKind.fastStart},
+    atEvent: true,
+    // Half an hour to the last bite before dawn.
+    before: [Duration(minutes: 30)],
+  );
+
+  static AlarmRule get fastEnd =>
+      AlarmRule(id: 'preset.fastEnd', name: l10n.fastEnds, appliesTo: {EventKind.fastEnd}, atEvent: true);
+
   static AlarmRule get havdalah => AlarmRule(
     id: 'preset.havdalah',
     name: l10n.havdalah,
@@ -153,6 +168,9 @@ class Presets {
     secondNight,
     havdalah,
     chanukah,
+    purim,
+    fastStart,
+    fastEnd,
     sunrise,
     sunset,
   ];

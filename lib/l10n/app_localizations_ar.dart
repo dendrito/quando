@@ -16,6 +16,33 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chanukahLights => 'إضاءة شموع حانوكا';
 
   @override
+  String get purim => 'بوريم';
+
+  @override
+  String get fastBegins => 'بداية الصوم';
+
+  @override
+  String get fastEnds => 'نهاية الصوم';
+
+  @override
+  String get fastDays => 'أيام الصيام';
+
+  @override
+  String get fastGedaliah => 'صوم جدليا';
+
+  @override
+  String get fastTevet => '10 طيبت';
+
+  @override
+  String get fastEsther => 'صوم أستير';
+
+  @override
+  String get fastTammuz => '17 تموز';
+
+  @override
+  String get tishaBav => 'تيشا بآف';
+
+  @override
   String get festivalAlarms => 'الأعياد';
 
   @override

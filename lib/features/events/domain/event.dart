@@ -14,6 +14,15 @@ enum EventKind {
   /// Lighting the Chanukah menorah (nightfall; before candle lighting on Friday).
   chanukahLights,
 
+  /// Purim begins: nightfall on its eve, when the Megillah is read.
+  purim,
+
+  /// A fast day begins: dawn, or sunset on the eve of Tisha B'Av.
+  fastStart,
+
+  /// A fast day ends: nightfall.
+  fastEnd,
+
   sunrise,
   sunset,
 
