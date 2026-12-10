@@ -1,0 +1,12 @@
+{
+  "id": "festival-specific-alarms",
+  "title": "Alarms for each festival, shown when its time comes",
+  "status": "next",
+  "tag": "app",
+  "note": "Needs new festival times in the app.",
+  "prs": [],
+  "threads": [
+    "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzkTJBeyjdQv2cigr1VAURtTw"
+  ],
+  "details": "Today festivals reuse candle lighting and Havdalah; only Chanukah has its own alarm. Idea: Purim, Pesach, Shavuot, Sukkot and fast days each get an alarm card that appears on Shabbat & festivals when the festival is near."
+}
