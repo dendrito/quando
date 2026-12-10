@@ -1,11 +1,12 @@
 {
   "id": "festival-specific-alarms",
   "title": "Alarms for Purim and fast days, shown when near",
-  "status": "review",
+  "status": "done",
   "tag": "app",
-  "note": "PR open. Purim at nightfall on its eve; fast days at dawn and nightfall; Tisha B'Av from sunset. Pesach, Sukkot and Shavuot keep candle lighting and Havdalah.",
+  "note": "Merged in PR 123. Purim at nightfall on its eve; fast days at dawn and nightfall.",
   "prs": [
-    121
+    121,
+    123
   ],
   "threads": [
     "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzkTJBeyjdQv2cigr1VAURtTw",
