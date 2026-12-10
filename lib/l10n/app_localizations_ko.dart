@@ -16,6 +16,33 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chanukahLights => '하누카 촛불';
 
   @override
+  String get purim => '푸림';
+
+  @override
+  String get fastBegins => '금식 시작';
+
+  @override
+  String get fastEnds => '금식 종료';
+
+  @override
+  String get fastDays => '금식일';
+
+  @override
+  String get fastGedaliah => '그달리야 금식';
+
+  @override
+  String get fastTevet => '테벳 10일';
+
+  @override
+  String get fastEsther => '에스더 금식';
+
+  @override
+  String get fastTammuz => '탐무즈 17일';
+
+  @override
+  String get tishaBav => '티샤 베아브';
+
+  @override
   String get festivalAlarms => '절기';
 
   @override

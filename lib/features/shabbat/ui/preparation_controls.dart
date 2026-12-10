@@ -32,6 +32,18 @@ class PreparationControls extends ConsumerWidget {
     );
     final havdalahRule = rules.where((r) => r.id == 'preset.havdalah' && !hidden.contains(r.id)).firstOrNull;
     final chanukahRule = rules.where((r) => r.id == 'preset.chanukah' && !hidden.contains(r.id)).firstOrNull;
+    // Purim and the fasts show only when they are close.
+    final near = detailed ? ref.watch(nearFestivalsProvider) : const <EventKind>{};
+    final purimRule = near.contains(EventKind.purim)
+        ? rules.where((r) => r.id == 'preset.purim' && !hidden.contains(r.id)).firstOrNull
+        : null;
+    final fastRules = near.contains(EventKind.fastStart) || near.contains(EventKind.fastEnd)
+        ? [
+            for (final r in rules)
+              if ((r.id == 'preset.fastStart' || r.id == 'preset.fastEnd') && !hidden.contains(r.id)) r,
+          ]
+        : <AlarmRule>[];
+    const seasonal = {'preset.purim', 'preset.fastStart', 'preset.fastEnd'};
     final place = ref.watch(placeProvider);
     final lock = ref.watch(lockSettingsProvider);
     return Column(
@@ -94,11 +106,19 @@ class PreparationControls extends ConsumerWidget {
           ),
         const SizedBox(height: 12),
         if (detailed && havdalahRule != null) ...[
-          _RuleCard(heading: l10n.havdalah, rule: havdalahRule),
+          _RuleCard(heading: l10n.havdalah, rules: [havdalahRule]),
           const SizedBox(height: 12),
         ],
         if (detailed && chanukahRule != null) ...[
-          _RuleCard(heading: l10n.chanukahLights, rule: chanukahRule),
+          _RuleCard(heading: l10n.chanukahLights, rules: [chanukahRule]),
+          const SizedBox(height: 12),
+        ],
+        if (purimRule != null) ...[
+          _RuleCard(heading: l10n.purim, rules: [purimRule]),
+          const SizedBox(height: 12),
+        ],
+        if (fastRules.isNotEmpty) ...[
+          _RuleCard(heading: l10n.fastDays, rules: fastRules),
           const SizedBox(height: 12),
         ],
         if (detailed) ...[
@@ -126,7 +146,8 @@ class PreparationControls extends ConsumerWidget {
                 !prep.any((p) => p.id == r.id) &&
                 !hidden.contains(r.id) &&
                 r.id != havdalahRule?.id &&
-                r.id != chanukahRule?.id,
+                r.id != chanukahRule?.id &&
+                !seasonal.contains(r.id),
           ))
             RuleTile(
               title: rule.name,
@@ -182,11 +203,11 @@ class PreparationActions extends ConsumerWidget {
   }
 }
 
-/// One preset alarm on its own card: heading, switch, and its times and sound.
+/// Preset alarms on their own card: heading, then each one's switch, times and sound.
 class _RuleCard extends ConsumerWidget {
-  const _RuleCard({required this.heading, required this.rule});
+  const _RuleCard({required this.heading, required this.rules});
   final String heading;
-  final AlarmRule rule;
+  final List<AlarmRule> rules;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Material(
@@ -198,21 +219,23 @@ class _RuleCard extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(heading, style: Theme.of(context).textTheme.titleLarge),
-          RuleTile(
-            title: rule.name,
-            subtitle: timesLabel(rule.offsets()),
-            on: rule.enabled,
-            onTap: () => context.push('/preset/${rule.id}'),
-            onToggle: (v) => ref.read(rulesProvider.notifier).toggle(rule.id, v),
-          ),
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: TextButton.icon(
-              onPressed: () => context.push('/preset/${rule.id}'),
-              icon: const Icon(Icons.tune),
-              label: Text(l10n.timesAndSound),
+          for (final rule in rules) ...[
+            RuleTile(
+              title: rule.name,
+              subtitle: timesLabel(rule.offsets()),
+              on: rule.enabled,
+              onTap: () => context.push('/preset/${rule.id}'),
+              onToggle: (v) => ref.read(rulesProvider.notifier).toggle(rule.id, v),
             ),
-          ),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton.icon(
+                onPressed: () => context.push('/preset/${rule.id}'),
+                icon: const Icon(Icons.tune),
+                label: Text(l10n.timesAndSound),
+              ),
+            ),
+          ],
         ],
       ),
     ),

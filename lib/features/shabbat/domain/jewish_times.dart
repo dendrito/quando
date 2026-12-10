@@ -2,6 +2,7 @@ import 'package:kosher_dart/kosher_dart.dart';
 
 import '../../events/domain/event.dart';
 import 'place.dart';
+import 'zemanim.dart';
 
 import 'package:quando/l10n/l10n.dart';
 
@@ -29,10 +30,13 @@ enum HavdalahOpinion {
 /// * today and tomorrow      → candle lighting after nightfall (second night)
 /// * today, but not tomorrow → havdalah (end)
 class JewishTimes {
-  JewishTimes({required this.place, this.havdalah = HavdalahOpinion.geonim});
+  JewishTimes({required this.place, this.havdalah = HavdalahOpinion.geonim, this.dawn = DawnOpinion.deg16});
 
   final Place place;
   final HavdalahOpinion havdalah;
+
+  /// When dawn is, for the start of a fast.
+  final DawnOpinion dawn;
 
   /// The configured daily nightfall calculation, using the city's civil date.
   DateTime? nightfallOn(DateTime civilDay) =>
@@ -71,6 +75,7 @@ class JewishTimes {
           );
         }
       }
+      out.addAll(_purimAndFasts(today, tomorrow, day, zmanim, key));
       if (!holyToday && !holyTomorrow) continue;
 
       if (!holyToday && holyTomorrow) {
@@ -117,6 +122,95 @@ class JewishTimes {
 
     return out.where((e) => !e.at.isBefore(from) && !e.at.isAfter(to)).toList()
       ..sort((a, b) => a.at.compareTo(b.at));
+  }
+
+  /// Purim's eve and the fast days. Dates come from the calendar library, which
+  /// already moves a fast that would fall on Shabbat.
+  List<AnchorEvent> _purimAndFasts(
+    JewishCalendar today,
+    JewishCalendar tomorrow,
+    DateTime day,
+    ComplexZmanimCalendar zmanim,
+    String key,
+  ) {
+    final out = <AnchorEvent>[];
+    // Purim: the Megillah is read at nightfall on its eve.
+    if (tomorrow.getYomTovIndex() == JewishCalendar.PURIM) {
+      final night = _nightfall(zmanim);
+      if (night != null) {
+        out.add(
+          AnchorEvent(
+            id: 'jewish.purim.$key',
+            kind: EventKind.purim,
+            title: l10n.purim,
+            alias: l10nEn.purim,
+            at: night,
+            source: 'jewish',
+          ),
+        );
+      }
+    }
+    // Tisha B'Av begins at sunset on its eve (nightfall when that is Shabbat).
+    if (tomorrow.getYomTovIndex() == JewishCalendar.TISHA_BEAV) {
+      final eveIsShabbat = day.weekday == DateTime.saturday;
+      final start = eveIsShabbat ? _nightfall(zmanim) : zmanim.getSeaLevelSunset()?.toUtc();
+      if (start != null) {
+        out.add(
+          _fastEvent(
+            'jewish.fast.start.${_dayKey(day.add(const Duration(days: 1)))}',
+            EventKind.fastStart,
+            JewishCalendar.TISHA_BEAV,
+            start,
+          ),
+        );
+      }
+    }
+    // The other fasts begin at dawn and end at nightfall of the same day.
+    final fast = _fastIndex(today);
+    if (fast != null) {
+      final night = _nightfall(zmanim);
+      // A Friday fast (10 Tevet) ends with Shabbat's arrival: no alarm at
+      // nightfall, when Shabbat is already in.
+      if (night != null && day.weekday != DateTime.friday) {
+        out.add(_fastEvent('jewish.fast.end.$key', EventKind.fastEnd, fast, night));
+      }
+      if (fast != JewishCalendar.TISHA_BEAV) {
+        final dawnAt = (dawn == DawnOpinion.min72 ? zmanim.getAlos72() : zmanim.getAlos16Point1Degrees())
+            ?.toUtc();
+        if (dawnAt != null) {
+          out.add(_fastEvent('jewish.fast.start.$key', EventKind.fastStart, fast, dawnAt));
+        }
+      }
+    }
+    return out;
+  }
+
+  static String _dayKey(DateTime d) => '${d.year}-${d.month}-${d.day}';
+
+  static int? _fastIndex(JewishCalendar day) {
+    final i = day.getYomTovIndex();
+    return const {
+          JewishCalendar.FAST_OF_GEDALYAH,
+          JewishCalendar.TENTH_OF_TEVES,
+          JewishCalendar.FAST_OF_ESTHER,
+          JewishCalendar.SEVENTEEN_OF_TAMMUZ,
+          JewishCalendar.TISHA_BEAV,
+        }.contains(i)
+        ? i
+        : null;
+  }
+
+  AnchorEvent _fastEvent(String id, EventKind kind, int fast, DateTime at) {
+    String title(AppLocalizations t) =>
+        '${kind == EventKind.fastStart ? t.fastBegins : t.fastEnds} · ${fastName(fast, t)}';
+    return AnchorEvent(
+      id: id,
+      kind: kind,
+      title: title(l10n),
+      alias: title(l10nEn),
+      at: at,
+      source: 'jewish',
+    );
   }
 
   /// Shabbat and festival mode windows: first candle lighting to havdalah.
@@ -201,4 +295,13 @@ String? _festivalName(int index, AppLocalizations t) => switch (index) {
   JewishCalendar.SHEMINI_ATZERES => t.sheminiAtzeret,
   JewishCalendar.SIMCHAS_TORAH => t.simchatTorah,
   _ => null,
+};
+
+/// The name of a fast day, in the language in use.
+String fastName(int index, AppLocalizations t) => switch (index) {
+  JewishCalendar.FAST_OF_GEDALYAH => t.fastGedaliah,
+  JewishCalendar.TENTH_OF_TEVES => t.fastTevet,
+  JewishCalendar.FAST_OF_ESTHER => t.fastEsther,
+  JewishCalendar.SEVENTEEN_OF_TAMMUZ => t.fastTammuz,
+  _ => t.tishaBav,
 };

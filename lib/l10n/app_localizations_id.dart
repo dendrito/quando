@@ -16,6 +16,33 @@ class AppLocalizationsId extends AppLocalizations {
   String get chanukahLights => 'Lilin Hanukkah';
 
   @override
+  String get purim => 'Purim';
+
+  @override
+  String get fastBegins => 'Puasa dimulai';
+
+  @override
+  String get fastEnds => 'Puasa berakhir';
+
+  @override
+  String get fastDays => 'Hari puasa';
+
+  @override
+  String get fastGedaliah => 'Puasa Gedalya';
+
+  @override
+  String get fastTevet => '10 Tevet';
+
+  @override
+  String get fastEsther => 'Puasa Ester';
+
+  @override
+  String get fastTammuz => '17 Tamuz';
+
+  @override
+  String get tishaBav => 'Tisha B\'Av';
+
+  @override
   String get festivalAlarms => 'Hari raya';
 
   @override

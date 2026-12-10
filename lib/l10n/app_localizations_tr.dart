@@ -16,6 +16,33 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chanukahLights => 'Hanuka mumları';
 
   @override
+  String get purim => 'Purim';
+
+  @override
+  String get fastBegins => 'Oruç başlıyor';
+
+  @override
+  String get fastEnds => 'Oruç bitiyor';
+
+  @override
+  String get fastDays => 'Oruç günleri';
+
+  @override
+  String get fastGedaliah => 'Gedalya Orucu';
+
+  @override
+  String get fastTevet => '10 Tevet';
+
+  @override
+  String get fastEsther => 'Ester Orucu';
+
+  @override
+  String get fastTammuz => '17 Tamuz';
+
+  @override
+  String get tishaBav => 'Tişa BeAv';
+
+  @override
   String get festivalAlarms => 'Bayramlar';
 
   @override

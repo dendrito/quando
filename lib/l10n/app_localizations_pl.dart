@@ -16,6 +16,33 @@ class AppLocalizationsPl extends AppLocalizations {
   String get chanukahLights => 'Świece chanukowe';
 
   @override
+  String get purim => 'Purim';
+
+  @override
+  String get fastBegins => 'Początek postu';
+
+  @override
+  String get fastEnds => 'Koniec postu';
+
+  @override
+  String get fastDays => 'Dni postu';
+
+  @override
+  String get fastGedaliah => 'Post Gedalii';
+
+  @override
+  String get fastTevet => '10 Tewet';
+
+  @override
+  String get fastEsther => 'Post Estery';
+
+  @override
+  String get fastTammuz => '17 Tamuz';
+
+  @override
+  String get tishaBav => 'Tisza be-Aw';
+
+  @override
   String get festivalAlarms => 'Święta';
 
   @override
