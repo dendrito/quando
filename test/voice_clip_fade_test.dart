@@ -8,4 +8,10 @@ void main() {
     final chosen = Loudness.standard.copyWith(fadeInSeconds: 8).toVolumeSettings(30);
     expect(chosen.fadeSteps, isNotEmpty);
   });
+
+  test('a loudness with no volume set plays at the phone volume', () {
+    final v = const Loudness(volume: null).toVolumeSettings(30);
+    expect(v.volume, isNull);
+    expect(const Loudness(volume: 100).toVolumeSettings(30).volume, 1.0);
+  });
 }
