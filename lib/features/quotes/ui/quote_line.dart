@@ -32,6 +32,55 @@ class _QuoteLineState extends ConsumerState<QuoteLine> {
   int _skip = 0;
   String _slotKey = '';
 
+  /// Shows the whole quote and who said it; the arrow shows another.
+  void _open(Quote first) {
+    var shown = first;
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) {
+          final text = Theme.of(ctx).textTheme;
+          return SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(shown.text, style: text.titleLarge?.copyWith(fontStyle: FontStyle.italic)),
+                  const SizedBox(height: 8),
+                  Text('— ${shown.by}', style: text.bodyMedium),
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: IconButton(
+                      icon: const Icon(Icons.arrow_forward),
+                      onPressed: () {
+                        setState(() => _skip++);
+                        final local = inZone(widget.now, ref.read(homeZoneProvider));
+                        final n = pickQuote(
+                          quotes: ref.read(quotesProvider),
+                          sources: ref.read(quoteSourcesProvider),
+                          occasions: ref.read(quoteOccasionsProvider),
+                          places: ref.read(quotePlacesProvider),
+                          local: local,
+                          idle: widget.idle,
+                          skip: _skip,
+                        );
+                        if (n != null) setSheet(() => shown = n);
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
@@ -95,7 +144,7 @@ class _QuoteLineState extends ConsumerState<QuoteLine> {
     // One line is shorter than a finger: keep the tap target 48 high.
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () => setState(() => _skip++),
+      onTap: () => _open(q),
       child: widget.oneLine
           ? ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 48),
