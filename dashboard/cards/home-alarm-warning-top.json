@@ -1,0 +1,11 @@
+{
+  "id": "home-alarm-warning-top",
+  "title": "Alarm warning at the top of the home screen",
+  "status": "review",
+  "tag": "app",
+  "note": "The coral warning moves to the very top of home, all variants. Tap opens the fix screen.",
+  "prs": [],
+  "threads": [
+    "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzk7Vz7RmkPJ9Y1F32uS229xm"
+  ]
+}

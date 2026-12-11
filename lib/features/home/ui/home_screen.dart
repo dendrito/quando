@@ -793,6 +793,27 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // ---- Something stops alarms from ringing: first thing seen ----
+                  if ((ref.watch(readinessProvider).value?.values.where((ok) => !ok).length ?? 0) > 0) ...[
+                    Padding(
+                      padding: const EdgeInsets.only(right: 12, bottom: 12),
+                      child: Material(
+                        color: DuskColors.coral,
+                        borderRadius: BorderRadius.circular(20),
+                        child: ListTile(
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                          leading: Icon(Icons.warning_amber_rounded, color: DuskColors.ground),
+                          title: Text(
+                            l10n.alarmsMayNotRing,
+                            style: TextStyle(color: DuskColors.ground, fontWeight: FontWeight.w700),
+                          ),
+                          subtitle: Text(l10n.tapToFixIt, style: TextStyle(color: DuskColors.ground)),
+                          trailing: Icon(Icons.chevron_right, color: DuskColors.ground),
+                          onTap: () => context.push('/ready'),
+                        ),
+                      ),
+                    ),
+                  ],
                   Row(
                     children: [
                       const QMark(size: 30),
@@ -1023,25 +1044,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 children: [
                   // ---- An alarm that may not have rung ----
                   const MissedAsk(),
-                  // ---- Something stops alarms from ringing ----
-                  if ((ref.watch(readinessProvider).value?.values.where((ok) => !ok).length ?? 0) > 0) ...[
-                    Material(
-                      color: DuskColors.coral,
-                      borderRadius: BorderRadius.circular(20),
-                      child: ListTile(
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                        leading: Icon(Icons.warning_amber_rounded, color: DuskColors.ground),
-                        title: Text(
-                          l10n.alarmsMayNotRing,
-                          style: TextStyle(color: DuskColors.ground, fontWeight: FontWeight.w700),
-                        ),
-                        subtitle: Text(l10n.tapToFixIt, style: TextStyle(color: DuskColors.ground)),
-                        trailing: Icon(Icons.chevron_right, color: DuskColors.ground),
-                        onTap: () => context.push('/ready'),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                  ],
                   if (jewishHome) const SizedBox(height: 4),
                   if (jewishHome) LearningCard(now: now),
                   if (jewishHome) ...[
