@@ -233,6 +233,10 @@ class RingPayload {
     loudness: loudness.copyWith(fadeInSeconds: fades.fadeInSeconds, fadeOutSeconds: fades.fadeOutSeconds),
   );
 
+  /// A voice clip left on "phone volume" rings at full alarm volume instead.
+  RingPayload withClipVolume() =>
+      loudness.volume == null ? _copy(loudness: loudness.copyWith(volume: 100)) : this;
+
   /// Applies [level]. Inside Shabbat or a festival nothing may keep ringing
   /// until touched, so critical is loud there.
   RingPayload withPriority(AlarmPriority level) {

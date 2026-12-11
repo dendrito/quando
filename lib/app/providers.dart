@@ -1853,7 +1853,7 @@ final payloadForProvider = Provider<RingPayload Function(ScheduledAlarm)>((ref) 
     p = _withSound(p, radio && p.shabbatSafe ? AlarmSound.builtIns[1].path : path);
     // A voice clip says it all: the phone's own voice must not talk over it.
     final voiceClip = !p.isLock && id != null && id.startsWith('mine.') && sounds.containsKey(id);
-    if (voiceClip) p = p.withoutSpeech();
+    if (voiceClip) p = p.withoutSpeech().withClipVolume();
     final song = links[id];
     // A recording plays on its own: once (or repeating), no spoken reminder.
     if (!p.isLock && song != null && song.isRecorded) p = p.withRecording(loop: song.repeats);
