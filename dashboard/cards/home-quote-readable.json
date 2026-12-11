@@ -1,0 +1,12 @@
+{
+  "id": "home-quote-readable",
+  "title": "Read the full home quote",
+  "status": "review",
+  "tag": "app",
+  "note": "PR open.",
+  "prs": [],
+  "threads": [
+    "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzk1afBZLvaXtqKoTErL2mCd9"
+  ],
+  "details": "Tap the quote on the home screen to read it in full with its author. An arrow shows another."
+}
