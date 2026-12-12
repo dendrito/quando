@@ -901,7 +901,11 @@ final nearFestivalsProvider = Provider<Set<EventKind>>((ref) {
   ref.watch(localeProvider);
   return {
     for (final e in times.events(now.subtract(const Duration(days: 1)), now.add(const Duration(days: 21))))
-      if (e.kind == EventKind.purim || e.kind == EventKind.fastStart || e.kind == EventKind.fastEnd) e.kind,
+      if (e.kind == EventKind.purim ||
+          e.kind == EventKind.chanukahLights ||
+          e.kind == EventKind.fastStart ||
+          e.kind == EventKind.fastEnd)
+        e.kind,
   };
 });
 

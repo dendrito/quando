@@ -206,4 +206,20 @@ void purimAndFastTests() {
       expect(names, ['Fast of Gedaliah', '10 Tevet', 'Fast of Esther', '17 Tammuz', "Tisha B'Av"]);
     });
   });
+
+  group('Shushan Purim', () {
+    int purimCount(Place place) {
+      final events = JewishTimes(place: place).events(DateTime.utc(2027, 3, 20), DateTime.utc(2027, 3, 26));
+      return events.where((e) => e.kind == EventKind.purim).length;
+    }
+
+    test('Jerusalem has the Purim alarm and one more the next night', () {
+      expect(purimCount(Places.jerusalem), 2);
+    });
+
+    test('a city outside Israel has only Purim', () {
+      const london = Place(name: 'London', latitude: 51.5074, longitude: -0.1278, timeZone: 'Europe/London');
+      expect(purimCount(london), 1);
+    });
+  });
 }

@@ -150,6 +150,23 @@ class JewishTimes {
         );
       }
     }
+    // Shushan Purim (15 Adar) is Purim in Jerusalem: same alarm one night later,
+    // only for a place in Israel.
+    if (place.inIsrael && tomorrow.getYomTovIndex() == JewishCalendar.SHUSHAN_PURIM) {
+      final night = _nightfall(zmanim);
+      if (night != null) {
+        out.add(
+          AnchorEvent(
+            id: 'jewish.purim.$key',
+            kind: EventKind.purim,
+            title: '${l10n.purim} · שושן פורים',
+            alias: '${l10nEn.purim} · Shushan',
+            at: night,
+            source: 'jewish',
+          ),
+        );
+      }
+    }
     // Tisha B'Av begins at sunset on its eve (nightfall when that is Shabbat).
     if (tomorrow.getYomTovIndex() == JewishCalendar.TISHA_BEAV) {
       final eveIsShabbat = day.weekday == DateTime.saturday;
