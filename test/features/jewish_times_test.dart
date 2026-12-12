@@ -208,18 +208,18 @@ void purimAndFastTests() {
   });
 
   group('Shushan Purim', () {
-    List<AnchorEvent> purim(Place place) => JewishTimes(place: place)
-        .events(DateTime.utc(2027, 3, 20), DateTime.utc(2027, 3, 26))
-        .where((e) => e.kind == EventKind.purim)
-        .toList();
+    int purimCount(Place place) {
+      final events = JewishTimes(place: place).events(DateTime.utc(2027, 3, 20), DateTime.utc(2027, 3, 26));
+      return events.where((e) => e.kind == EventKind.purim).length;
+    }
 
     test('Jerusalem has the Purim alarm and one more the next night', () {
-      expect(purim(Places.jerusalem), hasLength(2));
+      expect(purimCount(Places.jerusalem), 2);
     });
 
     test('a city outside Israel has only Purim', () {
       const london = Place(name: 'London', latitude: 51.5074, longitude: -0.1278, timeZone: 'Europe/London');
-      expect(purim(london), hasLength(1));
+      expect(purimCount(london), 1);
     });
   });
 }
