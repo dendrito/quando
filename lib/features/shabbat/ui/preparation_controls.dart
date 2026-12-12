@@ -31,9 +31,11 @@ class PreparationControls extends ConsumerWidget {
           !hidden.contains(r.id),
     );
     final havdalahRule = rules.where((r) => r.id == 'preset.havdalah' && !hidden.contains(r.id)).firstOrNull;
-    final chanukahRule = rules.where((r) => r.id == 'preset.chanukah' && !hidden.contains(r.id)).firstOrNull;
-    // Purim and the fasts show only when they are close.
+    // Chanukah, Purim and the fasts show only when they are close.
     final near = detailed ? ref.watch(nearFestivalsProvider) : const <EventKind>{};
+    final chanukahRule = near.contains(EventKind.chanukahLights)
+        ? rules.where((r) => r.id == 'preset.chanukah' && !hidden.contains(r.id)).firstOrNull
+        : null;
     final purimRule = near.contains(EventKind.purim)
         ? rules.where((r) => r.id == 'preset.purim' && !hidden.contains(r.id)).firstOrNull
         : null;
@@ -43,7 +45,7 @@ class PreparationControls extends ConsumerWidget {
               if ((r.id == 'preset.fastStart' || r.id == 'preset.fastEnd') && !hidden.contains(r.id)) r,
           ]
         : <AlarmRule>[];
-    const seasonal = {'preset.purim', 'preset.fastStart', 'preset.fastEnd'};
+    const seasonal = {'preset.chanukah', 'preset.purim', 'preset.fastStart', 'preset.fastEnd'};
     final place = ref.watch(placeProvider);
     final lock = ref.watch(lockSettingsProvider);
     return Column(
