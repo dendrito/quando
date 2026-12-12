@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Build and install the apps, printing one line per step instead of the full
 # build log, with a live progress line on a terminal. On failure it prints only the error lines and the log's path.
-#   tool/ship.sh quando|kodesh|mine|all mac|ipad|ipad-on-mac|android|windows|all [--no-install]
+#   tool/ship.sh quando|kodesh|mine|all mac|ipad|ipad-on-mac|android|testflight|windows|all [--no-install]
+# testflight archives the iPhone/iPad app and uploads it to App Store Connect with
+# the account signed in to Xcode (needs the paid Apple Developer Program and an app
+# record for the bundle ID). --no-install archives without uploading.
 # One-line Meu Quando? Android build (flavor mine, voices bundled): tool/ship.sh mine android --no-install
 # ipad-on-mac builds the iPad app for this Mac (Designed for iPad); it is never installed.
 # 'all' means mac, ipad and android. Windows builds only on a Windows machine.
@@ -10,10 +13,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
 
-usage() { echo 'usage: tool/ship.sh quando|kodesh|mine|all mac|ipad|ipad-on-mac|android|windows|all [--no-install]' >&2; exit 2; }
+usage() { echo 'usage: tool/ship.sh quando|kodesh|mine|all mac|ipad|ipad-on-mac|android|testflight|windows|all [--no-install]' >&2; exit 2; }
 [[ $# -ge 2 && $# -le 3 ]] || usage
 case "$1" in quando|kodesh|mine) editions=$1 ;; all) editions='quando kodesh mine' ;; *) usage ;; esac
-case "$2" in mac|ipad|ipad-on-mac|android|windows) targets=$2 ;; all) targets='mac ipad android' ;; *) usage ;; esac
+case "$2" in mac|ipad|ipad-on-mac|android|testflight|windows) targets=$2 ;; all) targets='mac ipad android' ;; *) usage ;; esac
 install=true
 if [[ $# -eq 3 ]]; then [[ $3 == --no-install ]] || usage; install=false; fi
 
@@ -29,10 +32,10 @@ mkdir -p "$logs"
 stepfile=$logs/.step
 echo 0 > "$stepfile"
 total=1
-[[ $targets == *ipad* ]] && total=$((total + 1))
+[[ $targets == *ipad* || $targets == testflight ]] && total=$((total + 1))
 for t in $targets; do
   for e in $editions; do
-    if [[ $t == ipad || $t == ipad-on-mac ]]; then total=$((total + 2)); else total=$((total + 1)); fi
+    if [[ $t == ipad || $t == ipad-on-mac || $t == testflight ]]; then total=$((total + 2)); else total=$((total + 1)); fi
     if $install && [[ $t != ipad-on-mac ]]; then total=$((total + 1)); fi
   done
 done
@@ -129,6 +132,41 @@ ship_ipadonmac() (
     cp -R "$app" "build/ship/ipad-on-mac/$0.app"' "$e" "$team" "$stamp"
 )
 
+# The paid team in Xcode's accounts (a free "Personal Team" cannot upload).
+paid_team() {
+  defaults export com.apple.dt.Xcode - | python3 -c 'import plistlib,sys
+d=plistlib.loads(sys.stdin.buffer.read())
+ids=[t["teamID"] for ts in d.get("IDEProvisioningTeamByIdentifier",{}).values() for t in ts if not t.get("isFreeProvisioningTeam")]
+print(ids[0] if ids else "")'
+}
+
+# Subshell so the trap puts the edition's iOS project edits back.
+ship_testflight() (
+  e=$1
+  number=${QUANDO_BUILD_NUMBER:-$(( $(git rev-list --count HEAD) + 3000 ))}
+  archive=$logs/testflight/$e.xcarchive
+  saved=$(mktemp -d)
+  cp ios/Runner.xcodeproj/project.pbxproj ios/Runner/Info.plist pubspec.yaml "$saved/"
+  trap 'cp "$saved/project.pbxproj" ios/Runner.xcodeproj/; cp "$saved/Info.plist" ios/Runner/; cp "$saved/pubspec.yaml" .' EXIT
+  run "$e testflight select edition" "$e-testflight-edition" tool/ios_edition.sh "$e"
+  run "$e testflight archive" "$e-testflight-archive" bash -c '
+    flutter build ios --release --config-only --no-pub --no-tree-shake-icons --build-number="$3" --dart-define="QUANDO_EDITION=$0" --dart-define="QUANDO_BUILD=$2" &&
+    rm -rf "$4" &&
+    xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release \
+      -destination "generic/platform=iOS" -archivePath "$4" \
+      -allowProvisioningUpdates DEVELOPMENT_TEAM="$1" archive' "$e" "$team" "$stamp" "$number" "$archive"
+  if $install; then
+    options=$logs/testflight/export.plist
+    printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<plist version="1.0"><dict>' \
+      '<key>method</key><string>app-store-connect</string>' '<key>destination</key><string>upload</string>' \
+      "<key>teamID</key><string>$team</string>" '<key>manageAppVersionAndBuildNumber</key><false/>' \
+      '</dict></plist>' > "$options"
+    run "$e testflight upload" "$e-testflight-upload" xcodebuild -exportArchive -archivePath "$archive" \
+      -exportOptionsPlist "$options" -exportPath "$logs/testflight/$e-export" -allowProvisioningUpdates
+  fi
+  echo "TestFlight build number $number; Settings must end with: $stamp"
+)
+
 # Windows cannot be built from a Mac, and this project has no windows/ runner yet.
 ship_windows() { echo 'FAIL  windows build is not set up' >&2; exit 1; }
 
@@ -164,9 +202,19 @@ if $install && [[ " $targets " == *' ipad '* ]] && xcrun devicectl list devices 
   exit 1
 fi
 
+if [[ $targets == testflight ]]; then
+  paid=${QUANDO_TEAM:-$(paid_team)}
+  if [[ -n $paid ]]; then
+    team=$paid
+  elif $install; then
+    echo 'FAIL  no paid Apple Developer team in Xcode: enroll, then add the account in Xcode > Settings > Accounts' >&2
+    exit 1
+  fi
+fi
+
 echo "source $(git rev-parse --short HEAD) on $(git branch --show-current)"
 run 'flutter pub get' pub-get flutter pub get
-if [[ $targets == *ipad* ]]; then run 'spotify framework' spotify fetch_spotify; fi
+if [[ $targets == *ipad* || $targets == testflight ]]; then run 'spotify framework' spotify fetch_spotify; fi
 for e in $editions; do
   for t in $targets; do
     fn=${t//-/}; "ship_$fn" "$e"
