@@ -1,13 +1,14 @@
 {
   "id": "apple-developer-account-and-testflight",
   "title": "Apple Developer account and TestFlight",
-  "status": "next",
+  "status": "doing",
   "tag": "launch",
-  "note": "Enrollment was blocked by an unknown error. Support message drafted.",
+  "note": "Upload script on a branch. Waiting on enrollment.",
   "plan": "business",
   "threads": [
-    "ipad"
+    "ipad",
+    "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzkCkCfGFiYoH86AGQ5agQj5R"
   ],
-  "details": "Enrollment was blocked by an unknown error and a support message is drafted. Until it works, iPad builds are free-account test builds that expire after about 7 days.",
+  "details": "Apple support replied with steps to retry enrollment. After enrolling, tool/ship.sh <edition> testflight uploads a build. Until then, iPad builds are free-account test builds that expire after about 7 days.",
   "order": 8
 }
