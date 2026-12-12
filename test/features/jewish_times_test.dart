@@ -208,9 +208,10 @@ void purimAndFastTests() {
   });
 
   group('Shushan Purim', () {
-    List<AnchorEvent> purim(Place place) => JewishTimes(
-      place: place,
-    ).events(DateTime.utc(2027, 3, 20), DateTime.utc(2027, 3, 26)).where((e) => e.kind == EventKind.purim).toList();
+    List<AnchorEvent> purim(Place place) => JewishTimes(place: place)
+        .events(DateTime.utc(2027, 3, 20), DateTime.utc(2027, 3, 26))
+        .where((e) => e.kind == EventKind.purim)
+        .toList();
 
     test('Jerusalem has the Purim alarm and one more the next night', () {
       expect(purim(Places.jerusalem), hasLength(2));
