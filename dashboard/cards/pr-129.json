@@ -1,0 +1,15 @@
+{
+  "id": "pr-129",
+  "title": "Android: build without the Gradle daemon",
+  "status": "review",
+  "tag": "pr",
+  "prs": [
+    129
+  ],
+  "note": "Added automatically from the pull request.",
+  "auto": true,
+  "order": 966,
+  "threadIds": [
+    "cmsg_01S2XqLxGrBPg2Wxfyp1KBzk3mkGm2V2KQ5TH6odPQWkhQ"
+  ]
+}
