@@ -1,0 +1,12 @@
+{
+  "id": "audit-meu-quando-dec",
+  "title": "Audit Meu Quando? again (December)",
+  "status": "review",
+  "tag": "app",
+  "note": "Report in project files. One fix PR: Chanukah card only near Chanukah.",
+  "prs": [],
+  "threads": [
+    "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzkQxxFZEECq3K3SigZb2K1kA"
+  ],
+  "details": "Second audit of Meu Quando? after the voice, festival, zemanim and alarm log work. Fixes the Chanukah card showing all year. Open items for a decision: Friday of Chanukah rings two countdowns, Shushan Purim."
+}

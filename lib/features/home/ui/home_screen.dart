@@ -143,8 +143,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         final hidden = ref.read(rulesProvider.notifier).hidden;
         final shabbat = ref.watch(shabbatInUseProvider);
         final near = ref.watch(nearFestivalsProvider);
-        // Purim and the fasts are listed only when they are close.
+        // Chanukah, Purim and the fasts are listed only when they are close.
         bool inSeason(String id) => switch (id) {
+          'preset.chanukah' => near.contains(EventKind.chanukahLights),
           'preset.purim' => near.contains(EventKind.purim),
           'preset.fastStart' || 'preset.fastEnd' => near.contains(EventKind.fastStart),
           _ => true,
