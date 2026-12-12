@@ -1,7 +1,7 @@
 {
   "id": "pr-129",
   "title": "Android: build without the Gradle daemon",
-  "status": "review",
+  "status": "done",
   "tag": "pr",
   "prs": [
     129
