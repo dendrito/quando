@@ -1,0 +1,12 @@
+{
+  "id": "audit-meu-quando-deep",
+  "title": "Deep audit of Meu Quando? (UX, alarms, iPad)",
+  "status": "decide",
+  "tag": "app",
+  "note": "Report in project files. Waiting on picks before any fix PR.",
+  "prs": [],
+  "threads": [
+    "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzkYGCsYo5hBsMQmknyEknU7V"
+  ],
+  "details": "Second, deeper pass on Meu Quando?: home layout, iPad width, Simple mode, reminder defaults, voice clip fade, test button, spelling, and the iPad build script."
+}
