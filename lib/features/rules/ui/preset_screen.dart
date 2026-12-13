@@ -9,6 +9,7 @@ import '../../sounds/ui/sound_picker.dart';
 import 'delivery_tile.dart';
 import '../../alarms/ui/ring_length_picker.dart';
 import '../../ringing/ui/alarm_extras.dart';
+import '../../../app/widgets/readable_width.dart';
 
 import 'package:quando/l10n/l10n.dart';
 
@@ -30,7 +31,7 @@ class PresetScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.editPreset)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(24, 8, 24, 40),
+        padding: readablePadding(context, const EdgeInsets.fromLTRB(24, 8, 24, 40)),
         children: [
           Text(rule.name, style: text.headlineMedium),
           const SizedBox(height: 8),

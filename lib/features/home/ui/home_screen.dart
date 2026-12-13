@@ -49,6 +49,7 @@ import '../../quotes/ui/quote_line.dart';
 import 'package:quando/l10n/l10n.dart';
 
 import '../../assistant/ui/ask_sheet.dart';
+import '../../../app/widgets/readable_width.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -759,6 +760,27 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
           };
 
+    final weekFold = Fold(
+      night: true,
+      title: l10n.thisWeekHeading,
+      count: ref.watch(fullPlanProvider).length,
+      children: [
+        if (ref.watch(fullPlanProvider).isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Text(l10n.noAlarmsThisWeek, style: text.bodySmall),
+          ),
+        WeekList(
+          days: weekPlan(ref.watch(fullPlanProvider), home),
+          today: inZone(now, home),
+          zone: home,
+          skipped: ref.watch(skippedProvider),
+          onTap: _alarmActions,
+          onSeries: (s) => _actions(s.alarms),
+        ),
+      ],
+    );
+
     return Theme(
       data: nightTheme(),
       child: Scaffold(
@@ -828,7 +850,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           icon: const Icon(Icons.dashboard_customize_outlined),
                           onPressed: () => setState(() => _arranging = !_arranging),
                         ),
-                      // Simple: Timers and Settings. Everything: the pills below.
+                      // Simple: Timers and Settings (and Zemanim where Shabbat is always on).
+                      // Everything: the pills below.
+                      if (simple && jewishHome)
+                        IconButton(
+                          key: const ValueKey('simple-zemanim'),
+                          tooltip: zemanimTitle,
+                          icon: const Icon(Icons.wb_twilight),
+                          onPressed: () => context.push('/zemanim'),
+                        ),
                       if (simple)
                         IconButton(
                           key: const ValueKey('simple-timers'),
@@ -1039,7 +1069,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
 
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 120),
+              // iPad and Mac lists stop at a readable width; the card grid uses it all.
+              padding: cardsMode
+                  ? const EdgeInsets.fromLTRB(20, 20, 20, 120)
+                  : readablePadding(context, const EdgeInsets.fromLTRB(20, 20, 20, 120)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -1126,32 +1159,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       const SizedBox(height: 12),
 
                       // ---- Folded away, nothing removed ----
-                      Fold(
-                        night: true,
-                        title: l10n.thisWeekHeading,
-                        count: ref.watch(fullPlanProvider).length,
-                        children: [
-                          if (ref.watch(fullPlanProvider).isEmpty)
-                            Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 12),
-                              child: Text(l10n.noAlarmsThisWeek, style: text.bodySmall),
-                            ),
-                          WeekList(
-                            days: weekPlan(ref.watch(fullPlanProvider), home),
-                            today: inZone(now, home),
-                            zone: home,
-                            skipped: ref.watch(skippedProvider),
-                            onTap: _alarmActions,
-                            onSeries: (s) => _actions(s.alarms),
-                          ),
-                        ],
-                      ),
+                      weekFold,
                       Fold(
                         night: true,
                         title: l10n.worldClocksHeading,
                         children: const [WorldClocks(heading: false)],
                       ),
                     ],
+                    // Meu Quando? and Matai?: skipping one Shabbat alarm happens here, so Simple keeps it.
+                    if (simple && jewishHome) ...[const SizedBox(height: 18), weekFold],
                   ],
                 ],
               ),

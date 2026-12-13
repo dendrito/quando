@@ -237,6 +237,9 @@ class RingPayload {
   RingPayload withClipVolume() =>
       loudness.volume == null ? _copy(loudness: loudness.copyWith(volume: 100)) : this;
 
+  /// No fade in or out: a 3 to 4 s voice clip would be over before a fade-in ends.
+  RingPayload withoutFades() => _copy(loudness: loudness.copyWith(fadeInSeconds: 0, fadeOutSeconds: 0));
+
   /// Applies [level]. Inside Shabbat or a festival nothing may keep ringing
   /// until touched, so critical is loud there.
   RingPayload withPriority(AlarmPriority level) {

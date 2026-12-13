@@ -6,6 +6,7 @@ import '../../../app/theme.dart';
 import '../../../core/util/local_time.dart';
 import '../domain/jewish_times.dart';
 import '../domain/zemanim.dart';
+import '../../../app/widgets/readable_width.dart';
 import 'zemanim_text.dart';
 
 import 'package:quando/l10n/l10n.dart';
@@ -54,7 +55,7 @@ class _ZemanimScreenState extends ConsumerState<ZemanimScreen> {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 40),
+        padding: readablePadding(context, const EdgeInsets.fromLTRB(20, 4, 20, 40)),
         children: [
           Row(
             children: [

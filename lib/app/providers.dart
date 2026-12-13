@@ -765,6 +765,15 @@ class RulesNotifier extends Notifier<List<AlarmRule>> {
   List<AlarmRule> build() {
     ref.watch(localeProvider);
     final saved = _decode(_prefs.getString('rules.enabled'));
+    // Meu Quando?: "every hour" became off by default; turn it off once on
+    // phones that saved it on before that.
+    if (mine && _prefs.getBool('rules.mineHourlyOff') != true) {
+      _prefs.setBool('rules.mineHourlyOff', true);
+      if (saved['preset.hourly'] == true) {
+        saved['preset.hourly'] = false;
+        _prefs.setString('rules.enabled', jsonEncode(saved));
+      }
+    }
     final custom = _custom();
     return [
       for (final r in Presets.all.map((p) => p.withCustomFrom(custom)))
@@ -1870,7 +1879,9 @@ final payloadForProvider = Provider<RingPayload Function(ScheduledAlarm)>((ref) 
     // Candle lighting and Havdalah: no Snooze.
     if (a.eventId.startsWith('jewish.')) p = p.withoutSnooze();
     if (!a.ruleId.startsWith('gentle.')) {
-      return options.fadesForAll ? p.withFadesOf(options.loudness) : p;
+      final out = options.fadesForAll ? p.withFadesOf(options.loudness) : p;
+      // A voice clip starts at full volume, even when an older install saved a fade.
+      return voiceClip ? out.withoutFades() : out;
     }
     final calm =
         (AlarmSound.calm.where((c) => c.id == a.style.gentleSound).firstOrNull ?? AlarmSound.calm.first).path;
