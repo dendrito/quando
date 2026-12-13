@@ -1,7 +1,7 @@
 {
   "id": "audit-meu-quando-deep",
   "title": "Deep audit of Meu Quando? (UX, alarms, iPad)",
-  "status": "review",
+  "status": "done",
   "tag": "app",
   "note": "Report in project files. Fix PR: voice clip fade, iPad width, Simple mode entries, hourly reminder default, build script.",
   "prs": [
