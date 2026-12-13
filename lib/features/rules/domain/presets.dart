@@ -39,6 +39,8 @@ class Presets {
     name: l10n.presetHourly,
     appliesTo: _candles,
     series: [OffsetSeries(direction: Direction.before, every: Duration(hours: 1), span: Duration(hours: 6))],
+    // Meu Quando?: the voice countdown already covers the last two hours.
+    enabled: !mine,
   );
 
   static AlarmRule get dailyWeek => AlarmRule(

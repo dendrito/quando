@@ -7,6 +7,7 @@ import '../../../app/theme.dart';
 import '../../../app/widgets/tiles.dart';
 import '../../../core/util/local_time.dart';
 import '../../shabbat/domain/jewish_times.dart';
+import '../../../app/widgets/readable_width.dart';
 import 'city_picker.dart';
 import 'shabbat_card.dart';
 import 'preparation_controls.dart';
@@ -44,7 +45,7 @@ class ShabbatScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.shabbatAndFestivals)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 40),
+        padding: readablePadding(context, const EdgeInsets.fromLTRB(20, 4, 20, 40)),
         children: [
           if (next != null)
             ShabbatCard(

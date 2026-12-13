@@ -19,6 +19,7 @@ import '../../settings/domain/ui_level.dart';
 import '../../../app/widgets/fold.dart';
 import 'wake_me_with.dart';
 import '../../../core/scheduler/scheduler.dart';
+import '../../../app/widgets/readable_width.dart';
 
 import 'package:quando/l10n/l10n.dart';
 
@@ -222,7 +223,7 @@ class _EditAlarmScreenState extends ConsumerState<EditAlarmScreen> {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+        padding: readablePadding(context, const EdgeInsets.symmetric(horizontal: 24, vertical: 8)),
         children: [
           Center(
             child: TextButton(

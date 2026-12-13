@@ -33,6 +33,20 @@ void main() {
     }
   });
 
+  test('Meu Quando? starts with "every hour" off, and turns it off once on older phones', () async {
+    if (!mine) return;
+    final c = await container();
+    final hourly = c.read(rulesProvider).firstWhere((r) => r.id == 'preset.hourly');
+    expect(hourly.enabled, isFalse);
+    expect(c.read(rulesProvider).firstWhere((r) => r.id == 'preset.countdown').enabled, isTrue);
+
+    SharedPreferences.setMockInitialValues({'rules.enabled': '{"preset.hourly":true}'});
+    final prefs = await SharedPreferences.getInstance();
+    final old = ProviderContainer(overrides: [prefsProvider.overrideWithValue(prefs)]);
+    expect(old.read(rulesProvider).firstWhere((r) => r.id == 'preset.hourly').enabled, isFalse);
+    expect(prefs.getBool('rules.mineHourlyOff'), isTrue);
+  });
+
   test('Quando? Shabbat locks the phone on Shabbat out of the box', () async {
     final c = await container();
     expect(c.read(lockSettingsProvider).shabbat, jewishHome);

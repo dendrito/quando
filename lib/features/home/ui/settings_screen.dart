@@ -32,6 +32,7 @@ import '../../sync/sync_service.dart';
 import 'package:quando/l10n/l10n.dart';
 
 import '../../../app/edition.dart';
+import '../../../app/widgets/readable_width.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -270,7 +271,7 @@ class SettingsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settings), backgroundColor: Colors.transparent),
       body: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+        padding: readablePadding(context, const EdgeInsets.symmetric(horizontal: 24, vertical: 8)),
         children: [
           // Only on top when something stops alarms from ringing.
           if (broken)

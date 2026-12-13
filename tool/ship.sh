@@ -116,8 +116,9 @@ ship_android() {
 ship_ipadonmac() (
   e=$1
   saved=$(mktemp -d)
-  cp ios/Runner.xcodeproj/project.pbxproj ios/Runner/Info.plist "$saved/"
-  trap 'cp "$saved/project.pbxproj" ios/Runner.xcodeproj/; cp "$saved/Info.plist" ios/Runner/' EXIT
+  cp ios/Runner.xcodeproj/project.pbxproj ios/Runner/Info.plist pubspec.yaml "$saved/"
+  # ios_edition.sh also edits pubspec.yaml (the voice folder): put it back too.
+  trap 'cp "$saved/project.pbxproj" ios/Runner.xcodeproj/; cp "$saved/Info.plist" ios/Runner/; cp "$saved/pubspec.yaml" .' EXIT
   run "$e ipad-on-mac select edition" "$e-ipadmac-edition" tool/ios_edition.sh "$e"
   run "$e ipad-on-mac build" "$e-ipadmac-build" bash -c '
     flutter build ios --release --config-only --no-pub --no-tree-shake-icons --dart-define="QUANDO_EDITION=$0" --dart-define="QUANDO_BUILD=$2" &&
@@ -136,8 +137,9 @@ ship_windows() { echo 'FAIL  windows build is not set up' >&2; exit 1; }
 ship_ipad() (
   e=$1
   saved=$(mktemp -d)
-  cp ios/Runner.xcodeproj/project.pbxproj ios/Runner/Info.plist "$saved/"
-  trap 'cp "$saved/project.pbxproj" ios/Runner.xcodeproj/; cp "$saved/Info.plist" ios/Runner/' EXIT
+  cp ios/Runner.xcodeproj/project.pbxproj ios/Runner/Info.plist pubspec.yaml "$saved/"
+  # ios_edition.sh also edits pubspec.yaml (the voice folder): put it back too.
+  trap 'cp "$saved/project.pbxproj" ios/Runner.xcodeproj/; cp "$saved/Info.plist" ios/Runner/; cp "$saved/pubspec.yaml" .' EXIT
   run "$e ipad select edition" "$e-ipad-edition" tool/ios_edition.sh "$e"
   run "$e ipad build" "$e-ipad-build" flutter build ios --release --no-tree-shake-icons --dart-define="QUANDO_EDITION=$e" --dart-define="QUANDO_BUILD=$stamp"
   # Keep each edition's app: the next edition's build overwrites build/ios/iphoneos/Runner.app.
