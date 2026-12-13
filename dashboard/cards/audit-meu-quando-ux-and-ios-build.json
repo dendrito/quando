@@ -1,0 +1,9 @@
+{
+  "id": "audit-meu-quando-ux-and-ios-build",
+  "title": "Audit Meu Quando? UX and build for iPad and iPhone",
+  "status": "review",
+  "group": "Meu Quando?",
+  "threads": ["ipad"],
+  "details": "UX/UI audit done (13 Dec); build steps for iPad and iPhone sent in the thread.",
+  "order": 150
+}
