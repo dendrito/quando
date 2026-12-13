@@ -11,7 +11,7 @@ What to fill in on the Play Console for Quando. Store texts are in
 2. Make the privacy policy reachable at a public web address. Google and
    YouTube verification both ask for that link.
 3. Save the upload key in GitHub's secrets so CI signs the store bundle.
-   Claude walks you through this when the account is ready.
+   Steps are in the setup guide when the account is ready.
 
 ## App details
 
@@ -70,7 +70,7 @@ The Console asks about these when the first bundle is uploaded:
 
 - App icon 512 × 512 (from the Q-hand logo).
 - Feature graphic 1024 × 500.
-- At least 2 phone screenshots (Claude makes these from the app).
+- At least 2 phone screenshots (taken from the app).
 
 ## Release
 
