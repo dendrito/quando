@@ -663,14 +663,20 @@ class _SoundsScreenState extends ConsumerState<SoundsScreen> {
                 ),
                 onPressed: () => _toggle(s),
               ),
-              title: Text(s.name),
+              title: Row(
+                children: [
+                  Flexible(child: Text(s.name)),
+                  if (s.id == defaultId) ...[
+                    const SizedBox(width: 8),
+                    Icon(Icons.check_circle, size: 18, color: QuandoColors.amber),
+                  ],
+                ],
+              ),
               subtitle: Text(
                 [
                   if (s.builtIn) l10n.builtIn,
                   if (s.isLink) s.plays ? l10n.playsIn(s.linkApp ?? '') : l10n.opensIn(s.linkApp ?? ''),
-                  if (s.isLink && s.plays) l10n.musicRingDurationHint,
                   if (s.isRadio && !s.isDrive) l10n.onlineRadio,
-                  if (s.id == defaultId) l10n.defaultLabel,
                 ].join(' · '),
                 style: text.bodySmall,
               ),
