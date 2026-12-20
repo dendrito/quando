@@ -127,16 +127,11 @@ class Presets {
     name: l10n.havdalah,
     appliesTo: {EventKind.holyDayEnd},
     atEvent: true,
-    // Meu Quando?: Iris at 15 and 5 minutes before, Daniel "Shabua tob" at the end.
-    before: mine ? [Duration(minutes: 15), Duration(minutes: 5)] : const [],
+    // Meu Quando?: Daniel "Shabua tob" at the end. The candle clips (they say "light the
+    // candles") are not used before Havdalah.
+    before: const [],
     after: mine ? const [] : [Duration(minutes: 15)],
-    deliveries: mine
-        ? {
-            -15: ReminderDelivery(soundId: 'mine.velas.15'),
-            -5: ReminderDelivery(soundId: 'mine.velas.5'),
-            0: ReminderDelivery(soundId: 'mine.shabua'),
-          }
-        : const {},
+    deliveries: mine ? {0: ReminderDelivery(soundId: 'mine.shabua')} : const {},
   );
 
   static AlarmRule get fridayReminder => AlarmRule(
