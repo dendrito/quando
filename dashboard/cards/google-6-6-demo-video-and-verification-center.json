@@ -2,10 +2,6 @@
   "id": "google-6-6-demo-video-and-verification-center",
   "tag": "google",
   "plan": "business",
-  "threads": [
-    "demo",
-    "google"
-  ],
   "title": "Google 6/6: demo video and Verification Center",
   "status": "next",
   "note": "Record the unlisted demo video and submit for verification.",

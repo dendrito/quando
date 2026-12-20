@@ -2,9 +2,6 @@
   "id": "google-2-6-cloudflare-pages-and-support-quando-day",
   "tag": "google",
   "plan": "business",
-  "threads": [
-    "google"
-  ],
   "title": "Google 2/6: Cloudflare Pages and support@quando.day",
   "status": "done",
   "note": "quando.day is live on Cloudflare Pages and support@quando.day forwards to Curió.",

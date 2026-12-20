@@ -4,11 +4,8 @@
   "status": "doing",
   "tag": "google",
   "plan": "business",
-  "threads": [
-    "google"
-  ],
   "note": "The six steps below, in order. Needed so Calendar and YouTube sign-in work for everyone.",
-  "details": "Google needs a real home page, privacy policy and terms on a domain you own before it verifies Calendar and YouTube access. Handled in its own Claude thread.",
+  "details": "Google needs a real home page, privacy policy and terms on a domain you own before it verifies Calendar and YouTube access. Handled in its own thread.",
   "docs": [
     {
       "title": "Step-by-step guide",

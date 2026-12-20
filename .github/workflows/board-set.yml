@@ -1,6 +1,6 @@
 name: Board set card
 
-# Lets a Claude thread (or the coordinator, or you from the Actions tab) mark a card
+# Lets a team member (or you from the Actions tab) mark a card
 # done without a pull request: run it with the card id and the new status.
 on:
   workflow_dispatch:

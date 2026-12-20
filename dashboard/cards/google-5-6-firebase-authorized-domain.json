@@ -2,10 +2,6 @@
   "id": "google-5-6-firebase-authorized-domain",
   "tag": "google",
   "plan": "business",
-  "threads": [
-    "gmerge",
-    "google"
-  ],
   "title": "Google 5/6: Firebase authorized domain",
   "status": "done",
   "note": "quando.day added to authorized domains on quando-27c24 (10 Nov). Android's move off quando-513703 is handled by the Merge Google projects thread.",

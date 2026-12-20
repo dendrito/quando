@@ -8,10 +8,10 @@ Modes:
 
 - A pull request that no card mentions gets a new card (dashboard/cards/pr-<n>.json, "auto": true).
 - An auto card follows its PR: draft -> In progress, ready -> Needs your review, merged -> Done, closed -> On hold.
-- A card written by hand (or by a Claude thread) that lists the PR in "prs" moves to Done once the PR is merged
+- A card written by hand (or by a team member) that lists the PR in "prs" moves to Done once the PR is merged
   and every other PR it lists is merged or closed. Only cards that are In progress or Needs your review move; decisions, plans,
   parked and finished cards are left alone, and nothing is ever moved backwards.
-- The card links to the Claude thread named in the PR description ("project thread" link), when there is one.
+- The card links to the thread named in the PR description ("project thread" link), when there is one.
 Only reads PR data; never runs pull request code.
 """
 import glob, json, os, re, subprocess, sys

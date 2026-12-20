@@ -4,9 +4,6 @@
   "title": "Update quando.day with the new features",
   "status": "done",
   "note": "PR #32 now shows Simple mode, quick setups, calendar alarms, voice in 20 languages, quotes and the widget.",
-  "threads": [
-    "site"
-  ],
   "threadIds": [
     "cmsg_01S2XqLxGrBPg2Wxfyp1KBzk7kJGUqGUQi7cUGzHGfKorn"
   ],

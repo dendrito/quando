@@ -5,9 +5,6 @@
   "tag": "launch",
   "plan": "business",
   "note": "Delete account, deletion page and privacy policy are live; Firestore rules published 12 Nov.",
-  "threads": [
-    "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzk4XKJKXjnT5ExNQKZPmNv3k"
-  ],
   "details": "Needed before sync opens to everyone in the stores.",
   "docs": [
     {
