@@ -837,6 +837,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ),
                     ),
                   ],
+                  // ---- A fast is on: when it ends ----
+                  if (ref.watch(fastNowProvider) case final fast?)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 12, bottom: 12),
+                      child: Text(
+                        '${fast.title} · ${local(fast.at)}',
+                        key: const Key('fastEndsBanner'),
+                        style: text.titleMedium,
+                      ),
+                    ),
                   Row(
                     children: [
                       const QMark(size: 30),
