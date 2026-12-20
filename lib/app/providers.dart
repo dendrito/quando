@@ -940,7 +940,8 @@ final fastNowProvider = Provider<AnchorEvent?>((ref) {
   final now = ref.watch(clockProvider)();
   final times = ref.watch(jewishTimesProvider);
   ref.watch(localeProvider);
-  return fastInProgress(times.events(now.subtract(const Duration(days: 1)), now.add(const Duration(days: 1))), now);
+  final events = times.events(now.subtract(const Duration(days: 1)), now.add(const Duration(days: 1)));
+  return fastInProgress(events, now);
 });
 
 /// Events wide enough to plan every rule's alarms for the next 7 days.
