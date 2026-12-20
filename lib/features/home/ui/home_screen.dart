@@ -60,10 +60,12 @@ class HomeScreen extends ConsumerStatefulWidget {
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   Timer? _tick;
+
   /// Thursday evening to Saturday night always opens on Shabbat; otherwise the
   /// tab you last used.
   static const _tabKey = 'home.shabbatTab';
-  late bool _showShabbat = _opensOnShabbat(DateTime.now()) || (ref.read(prefsProvider).getBool(_tabKey) ?? true);
+  late bool _showShabbat =
+      _opensOnShabbat(DateTime.now()) || (ref.read(prefsProvider).getBool(_tabKey) ?? true);
   bool _arranging = false;
 
   /// The sun, moon and weather panel: one line until opened. Remembered.
@@ -72,7 +74,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   final _openGroups = <String>{};
 
   static bool _opensOnShabbat(DateTime t) =>
-      t.weekday == DateTime.friday || t.weekday == DateTime.saturday || (t.weekday == DateTime.thursday && t.hour >= 18);
+      t.weekday == DateTime.friday ||
+      t.weekday == DateTime.saturday ||
+      (t.weekday == DateTime.thursday && t.hour >= 18);
 
   void _undo(String message, VoidCallback undo) {
     ScaffoldMessenger.of(context)
