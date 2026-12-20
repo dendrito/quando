@@ -2341,7 +2341,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get deliveryReset => 'Usar ajustes existentes';
 
   @override
-  String get beforeShabbat => 'Antes do Shabbat';
+  String get beforeShabbat => 'Antes do Shabat';
 
   @override
   String get preparationReminders => 'Lembretes de preparação';
@@ -2389,10 +2389,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Os lembretes de preparação foram pulados nesta semana. Seus ajustes semanais foram mantidos.';
 
   @override
-  String get shabbatControls => 'Controles do Shabbat';
+  String get shabbatControls => 'Controles do Shabat';
 
   @override
-  String get duringAfterShabbat => 'Durante / depois do Shabbat';
+  String get duringAfterShabbat => 'Durante / depois do Shabat';
 
   @override
   String locationCoordinates(String latitude, String longitude) {
