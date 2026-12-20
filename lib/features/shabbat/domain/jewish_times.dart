@@ -69,7 +69,13 @@ class JewishTimes {
               title: l10n.chanukahLights,
               alias: l10nEn.chanukahLights,
               // Friday: before Shabbat candle lighting, and well before sunset.
-              at: friday ? base.toUtc().subtract(Duration(minutes: _candleMinutes + 20)) : base.toUtc(),
+              // Saturday night: Havdalah comes first, so the lights follow it by 15 minutes
+              // instead of ringing in the same minute.
+              at: friday
+                  ? base.toUtc().subtract(Duration(minutes: _candleMinutes + 20))
+                  : day.weekday == DateTime.saturday
+                  ? base.toUtc().add(const Duration(minutes: 15))
+                  : base.toUtc(),
               source: 'jewish',
             ),
           );

@@ -174,6 +174,26 @@ class ShabbatScreen extends ConsumerWidget {
               icon: const Icon(Icons.settings_backup_restore),
               label: Text(l10n.restoreShabbatAlarms),
               onPressed: () {
+                // Keep what was saved so Undo can put it back.
+                final prefs = ref.read(prefsProvider);
+                const keys = ['rules.custom', 'rules.enabled', 'rules.hidden', 'shabbat.preparation'];
+                final before = {
+                  for (final k in keys) k: k == 'rules.hidden' ? prefs.getStringList(k) : prefs.getString(k),
+                };
+                undo(l10n.restoreShabbatAlarms, () async {
+                  for (final e in before.entries) {
+                    final v = e.value;
+                    if (v == null) {
+                      await prefs.remove(e.key);
+                    } else if (v is List<String>) {
+                      await prefs.setStringList(e.key, v);
+                    } else {
+                      await prefs.setString(e.key, v as String);
+                    }
+                  }
+                  ref.invalidate(rulesProvider);
+                  ref.invalidate(preparationProvider);
+                });
                 final rulesNotifier = ref.read(rulesProvider.notifier);
                 for (final id in const ['preset.countdown', 'preset.secondNight', 'preset.havdalah']) {
                   rulesNotifier

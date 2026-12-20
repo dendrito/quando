@@ -19,9 +19,18 @@ class MissedAsk extends ConsumerStatefulWidget {
 }
 
 class _MissedAskState extends ConsumerState<MissedAsk> {
-  void _answer(PlannedRing r, {required bool rang}) {
-    MissedLog.answered(r);
-    if (!rang) BetaLog.event('missed', detail: '${r.at.toUtc().toIso8601String()} id ${r.id}');
+  /// One answer covers every alarm waiting: after a Shabbat with the phone
+  /// locked there can be a dozen, and asking about each one again is noise.
+  void _answer(List<PlannedRing> all, {required bool rang}) {
+    for (final r in all) {
+      MissedLog.answered(r);
+    }
+    if (!rang) {
+      BetaLog.event(
+        'missed',
+        detail: [for (final r in all.take(5)) '${r.at.toUtc().toIso8601String()} id ${r.id}'].join('; '),
+      );
+    }
     setState(() {});
   }
 
@@ -47,12 +56,12 @@ class _MissedAskState extends ConsumerState<MissedAsk> {
               Expanded(child: Text(l10n.missedAsk(time), style: text.titleMedium)),
               TextButton(
                 key: const Key('missedYes'),
-                onPressed: () => _answer(r, rang: true),
+                onPressed: () => _answer(unsure, rang: true),
                 child: Text(l10n.missedYes),
               ),
               TextButton(
                 key: const Key('missedNo'),
-                onPressed: () => _answer(r, rang: false),
+                onPressed: () => _answer(unsure, rang: false),
                 child: Text(l10n.missedNo),
               ),
             ],
