@@ -35,7 +35,7 @@ Project "Quando": https://console.cloud.google.com/auth
 14. For each sensitive scope Google asks "why do you need it". Paste:
     - Calendar: "Quando is an alarm clock. The user picks one of their Google calendars and Quando reads its events (read-only) so the user can create alarms before, at or after an event and see the next event. Events are read on the device, not stored on our servers, and never modified."
     - YouTube: "Quando lets the user pick a YouTube playlist or liked videos as their alarm sound. It reads the user's playlists and liked videos (read-only) to show a list in the app. Nothing is stored on our servers or used for ads."
-15. **Demo video** (unlisted YouTube link, English): show the app, press Sign in with Google, show the consent screen with the browser address bar and the client ID visible, then show where each scope is used in the app (calendar picker making an alarm, YouTube playlist picker). Claude can write a shot list when you are ready to record.
+15. **Demo video** (unlisted YouTube link, English): show the app, press Sign in with Google, show the consent screen with the browser address bar and the client ID visible, then show where each scope is used in the app (calendar picker making an alarm, YouTube playlist picker). A shot list helps when you are ready to record.
 16. Answer questions from Google's reviewers by email promptly; most delays come from missing replies.
 
 ## E. Elsewhere

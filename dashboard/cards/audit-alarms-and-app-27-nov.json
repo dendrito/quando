@@ -4,6 +4,5 @@
   "status": "doing",
   "group": "Alarms",
   "order": 151,
-  "note": "Alarm audit before the 29 Nov beta. Four alarm fixes in one PR, report in the project files.",
-  "thread": "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzk3PCXByin6rsv4VbosnMCTL"
+  "note": "Alarm audit before the 29 Nov beta. Four alarm fixes in one PR, report in the project files."
 }

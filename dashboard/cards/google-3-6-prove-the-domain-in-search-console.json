@@ -2,9 +2,6 @@
   "id": "google-3-6-prove-the-domain-in-search-console",
   "tag": "google",
   "plan": "business",
-  "threads": [
-    "google"
-  ],
   "title": "Google 3/6: prove the domain in Search Console",
   "status": "done",
   "note": "quando.day is verified as a Domain property through Cloudflare DNS on the Quando project's Google account.",

@@ -126,7 +126,7 @@ code{background:var(--chip);padding:1px 5px;border-radius:5px}
     (i.threadIds || []).forEach(function (id) {
       if (seen[id]) return; seen[id] = 1;
       var known = Object.keys(data.threads || {}).map(function (k) { return data.threads[k]; }).filter(function (t) { return t.id === id; })[0];
-      out.push(known || { id: id, title: "Claude thread" });
+      out.push(known || { id: id, title: "Thread" });
     });
     return out;
   }
@@ -225,7 +225,7 @@ code{background:var(--chip);padding:1px 5px;border-radius:5px}
     if (docs.length) h += "<h4>Documentation</h4><ul>" + docs.map(function (d) { return '<li><a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.title) + "</a></li>"; }).join("") + "</ul>";
     if ((i.prs || []).length) h += "<h4>Pull requests</h4><div>" + i.prs.map(prPill).join("") + "</div>";
     var th = threadsOf(i);
-    if (th.length) h += "<h4>Claude threads (needs your login)</h4><ul>" + th.map(function (t) { return '<li><a href="' + esc(threadUrl(t.id)) + '" target="_blank" rel="noopener">' + esc(t.title) + "</a></li>"; }).join("") + "</ul>";
+    if (th.length) h += "<h4>Threads (needs your login)</h4><ul>" + th.map(function (t) { return '<li><a href="' + esc(threadUrl(t.id)) + '" target="_blank" rel="noopener">' + esc(t.title) + "</a></li>"; }).join("") + "</ul>";
     h += '<div class="actions">' + (can() ? '<button class="btn primary" id="ed">Edit</button>' : '<span class="mute">Turn on editing (top right) to change this card.</span>') + '<button class="btn" id="cl">Close</button></div>';
     open(h); $("cl").onclick = close; if (can()) $("ed").onclick = function () { editItem(idx); };
   }
@@ -245,7 +245,7 @@ code{background:var(--chip);padding:1px 5px;border-radius:5px}
       '<label>Short note (shown on the card)</label><input id="f-note" value="' + esc(i.note || "") + '">' +
       '<label>Details (shown when you click the card)</label><textarea id="f-details">' + esc(i.details || "") + "</textarea>" +
       '<label>Pull request numbers, comma separated</label><input id="f-prs" value="' + esc((i.prs || []).join(", ")) + '">' +
-      '<label>Claude threads (hold Ctrl/Cmd to pick several)</label><select id="f-threads" multiple size="5">' + thr.map(function (k) { return '<option value="' + k + '"' + ((i.threads || []).indexOf(k) >= 0 ? " selected" : "") + ">" + esc(data.threads[k].title) + "</option>"; }).join("") + "</select>" +
+      '<label>Threads (hold Ctrl/Cmd to pick several)</label><select id="f-threads" multiple size="5">' + thr.map(function (k) { return '<option value="' + k + '"' + ((i.threads || []).indexOf(k) >= 0 ? " selected" : "") + ">" + esc(data.threads[k].title) + "</option>"; }).join("") + "</select>" +
       '<label>Documentation links, one per line as: Title | https://…</label><textarea id="f-docs">' + esc((i.docs || []).map(function (d) { return d.title + " | " + d.url; }).join("\n")) + "</textarea>" +
       '<div class="actions"><button class="btn primary" id="sv">Save to GitHub</button><button class="btn" id="cl">Cancel</button>' + (isNew ? "" : '<button class="btn danger" id="rm">Delete</button>') + '</div><div class="msg" id="msg"></div>';
     open(h);
@@ -370,7 +370,7 @@ code{background:var(--chip);padding:1px 5px;border-radius:5px}
   function uniqueId(base) { var id = base, n = 2; while (data.items.some(function (x) { return x.id === id; })) id = base + "-" + n++; return id; }
   function nextOrder() { return data.items.reduce(function (m, x) { return Math.max(m, typeof x.order === "number" ? x.order : 0); }, 0) + 1; }
 
-  /* One file per card (dashboard/cards/<id>.json), so several people or Claude threads never overwrite each other. */
+  /* One file per card (dashboard/cards/<id>.json), so several people or other people never overwrite each other. */
   function saveCard(id, message, item) {
     say("Saving…");
     getFile("cards/" + id + ".json").then(function (f) { return putFile("cards/" + id + ".json", message, item, f && f.sha); }).then(function () {

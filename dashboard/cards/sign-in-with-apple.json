@@ -5,9 +5,6 @@
   "tag": "launch",
   "plan": "business",
   "note": "Needs the paid Apple membership.",
-  "threads": [
-    "local"
-  ],
   "details": "Needs the paid Apple membership.",
   "order": 19
 }

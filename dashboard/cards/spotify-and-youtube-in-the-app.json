@@ -5,9 +5,6 @@
   "tag": "music",
   "note": "Public Spotify sign-in needs a registered company, so version 1.0 opens songs in the Spotify app instead.",
   "plan": "business",
-  "threads": [
-    "spotify"
-  ],
   "details": "Public Spotify sign-in needs a registered company and a large user base, so 1.0 opens songs in the Spotify app. YouTube sign-in needs Google verification before public launch.",
   "order": 9
 }
