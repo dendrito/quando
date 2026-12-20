@@ -1,0 +1,12 @@
+{
+  "id": "fast-end-on-home",
+  "title": "Show when a fast ends on the home screen",
+  "status": "review",
+  "tag": "app",
+  "note": "PR open.",
+  "prs": [],
+  "threads": [
+    "https://claude.ai/code/project/chan_01S2XqLxGrBPg2Wxfyp1KBzk?thread=cmsg_01S2XqLxGrBPg2Wxfyp1KBzkGNgXZkboRuXWu8d4jnKB7J"
+  ],
+  "details": "On a fast day, from the start of the fast until it ends, the top of the home screen shows the end time. Only where Shabbat is in use."
+}

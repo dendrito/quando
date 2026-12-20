@@ -918,6 +918,32 @@ final nearFestivalsProvider = Provider<Set<EventKind>>((ref) {
   };
 });
 
+/// The fast that is on right now: its end, from the fast's start until it ends.
+AnchorEvent? fastInProgress(Iterable<AnchorEvent> events, DateTime now) {
+  const start = 'jewish.fast.start.';
+  const end = 'jewish.fast.end.';
+  final starts = {
+    for (final e in events)
+      if (e.id.startsWith(start)) e.id.substring(start.length): e.at,
+  };
+  for (final e in events) {
+    if (e.kind != EventKind.fastEnd || !e.id.startsWith(end) || !e.at.isAfter(now)) continue;
+    final began = starts[e.id.substring(end.length)];
+    if (began == null || !began.isAfter(now)) return e;
+  }
+  return null;
+}
+
+/// The fast to show on the home screen, once Shabbat is in use.
+final fastNowProvider = Provider<AnchorEvent?>((ref) {
+  if (!ref.watch(shabbatInUseProvider)) return null;
+  final now = ref.watch(clockProvider)();
+  final times = ref.watch(jewishTimesProvider);
+  ref.watch(localeProvider);
+  final events = times.events(now.subtract(const Duration(days: 1)), now.add(const Duration(days: 1)));
+  return fastInProgress(events, now);
+});
+
 /// Events wide enough to plan every rule's alarms for the next 7 days.
 // ---- Calendars ----
 
