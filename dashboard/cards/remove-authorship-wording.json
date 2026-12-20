@@ -1,0 +1,7 @@
+{
+  "id": "remove-authorship-wording",
+  "title": "Remove tool-authorship wording",
+  "status": "review",
+  "tag": "app",
+  "note": "Apps had none. Docs, board and workflow wording cleaned."
+}
